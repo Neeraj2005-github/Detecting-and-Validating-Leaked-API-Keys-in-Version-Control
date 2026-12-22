@@ -1,13 +1,25 @@
 {
   "sources": {
+    "owasp_secrets_management": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
     "gitleaks": "https://github.com/gitleaks/gitleaks",
     "git": "https://git-scm.com/",
     "project": "Repository-local source"
   },
   "access_dates": {
+    "owasp_secrets_management": "2026-12-22",
     "gitleaks": "2026-11-19",
     "git": "NOT MEASURED",
     "project": "2026-11-22"
+  },
+  "cp2_rehearsal": {
+    "oracle": "fixtures/cp2_oracle.json",
+    "results": "artifacts/cp2_rehearsal.json",
+    "custodian": "Repository-local project team",
+    "permission": "Repository-owned synthetic fixtures",
+    "uses": ["O1", "O2", "O3", "O4", "O5 rehearsal", "KPI-1 through KPI-6 rehearsal"],
+    "exclusions": ["Production credentials", "External provider endpoints"],
+    "transformations": "Synthetic Git locations are joined to issuer record IDs. Credential values are omitted from exported evidence.",
+    "independent_holdout": "Pending independent reviewer custody"
   },
   "hardware": {
     "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "finding_id": "cp2-db-deleted",
+  "replacement_id": "synthetic-db-replacement",
+  "cases": [
+    {"id": "representative", "condition": "rotation_completed", "expected_validity": "active", "expected_decision": "rotation_verified"},
+    {"id": "revoked_only", "condition": "inactive_without_replacement", "expected_validity": "inactive", "expected_decision": "replacement_not_confirmed_active"},
+    {"id": "unlinked", "condition": "unrelated_active_replacement", "expected_validity": "inactive", "expected_decision": "replacement_not_linked"},
+    {"id": "unknown", "condition": "unregistered", "expected_validity": "unknown", "expected_decision": "credential_unregistered"},
+    {"id": "timeout", "condition": "issuer_timeout", "expected_validity": "unknown", "expected_decision": "issuer_timeout"},
+    {"id": "NT-1", "condition": "deletion_only", "expected_validity": "active", "expected_decision": "original_still_active"},
+    {"id": "NT-2", "condition": "history_omitted", "expected_validity": "not_checked", "expected_decision": "history_evidence_missing"},
+    {"id": "NT-3", "condition": "replacement_only", "expected_validity": "active", "expected_decision": "original_still_active"},
+    {"id": "NT-4", "condition": "audit_truncated", "expected_validity": "not_checked", "expected_decision": "audit_evidence_invalid"},
+    {"id": "NT-5", "condition": "policy_changed", "expected_validity": "not_checked", "expected_decision": "configuration_changed"}
+  ]
+}

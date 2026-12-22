@@ -134,11 +134,21 @@ def _build_parser() -> argparse.ArgumentParser:
     evaluate_parser.add_argument("--output")
     audit_parser = subparsers.add_parser("verify-audit", help="verify a hash-chained audit log")
     audit_parser.add_argument("--audit", required=True)
+    audit_parser.add_argument("--expected-tail", help="require an independently recorded final entry hash")
+    campaign_parser = subparsers.add_parser("cp2", help="run the isolated rotation acceptance rehearsal")
+    campaign_parser.add_argument("--trials", type=int, choices=range(1, 31), default=3, metavar="1-30")
+    campaign_parser.add_argument("--out", help="write the redacted evidence JSON to this path")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.command == "cp2":
+        from backend.services.cp2_campaign import run_campaign
+
+        report = run_campaign(trials=args.trials)
+        _write_json(args.out, report)
+        return 0 if report["rehearsal_passed"] else 1
     if args.command == "scan":
         target = args.target if hasattr(args, "target") else args.legacy_repo_path
         if getattr(args, "demo", False):
@@ -316,7 +326,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "verify-audit":
         from backend.services.audit_log import verify_chain
-        return 0 if verify_chain(args.audit) else 3
+        return 0 if verify_chain(args.audit, expected_tail=args.expected_tail) else 3
 
     findings = [DedupedFinding.model_validate(item) for item in json.loads(Path(args.findings).read_text(encoding="utf-8"))]
     manifest_entries = load_manifest(args.manifest)

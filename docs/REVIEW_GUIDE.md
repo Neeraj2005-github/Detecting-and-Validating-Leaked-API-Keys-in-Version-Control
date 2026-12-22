@@ -3,6 +3,35 @@
 All fixture values are synthetic. Do not paste a real credential into the
 scanner during the review. Run commands from the repository root.
 
+## Local repository to scan
+
+Use the bundled Git repository at
+`D:\Detecting secret across version control\artifacts\synthetic_repo_v1` on this
+checkout. It is a real local Git repository with six synthetic planted examples
+and two high-entropy decoys in its oracle. Its history includes active and
+later-deleted examples, branch/tag cases, and encoded/re-written-history test
+cases; not every oracle case is guaranteed to appear in each scan because
+ref-walking cannot report objects no longer reachable from a ref. The CLI
+demonstration currently reports six matches and three skipped files (archive,
+binary, and LFS pointer).
+
+For the workbench, start `.\scripts\demo.ps1`, open **Detection & Validation**,
+paste that path into **Repository URL or local path**, and click **Scan
+repository**. Leave the input blank and choose **Try demo repo** to scan the
+same bundled fixture. To scan it from PowerShell without the UI:
+
+```powershell
+$demo = (Resolve-Path '.\artifacts\synthetic_repo_v1').Path
+python -m src.shd.cli scan "$demo" --format json --out (Join-Path $env:TEMP 'secretguard-demo.json')
+```
+
+Suggested explanation: “A public GitHub repository should not be expected to
+contain exposed API keys. For a safe, repeatable review, this local fixture uses
+fake values to demonstrate detection and Git-history context. The scan reports
+masked matches, coverage, and skipped-file reasons; it does not verify that a
+credential is valid. These are representative cases, not every possible secret
+format, and a clean result is not proof that no secret exists.”
+
 ## Demo timeline
 
 ### 0:00-1:00 - Open the workbench

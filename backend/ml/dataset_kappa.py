@@ -20,9 +20,21 @@ def generate_benchmark_csv(path: str | Path = DEFAULT_CSV, count: int = 20) -> P
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
     rows = []
+    positive_count = (count * 3 + 4) // 5
+    rows_per_group = 20 if count >= 100 else 4
     for index in range(1, count + 1):
-        label = "SECRET" if index <= 12 else "DECOY"
-        rows.append({"annotator_1": label, "annotator_2": label, "label": "TP" if label == "SECRET" else "FP_DECOY", "repository_group": f"group-{((index - 1) // 4) + 1:02d}", "repository_id": f"public-repo-{index:02d}", "severity": 3 if label == "SECRET" else 0})
+        label = "SECRET" if index <= positive_count else "DECOY"
+        annotator_2 = label
+        if 0 < index - positive_count <= max(1, count // 100):
+            annotator_2 = "SECRET" if label == "DECOY" else "DECOY"
+        rows.append({
+            "annotator_1": label,
+            "annotator_2": annotator_2,
+            "label": "TP" if label == "SECRET" else "FP_DECOY",
+            "repository_group": f"group-{((index - 1) // rows_per_group) + 1:02d}",
+            "repository_id": f"synthetic-repo-{index:03d}",
+            "severity": 3 if label == "SECRET" else 0,
+        })
     with output.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=rows[0])
         writer.writeheader()

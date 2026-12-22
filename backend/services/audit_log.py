@@ -29,17 +29,24 @@ def append_audit(path: str | Path, actor: str, action: str, finding_id: str, det
     return entry
 
 
-def verify_chain(path: str | Path) -> bool:
+def verify_chain(path: str | Path, *, expected_tail: str | None = None) -> bool:
     audit_path = Path(path)
-    if not audit_path.exists():
-        return True
-    entries = json.loads(audit_path.read_text(encoding="utf-8"))
+    try:
+        entries = json.loads(audit_path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return expected_tail is None
+    except (OSError, ValueError):
+        return False
+    if not isinstance(entries, list):
+        return False
     previous = "0" * 64
     for entry in entries:
-        saved_hash = entry.pop("entry_hash", None)
-        entry["previous_hash"] = previous
-        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        if not isinstance(entry, dict) or entry.get("previous_hash") != previous:
+            return False
+        saved_hash = entry.get("entry_hash")
+        payload = {key: value for key, value in entry.items() if key != "entry_hash"}
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
         if saved_hash != hashlib.sha256(canonical).hexdigest():
             return False
         previous = saved_hash
-    return True
+    return expected_tail is None or (bool(entries) and previous == expected_tail)

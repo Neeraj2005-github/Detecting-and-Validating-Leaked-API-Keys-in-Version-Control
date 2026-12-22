@@ -44,13 +44,6 @@ def _is_binary(data: bytes) -> bool:
     return b"\x00" in data
 
 
-def _fingerprint(value: str) -> str:
-    key = os.getenv("SHD_HMAC_KEY")
-    if not key:
-        raise RuntimeError("SHD_HMAC_KEY is required")
-    return hmac.new(key.encode("utf-8"), value.strip().encode("utf-8"), hashlib.sha256).hexdigest()
-
-
 def _mask(value: str) -> str:
     value = value.strip()
     if len(value) <= 8:
@@ -58,21 +51,22 @@ def _mask(value: str) -> str:
     return f"{value[:4]}{'*' * max(4, len(value) - 8)}{value[-4:]}"
 
 
-def scan_source(repo_path: str) -> SourceScanResult:
+def scan_source(repo_path: str, *, hmac_key: bytes | None = None) -> SourceScanResult:
     if repo_path.startswith(("http://", "https://", "git://", "git@", "ssh://")):
         with tempfile.TemporaryDirectory(prefix="shd_source_clone_") as temporary_path:
             git.Repo.clone_from(repo_path, temporary_path)
-            return _scan_local_source(temporary_path)
-    return _scan_local_source(repo_path)
+            return _scan_local_source(temporary_path, hmac_key=hmac_key)
+    return _scan_local_source(repo_path, hmac_key=hmac_key)
 
 
-def _scan_local_source(repo_path: str) -> SourceScanResult:
+def _scan_local_source(repo_path: str, *, hmac_key: bytes | None = None) -> SourceScanResult:
     root = Path(repo_path).expanduser().resolve()
     if not root.is_dir():
         raise ValueError("repository path must be an existing directory")
     if not (root / ".git").exists():
         raise ValueError("repository path must contain a .git directory")
 
+    key = hmac_key if hmac_key is not None else os.getenv("SHD_HMAC_KEY", "").encode("utf-8")
     findings: list[SourceFinding] = []
     files_discovered = files_scanned = files_skipped = 0
     for current_root, directories, filenames in os.walk(root):
@@ -124,10 +118,12 @@ def _scan_local_source(repo_path: str) -> SourceScanResult:
                 is_head=True,
             )
             for raw in match(blob):
+                if not key:
+                    raise RuntimeError("SHD_HMAC_KEY is required")
                 findings.append(
                     SourceFinding(
                         finding_id=hmac.new(
-                            os.environ["SHD_HMAC_KEY"].encode("utf-8"),
+                            key,
                             f"{relative_path}:{raw.line_number}:{raw.secret_type}:{raw.matched_string}".encode("utf-8"),
                             hashlib.sha256,
                         ).hexdigest(),
@@ -137,7 +133,9 @@ def _scan_local_source(repo_path: str) -> SourceScanResult:
                         secret_type=raw.secret_type,
                         detector=raw.detector_source,
                         confidence=raw.detector_confidence,
-                        secret_hash=_fingerprint(raw.matched_string),
+                        secret_hash=hmac.new(
+                            key, raw.matched_string.strip().encode("utf-8"), hashlib.sha256
+                        ).hexdigest(),
                         masked_preview=_mask(raw.matched_string),
                         status="open",
                         commit_sha="working-tree",

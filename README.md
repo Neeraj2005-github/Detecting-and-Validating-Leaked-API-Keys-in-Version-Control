@@ -52,6 +52,16 @@ The validity and provider-rotation integrations are stubs. The local SQLite
 service exercises a fail-closed rotation state machine; it does not contact a
 credential provider or revoke a real credential.
 
+The CP2 command runs the synthetic acceptance rehearsal from current-source
+and history scanning through issuer-side validity checks, linked replacement
+verification, and recovery from all five mandatory negative conditions.
+
+```powershell
+python -m src.shd.cli cp2 --trials 3 --out artifacts/cp2_rehearsal.json
+```
+
+See the [CP2 validation report](docs/cp2-validation-report.md) for the measured results and gate decision.
+
 The primary API application is
 [`src/shd/walker_api.py`](src/shd/walker_api.py), exposed through the
 compatibility entry point [`backend/main.py`](backend/main.py). The CP1/O2
