@@ -1,12 +1,12 @@
 {
   "version": "1.0.0",
-  "repository": "D:\\Detecting secret across version control\\artifacts\\synthetic_repo_v1",
+  "repository": "C:\\Users\\NAINA\\Detecting-and-Validating-Leaked-API-Keys-in-Version-Control\\artifacts\\synthetic_repo_v1",
   "source_oracle": "fixtures/oracle_spec.yaml",
-  "base64_plaintext_sha256": "4f01c74fea7a844263e457f776fd9da32e547181061a0e16e5f0353bfb68ea2e",
+  "base64_plaintext_sha256": "dd45e3575301d857312836719c10deb7d6b64d7a1e6fad0f600e88e3e7b28972",
   "entries": [
     {
       "entry_id": "oracle-aws-head",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "config/application.env",
       "line_number": 1,
       "secret_type": "aws_access_key",
@@ -14,7 +14,7 @@
     },
     {
       "entry_id": "oracle-base64",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "config/application.env",
       "line_number": 3,
       "secret_type": "encoded_secret",
@@ -22,7 +22,7 @@
     },
     {
       "entry_id": "uuid-decoy",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "config/application.env",
       "line_number": 4,
       "secret_type": "uuid",
@@ -30,7 +30,7 @@
     },
     {
       "entry_id": "sha256-decoy",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "config/application.env",
       "line_number": 5,
       "secret_type": "sha256",
@@ -38,7 +38,7 @@
     },
     {
       "entry_id": "mock-key-decoy",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "config/application.env",
       "line_number": 6,
       "secret_type": "mock_key",
@@ -46,7 +46,7 @@
     },
     {
       "entry_id": "webpack-decoy",
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "file_path": "static/app.3f2a9c1d.js",
       "line_number": 1,
       "secret_type": "webpack_hash",
@@ -54,7 +54,7 @@
     },
     {
       "entry_id": "oracle-db-deleted",
-      "commit_sha": "684d7c7055041a5bd5270e8292916e4141279d6a",
+      "commit_sha": "652e3a795c88a6d9b923455e5276ee5158649284",
       "file_path": "config/legacy.env",
       "line_number": 1,
       "secret_type": "mysql_uri",
@@ -62,7 +62,7 @@
     },
     {
       "entry_id": "oracle-branch-token",
-      "commit_sha": "a1db1c0da29b70a3d8ab0b7345b4424c029e11a1",
+      "commit_sha": "e1dd8cb3708e69bb887c5164af2f102bf5397d81",
       "file_path": "config/legacy_auth.env",
       "line_number": 1,
       "secret_type": "generic_token",
@@ -70,7 +70,7 @@
     },
     {
       "entry_id": "oracle-tagged-token",
-      "commit_sha": "18c62b15c2ae40ebcd1e9f261a2f07060ecc9dfa",
+      "commit_sha": "e8b0da24634899bb118ba399ae5071aa0ee0626e",
       "file_path": "config/tagged.env",
       "line_number": 1,
       "secret_type": "generic_token",
@@ -78,7 +78,7 @@
     },
     {
       "entry_id": "oracle-rewritten",
-      "commit_sha": "2fdc5ede13ce2fadffa63df37808a303e1fb10c5",
+      "commit_sha": "0b83dc357ad25ddf404e5789c4209096ba438076",
       "file_path": "config/rewritten.env",
       "line_number": 1,
       "secret_type": "generic_token",

@@ -1,38 +1,67 @@
 {
+<<<<<<< HEAD
   "credential_id": "untested-secret",
   "mttr_ms": 0.42,
+=======
+  "credential_id": "cp1-synthetic-credential",
+  "mttr_ms": 0.5233,
+>>>>>>> refs/remotes/origin/main
   "sandbox": "sqlite-in-memory-offline",
   "state": "VERIFIED_REVOKED",
   "transitions": [
     {
       "detail": "synthetic finding accepted",
       "state": "DETECTED",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     },
     {
       "detail": "source removal does not remove history",
       "state": "EXPOSED_IN_HISTORY",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     },
     {
       "detail": "provider validity is not checked",
       "state": "VALIDITY_UNKNOWN",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     },
     {
       "detail": "synthetic validation reports active",
       "state": "STILL_VALID",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     },
     {
       "detail": "synthetic credential replaced",
       "state": "ROTATED_UNVERIFIED",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     },
     {
       "detail": "verified sandbox revocation",
       "state": "VERIFIED_REVOKED",
+<<<<<<< HEAD
       "timestamp": "2026-12-22T04:19:09.740357+00:00"
+=======
+      "timestamp": "2026-11-27T06:05:42.174967+00:00"
+>>>>>>> refs/remotes/origin/main
     }
   ]
 }

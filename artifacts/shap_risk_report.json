@@ -1,54 +1,26 @@
 {
   "findings": [
     {
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "contributors": [
         {
-          "feature": "High Shannon Entropy (3.68)",
+          "feature": "High Shannon Entropy (3.20)",
           "impact": 0.0
         },
         {
-          "feature": "Normalized Entropy (0.97)",
+          "feature": "Normalized Entropy (0.96)",
           "impact": 0.0
         },
         {
-          "feature": "token_length (20.00)",
+          "feature": "token_length (16.00)",
           "impact": 0.0
         },
         {
-          "feature": "digit_ratio (0.05)",
+          "feature": "digit_ratio (0.06)",
           "impact": 0.0
         },
         {
-          "feature": "uppercase_ratio (0.95)",
-          "impact": 0.0
-        }
-      ],
-      "file_path": "config/application.env",
-      "line_number": 1,
-      "risk_score": 77.5
-    },
-    {
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
-      "contributors": [
-        {
-          "feature": "High Shannon Entropy (4.49)",
-          "impact": 0.0
-        },
-        {
-          "feature": "Normalized Entropy (0.97)",
-          "impact": 0.0
-        },
-        {
-          "feature": "token_length (32.00)",
-          "impact": 0.0
-        },
-        {
-          "feature": "digit_ratio (0.19)",
-          "impact": 0.0
-        },
-        {
-          "feature": "uppercase_ratio (0.44)",
+          "feature": "uppercase_ratio (0.62)",
           "impact": 0.0
         }
       ],
@@ -57,35 +29,7 @@
       "risk_score": 71.5
     },
     {
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
-      "contributors": [
-        {
-          "feature": "High Shannon Entropy (3.73)",
-          "impact": 0.0
-        },
-        {
-          "feature": "Normalized Entropy (0.95)",
-          "impact": 0.0
-        },
-        {
-          "feature": "token_length (23.00)",
-          "impact": 0.0
-        },
-        {
-          "feature": "digit_ratio (0.09)",
-          "impact": 0.0
-        },
-        {
-          "feature": "uppercase_ratio (0.00)",
-          "impact": 0.0
-        }
-      ],
-      "file_path": "config/application.env",
-      "line_number": 3,
-      "risk_score": 71.5
-    },
-    {
-      "commit_sha": "30ba77a3fcd2a6aca01e288263021209aa1f0117",
+      "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
       "contributors": [
         {
           "feature": "High Shannon Entropy (3.48)",
@@ -113,54 +57,26 @@
       "risk_score": 77.5
     },
     {
-      "commit_sha": "684d7c7055041a5bd5270e8292916e4141279d6a",
+      "commit_sha": "e1dd8cb3708e69bb887c5164af2f102bf5397d81",
       "contributors": [
         {
-          "feature": "High Shannon Entropy (4.52)",
+          "feature": "High Shannon Entropy (3.79)",
           "impact": 0.0
         },
         {
-          "feature": "Normalized Entropy (0.96)",
+          "feature": "Normalized Entropy (0.95)",
           "impact": 0.0
         },
         {
-          "feature": "token_length (45.00)",
+          "feature": "token_length (32.00)",
           "impact": 0.0
         },
         {
-          "feature": "digit_ratio (0.09)",
+          "feature": "digit_ratio (0.00)",
           "impact": 0.0
         },
         {
-          "feature": "uppercase_ratio (0.00)",
-          "impact": 0.0
-        }
-      ],
-      "file_path": "config/legacy.env",
-      "line_number": 1,
-      "risk_score": 43.5
-    },
-    {
-      "commit_sha": "a1db1c0da29b70a3d8ab0b7345b4424c029e11a1",
-      "contributors": [
-        {
-          "feature": "High Shannon Entropy (4.15)",
-          "impact": 0.0
-        },
-        {
-          "feature": "Normalized Entropy (0.96)",
-          "impact": 0.0
-        },
-        {
-          "feature": "token_length (33.00)",
-          "impact": 0.0
-        },
-        {
-          "feature": "digit_ratio (0.12)",
-          "impact": 0.0
-        },
-        {
-          "feature": "uppercase_ratio (0.00)",
+          "feature": "uppercase_ratio (0.88)",
           "impact": 0.0
         }
       ],
@@ -170,6 +86,6 @@
     }
   ],
   "formula": "risk = 100 * (0.45*ml_probability + 0.25*still_in_head + 0.15*privilege_tier + 0.15*commit_recency)",
-  "ndcg_at_10": 0.9965233632692889,
-  "ndcg_at_5": 0.954264741448103
+  "ndcg_at_10": 0.9999999999999999,
+  "ndcg_at_5": 0.9999999999999999
 }
