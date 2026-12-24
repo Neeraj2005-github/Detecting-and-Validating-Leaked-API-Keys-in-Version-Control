@@ -1,6 +1,6 @@
 """Numeric-only registry for the existing detector feature extractor."""
 
-from math import isfinite
+from math import isfinite, ulp
 
 from backend.ml.detector import (
     FEATURE_NAMES, NEGATIVE_KEYWORDS, POSITIVE_KEYWORDS, extract_14_features,
@@ -53,4 +53,8 @@ def validate_vector(vector: dict) -> list[float]:
 
 def extract_vector(token: str, path: str, line: str, *, encoded: bool = False) -> list[float]:
     """Return only numeric features; this boundary has no label input."""
-    return validate_vector(extract_14_features(token, path, line, is_base64_encoded=encoded))
+    vector = extract_14_features(token, path, line, is_base64_encoded=encoded)
+    # Summing Shannon entropy can round above the theoretical maximum.
+    if 1 < vector["normalized_entropy"] <= 1 + 8 * ulp(1.0):
+        vector["normalized_entropy"] = 1.0
+    return validate_vector(vector)
