@@ -21,7 +21,7 @@ jobs:
       - name: Self-scan repository
         run: gitleaks detect --source . --config gitleaks-selfscan.toml --report-format json --report-path /tmp/secretguard-selfscan.json --no-banner
       - name: Seed test repository
-        run: python testdata/seed_repo.py
+        run: python testdata/seed_repo.py --repository testdata/seeded_repo
       - name: Train test model
         run: python -m backend.ml_filter.train
       - name: Python suite and combined coverage gate
@@ -61,8 +61,8 @@ jobs:
         with:
           name: comparison-reports
           path: |
-            artifacts/comparison.json
-            docs/comparison.md
+            runtime/experiments/v1/baseline-*/comparison.json
+            runtime/experiments/v1/baseline-*/comparison.md
           if-no-files-found: error
 
   pip-audit:
@@ -144,7 +144,7 @@ jobs:
       - name: Install fixture-generation dependencies
         run: pip install "GitPython==3.2.1" "PyYAML==6.0.*"
       - name: Seed test repository
-        run: python testdata/seed_repo.py
+        run: python testdata/seed_repo.py --repository testdata/seeded_repo
       - name: Build container
         run: docker build -t secretguard-cp1 .
       - name: Scan a read-only mount with a read-only root

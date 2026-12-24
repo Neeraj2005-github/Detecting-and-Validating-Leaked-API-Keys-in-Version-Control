@@ -8,6 +8,8 @@ import pytest
 
 from backend.services.audit_log import append_audit, verify_chain
 from backend.services.cp2_campaign import run_campaign
+from backend.services.cp2_campaign import verify_exposure
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 from backend.services.synthetic_credentials import SyntheticCredentialRegistry
 
 
@@ -59,3 +61,54 @@ def test_cp2_campaign_runs_history_validity_rotation_and_recovery():
         assert case["candidate"]["decision"] != "rotation_verified"
         assert case["recovery"]["decision"] == "rotation_verified"
     assert report["summary"]["kpi4_unsafe_closures"] == 0
+
+
+def test_wrong_finding_receipt_and_unavailable_issuer_hold_closure(tmp_path):
+    audit = tmp_path / "input.json"
+    receipt = append_audit(audit, "scanner", "finding_observed", "different-finding")
+    with closing(sqlite3.connect(":memory:")) as connection:
+        issuer = SyntheticCredentialRegistry(connection)
+        issuer.seed("original", active=True)
+        issuer.rotate("original", "replacement")
+        options = {
+            "history_found": True, "audit": audit, "audit_tail": receipt["entry_hash"],
+            "approved_policy": "fixture-policy", "observed_policy": "fixture-policy",
+        }
+        assert verify_exposure(issuer, "original", "replacement", **options) == (
+            "not_checked", "audit_evidence_invalid",
+        )
+        receipt = append_audit(audit, "scanner", "finding_observed", "original")
+    options["audit_tail"] = receipt["entry_hash"]
+    assert verify_exposure(issuer, "original", "replacement", **options) == (
+        "unknown", "issuer_unavailable",
+    )
+    assert issuer.check_rotation("original", "replacement") == "issuer_unavailable"
+
+
+def test_evidence_writer_preserves_existing_export():
+    first = new_run_directory("fixture")
+    second = new_run_directory("fixture")
+    assert first != second
+    output = first / "report.json"
+    write_json_once(output, {"decision": "hold"})
+    with pytest.raises(FileExistsError):
+        write_json_once(output, {"decision": "close"})
+    assert json.loads(output.read_text(encoding="utf-8")) == {"decision": "hold"}
+
+def test_frozen_oracle_refused_before_creating_a_fixture(tmp_path):
+    from backend.services.fixture_generator import generate_fixture
+
+    oracle = tmp_path / "oracle.json"
+    oracle.write_bytes(b"historical evidence")
+    repository = tmp_path / "repository"
+    with pytest.raises(FileExistsError):
+        generate_fixture(repository, oracle)
+    assert oracle.read_bytes() == b"historical evidence"
+    assert not repository.exists()
+
+    repository.mkdir()
+    marker = repository / "keep.txt"
+    marker.write_bytes(b"existing data")
+    with pytest.raises(FileExistsError):
+        generate_fixture(repository, tmp_path / "new.json")
+    assert marker.read_bytes() == b"existing data"

@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Iterable
 
+from backend.evaluation_rates import confusion_metrics
 from backend.ml.detector import PATTERNS, detect_lines, shannon_entropy
 from backend.scanner.history_walker import walk_history
 from backend.services.artifact_store import save_cp1_artifact
@@ -44,24 +45,23 @@ def _truth(oracle: dict[str, Any]) -> tuple[set[tuple[str, int]], set[tuple[str,
     return true, decoys, active
 
 
-def _metrics(predicted: set[tuple[str, int]], true: set[tuple[str, int]], decoys: set[tuple[str, int]], active: set[tuple[str, int]]) -> dict[str, float | int]:
+def _metrics(predicted: set[tuple[str, int]], true: set[tuple[str, int]], decoys: set[tuple[str, int]], active: set[tuple[str, int]]) -> dict[str, Any]:
     tp = len(predicted & true)
-    fp = len(predicted & decoys) + len(predicted - true - decoys)
+    fp = len(predicted & decoys)
     fn = len(true - predicted)
-    negatives = max(1, len(decoys))
-    precision = tp / max(1, tp + fp)
-    recall = tp / max(1, tp + fn)
-    fpr = len(predicted & decoys) / negatives
+    tn = len(decoys) - fp
+    rates = confusion_metrics(tp, fp, fn, tn)
     historical = true - active
     return {
+        "evaluation_unit": "labeled_path_line",
         "true_positives": tp,
         "false_positives": fp,
         "false_negatives": fn,
-        "precision": precision,
-        "recall": recall,
-        "f1_score": 2 * precision * recall / max(1e-12, precision + recall),
-        "historical_secrets_found_percent": 100 * len(predicted & historical) / max(1, len(historical)),
-        "false_positive_rate": fpr,
+        "true_negatives": tn,
+        "unlabeled_alert_locations": len(predicted - true - decoys),
+        **rates,
+        "f1_score": rates["f1"],
+        "historical_secrets_found_percent": 100 * len(predicted & historical) / len(historical) if historical else None,
         "unsafe_outcome_count": len(active - predicted),
     }
 

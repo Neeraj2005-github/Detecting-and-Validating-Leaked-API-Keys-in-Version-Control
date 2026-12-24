@@ -57,10 +57,12 @@ and history scanning through issuer-side validity checks, linked replacement
 verification, and recovery from all five mandatory negative conditions.
 
 ```powershell
-python -m src.shd.cli cp2 --trials 3 --out artifacts/cp2_rehearsal.json
+python -m src.shd.cli cp2 --trials 3
 ```
 
 See the [CP2 validation report](docs/cp2-validation-report.md) for the measured results and gate decision.
+New runs write evidence under `runtime/experiments/v1/`. See the
+[recovery report](docs/cp2-recovery-01.md) for the regression and evidence review.
 
 The primary API application is
 [`src/shd/walker_api.py`](src/shd/walker_api.py), exposed through the
@@ -322,7 +324,8 @@ lifecycle ground truth. See
 
 `backend/ml/detector.py` defines provider patterns, `shannon_entropy()`,
 `extract_14_features()`, model loading, and candidate detection.
-`backend/ml/xgboost_rigour.py` runs frozen-split XGBoost ablations.
+`backend/ml/xgboost_rigour.py` returns the withdrawal status for the historical
+ablation. See the [RE-01 evidence withdrawal register](docs/research-evaluation/re01/ml-withdrawal.md).
 `backend/ml/shap_risk_scorer.py` computes TreeSHAP contributions and ranking
 metrics. If the persisted model is missing, the detector builds a deterministic
 lightweight model; a corrupt model is logged and rebuilt.

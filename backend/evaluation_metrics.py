@@ -8,6 +8,7 @@ import joblib
 import git
 
 from backend.classification.classifier import classify
+from backend.evaluation_rates import confusion_metrics
 from backend.detection.gitleaks_runner import run_gitleaks
 from backend.detection.normalizer import normalize
 from backend.ml_filter.features import FEATURE_COLUMNS
@@ -18,23 +19,12 @@ MODEL_PATH = ROOT / "backend" / "ml_filter" / "model.pkl"
 
 
 def _metrics(labels: list[bool], predictions: list[bool]) -> dict[str, object]:
-    tp = sum(label and prediction for label, prediction in zip(labels, predictions))
-    fp = sum(not label and prediction for label, prediction in zip(labels, predictions))
-    fn = sum(label and not prediction for label, prediction in zip(labels, predictions))
-    tn = sum(not label and not prediction for label, prediction in zip(labels, predictions))
-    precision = tp / (tp + fp) if tp + fp else 0.0
-    recall = tp / (tp + fn) if tp + fn else 0.0
-    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
-    return {
-        "tp": tp,
-        "fp": fp,
-        "fn": fn,
-        "tn": tn,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "false_positive_rate": fp / (fp + tn) if fp + tn else 0.0,
-    }
+    pairs = list(zip(labels, predictions, strict=True))
+    tp = sum(label and prediction for label, prediction in pairs)
+    fp = sum(not label and prediction for label, prediction in pairs)
+    fn = sum(label and not prediction for label, prediction in pairs)
+    tn = sum(not label and not prediction for label, prediction in pairs)
+    return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, **confusion_metrics(tp, fp, fn, tn)}
 
 
 def evaluate() -> dict[str, object]:
@@ -96,7 +86,9 @@ def evaluate() -> dict[str, object]:
         "split_sizes": {name: len(ids) for name, ids in split.items()},
         "baseline_A_gitleaks_only": _metrics(test_labels, test_a),
         "baseline_B_gitleaks_plus_ml_filter": _metrics(test_labels, test_b),
-        "evaluation_valid": True,
+        "evaluation_valid": False,
+        "evidence_status": "NON-GENERALIZABLE",
+        "evaluation_unit": "labeled_example",
         "evaluation_error": None,
         "test_ids": [examples[index]["id"] for index in test_indices],
     }

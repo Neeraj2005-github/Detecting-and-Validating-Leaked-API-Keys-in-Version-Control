@@ -1,12 +1,11 @@
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
 pytestmark = pytest.mark.req("FR-3")
 
 from backend.ml_filter import evaluate as evaluate_module
+from backend.ml_filter import train as train_module
 from backend.ml_filter.features import extract_features
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -46,11 +45,14 @@ def test_extract_features_handles_empty_and_short_inputs_without_exception():
         assert all(isinstance(result[key], (int, float)) for key in result)
 
 
-def test_train_script_generates_model_and_metrics():
-    model_path = REPO_ROOT / "backend" / "ml_filter" / "model.pkl"
-    metrics_path = REPO_ROOT / "reports" / "baseline_metrics.json"
+@pytest.fixture(scope="module")
+def training_run():
+    return train_module.main()
 
-    subprocess.run([sys.executable, "-m", "backend.ml_filter.train"], cwd=REPO_ROOT, check=True)
+
+def test_train_script_generates_model_and_metrics(training_run):
+    model_path = training_run / "model.pkl"
+    metrics_path = training_run / "baseline_metrics.json"
 
     assert model_path.exists()
     assert model_path.stat().st_size > 0
@@ -66,14 +68,8 @@ def test_train_script_generates_model_and_metrics():
     assert base_b_fpr <= base_a
 
 
-def test_evaluate_main_generates_report_and_metrics():
-    model_path = REPO_ROOT / "backend" / "ml_filter" / "model.pkl"
-    if not model_path.exists():
-        subprocess.run([sys.executable, "-m", "backend.ml_filter.train"], cwd=REPO_ROOT, check=True)
-
-    evaluate_module.main()
-
-    metrics_path = REPO_ROOT / "reports" / "baseline_metrics.json"
+def test_evaluate_main_generates_report_and_metrics(training_run):
+    metrics_path = evaluate_module.main(training_run) / "baseline_metrics.json"
     assert metrics_path.exists()
     metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
     assert "baseline_A_gitleaks_only" in metrics

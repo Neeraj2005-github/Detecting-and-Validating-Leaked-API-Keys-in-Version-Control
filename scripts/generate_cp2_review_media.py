@@ -6,11 +6,15 @@ import io
 import json
 import os
 import struct
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from backend.services.experiment_outputs import new_run_directory, write_text_once
+
 ARTIFACTS = ROOT / "artifacts"
 WIDTH, HEIGHT = 1280, 720
 INK, PAPER, MUTED = "#152421", "#eef6ef", "#4b6e65"
@@ -87,6 +91,7 @@ def main() -> None:
     report = json.loads((ARTIFACTS / "cp2_rehearsal.json").read_text(encoding="utf-8"))
     if not report["rehearsal_passed"]:
         raise SystemExit("Review media requires a completed rehearsal")
+    output = new_run_directory("cp2-review-media")
     summary = report["summary"]
     trial = report["trials"][0]
     cases = {case["id"]: case for case in trial["cases"]}
@@ -112,12 +117,12 @@ def main() -> None:
           "Independent review and historical detection improvement pending."]),
     ]
     frames = [walkthrough_frame(*scene, index) for index, scene in enumerate(stages, start=1)]
-    write_video(ARTIFACTS / "cp2_demo.avi", frames, seconds_per_scene=8)
+    write_video(output / "cp2_demo.avi", frames, seconds_per_scene=8)
     log = ["# CP2 demonstration video log", ""]
     for index, (title, subtitle, lines) in enumerate(stages):
         log.extend([f"## 00:{index * 8:02d} {title}", "", subtitle + ".", "",
                     *[f"- {line}" for line in lines], ""])
-    (ROOT / "docs" / "cp2-demo-log.md").write_text("\n".join(log), encoding="utf-8")
+    write_text_once(output / "cp2-demo-log.md", "\n".join(log))
 
     poster, draw = page("Detecting secrets across Git history", "A capstone rehearsal linking exposure to issuer-side rotation evidence")
     points = [
@@ -134,7 +139,8 @@ def main() -> None:
         draw.text((265, y - 2), description, fill=INK, font=font(23))
         draw.line((74, y + 49, 1206, y + 49), fill=RULE, width=1)
     draw.text((74, 646), "Evidence  /  artifacts/cp2_rehearsal.json", fill=MUTED, font=font(20))
-    poster.save(ARTIFACTS / "cp2_poster.png")
+    poster.save(output / "cp2_poster.png")
+    print(f"Evidence: {output}")
 
 
 if __name__ == "__main__":

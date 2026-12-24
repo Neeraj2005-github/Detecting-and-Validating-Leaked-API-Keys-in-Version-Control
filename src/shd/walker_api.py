@@ -52,7 +52,7 @@ from backend.detection.normalizer import normalize
 from backend.scanner.history_walker import walk_history
 from backend.services.benchmark_engine import run_benchmark
 from backend.services.rotation_state_machine import rotate
-from backend.services.artifact_store import save_cp1_artifact
+from backend.services.artifact_store import load_cp1_artifact, save_cp1_artifact
 from backend.services.fixture_generator import generate_fixture
 from backend.services.repository_ingestion import clone_https_repository, validate_https_url
 from backend.services.coverage import build_coverage
@@ -66,6 +66,9 @@ O1_REPRODUCTION_PATH = PROJECT_ROOT / "artifacts" / "o1_reproduction_log.json"
 O1_CONTRACT_PATH = PROJECT_ROOT / "backend" / "data" / "o1_engineering_contract.json"
 ROTATED_FINDINGS_PATH = PROJECT_ROOT / "artifacts" / "cp1_rotated_findings.json"
 _rotated_findings: set[str] = set()
+_rotation_lock = threading.Lock()
+_generated_cp1_fixture: Path | None = None
+_fixture_lock = threading.Lock()
 if ROTATED_FINDINGS_PATH.exists():
     try:
         stored_rotations = json.loads(ROTATED_FINDINGS_PATH.read_text(encoding="utf-8"))
@@ -150,7 +153,14 @@ class APIRotateRequest(BaseModel):
 
 
 def _cp1_fixture_path() -> Path:
-    return PROJECT_ROOT / "artifacts" / "synthetic_repo_v1"
+    global _generated_cp1_fixture
+    bundled = PROJECT_ROOT / "artifacts" / "synthetic_repo_v1"
+    if (bundled / ".git").exists():
+        return bundled
+    with _fixture_lock:
+        if _generated_cp1_fixture is None:
+            _generated_cp1_fixture = Path(generate_fixture()["repository"])
+        return _generated_cp1_fixture
 
 
 def _cp1_repo_path(request: CP1ScanRequest) -> tuple[Path, tempfile.TemporaryDirectory[str] | None]:
@@ -401,8 +411,10 @@ def get_session() -> Generator[Session, None, None]:
 def startup() -> None:
     init_db()
     ensure_model()
-    if not (_cp1_fixture_path() / ".git").exists():
-        generate_fixture()
+    stored = load_cp1_artifact("cp1_rotated_findings", ROTATED_FINDINGS_PATH)
+    if isinstance(stored, dict):
+        with _rotation_lock:
+            _rotated_findings.update(stored.get("finding_ids", []))
 
 
 def _read_json_file(path: Path) -> dict[str, object]:
@@ -557,7 +569,9 @@ def _set_stage_substep(
             existing["duration_ms"] = duration_ms
 
 
-def _run_stage(job_id: str, name: str, operation, sub_step: str | None = None) -> object:
+def _run_stage(
+    job_id: str, name: str, operation, sub_step: str | None = None, *, inline: bool = False
+) -> object:
     stage_index = STAGE_NAMES.index(name)
     with _scan_jobs_lock:
         job = _scan_jobs[job_id]
@@ -568,11 +582,12 @@ def _run_stage(job_id: str, name: str, operation, sub_step: str | None = None) -
         started = time.monotonic()
     if sub_step:
         _set_stage_substep(job_id, name, sub_step, "running")
-    future = _scan_stage_executor.submit(operation)
+    future = None if inline else _scan_stage_executor.submit(operation)
     try:
-        value = future.result(timeout=STAGE_TIMEOUTS.get(name, STAGE_TIMEOUT_SECONDS))
+        value = operation() if future is None else future.result(timeout=STAGE_TIMEOUTS.get(name, STAGE_TIMEOUT_SECONDS))
     except FuturesTimeoutError:
-        future.cancel()
+        if future is not None:
+            future.cancel()
         raise TimeoutError(f"Stage timed out: {name}")
     except Exception as exc:
         raise RuntimeError(str(exc)) from exc
@@ -623,7 +638,6 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
             _set_stage_substep(job_id, "scan", "coverage_walk", "running", active=False)
             gitleaks_started = time.monotonic()
             gitleaks_future = _scan_stage_executor.submit(run_gitleaks, str(repository))
-            _set_stage_substep(job_id, "scan", "coverage_walk", "running", active=False)
             coverage_started = time.monotonic()
             coverage_future = _scan_stage_executor.submit(build_coverage, repository)
             _set_stage_substep(job_id, "scan", "gitleaks_subprocess", "running")
@@ -648,7 +662,7 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
             _set_stage_substep(job_id, "scan", "scan_parallel_total", "done", int((time.monotonic() - scan_started) * 1000))
             return raw_findings, coverage
 
-        raw_findings, coverage = _run_stage(job_id, "scan", scan_parallel)
+        raw_findings, coverage = _run_stage(job_id, "scan", scan_parallel, inline=True)
         _set_stage_count(job_id, "scan", len(raw_findings))
         _set_stage_count(job_id, "preflight", len(coverage["refs"]["branches"]) + len(coverage["refs"]["tags"]))
 
@@ -963,17 +977,12 @@ def cp1_rotate(finding_id: str, request: CP1RotateRequest | None = None) -> dict
     """Execute the offline-safe four-step rotation state machine."""
     result = rotate(finding_id, force_failure=bool(request and request.force_failure))
     if result.get("state") == "VERIFIED_REVOKED":
-        _rotated_findings.add(finding_id)
-        ROTATED_FINDINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        ROTATED_FINDINGS_PATH.write_text(
-            json.dumps(sorted(_rotated_findings), indent=2) + "\n",
-            encoding="utf-8",
-        )
-        save_cp1_artifact(
-            "cp1_rotated_findings",
-            {"finding_ids": sorted(_rotated_findings)},
-            ROTATED_FINDINGS_PATH,
-        )
+        with _rotation_lock:
+            updated = _rotated_findings | {finding_id}
+            save_cp1_artifact(
+                "cp1_rotated_findings", {"finding_ids": sorted(updated)}, ROTATED_FINDINGS_PATH,
+            )
+            _rotated_findings.update(updated)
         result["finding_id"] = finding_id
         result["status"] = "VERIFIED_REVOKED"
     return result
@@ -1313,7 +1322,7 @@ def baseline_metrics(response: Response) -> dict[str, object]:
             "dataset_size": 0,
             "test_set_size": 0,
         }
-    BASELINE_METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    save_cp1_artifact("baseline_metrics", report, BASELINE_METRICS_PATH)
     return report
 
 

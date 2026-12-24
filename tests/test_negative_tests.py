@@ -49,12 +49,11 @@ def test_nt4_audit_tampering_is_detected(tmp_path):
     assert not verify_chain(path)
 
 
-def test_nt5_config_change_requires_review(tmp_path):
-    lock = Path("config.lock")
-    original = lock.read_text(encoding="ascii")
-    try:
-        lock.write_text("tampered", encoding="ascii")
-        with pytest.raises(RuntimeError, match="config.lock"):
-            run_gitleaks(str(tmp_path))
-    finally:
-        lock.write_text(original, encoding="ascii")
+def test_nt5_config_change_requires_review(tmp_path, monkeypatch):
+    from backend.detection import gitleaks_runner
+
+    lock = tmp_path / "config.lock"
+    lock.write_text("tampered", encoding="ascii")
+    monkeypatch.setattr(gitleaks_runner, "CONFIG_LOCK", lock)
+    with pytest.raises(RuntimeError, match="config.lock"):
+        run_gitleaks(str(tmp_path))

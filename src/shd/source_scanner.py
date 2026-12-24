@@ -44,6 +44,13 @@ def _is_binary(data: bytes) -> bool:
     return b"\x00" in data
 
 
+def _fingerprint(value: str, *, key: bytes | None = None) -> str:
+    signing_key = key if key is not None else os.getenv("SHD_HMAC_KEY", "").encode("utf-8")
+    if not signing_key:
+        raise RuntimeError("SHD_HMAC_KEY is required")
+    return hmac.new(signing_key, value.strip().encode("utf-8"), hashlib.sha256).hexdigest()
+
+
 def _mask(value: str) -> str:
     value = value.strip()
     if len(value) <= 8:
@@ -133,9 +140,7 @@ def _scan_local_source(repo_path: str, *, hmac_key: bytes | None = None) -> Sour
                         secret_type=raw.secret_type,
                         detector=raw.detector_source,
                         confidence=raw.detector_confidence,
-                        secret_hash=hmac.new(
-                            key, raw.matched_string.strip().encode("utf-8"), hashlib.sha256
-                        ).hexdigest(),
+                        secret_hash=_fingerprint(raw.matched_string, key=key),
                         masked_preview=_mask(raw.matched_string),
                         status="open",
                         commit_sha="working-tree",

@@ -9,11 +9,11 @@ pytest --cov=src --cov-report=html --cov-report=term
 Record the resulting overall and per-secret-type precision, recall, F1, and
 finite-candidate FPR here after the dataset manifest is frozen.
 
-## FPR Definition
+## False-positive measures
 
-This project defines FPR as `FP / (TP + FP)`, the false-positive share of
-emitted findings. A conventional `FP / (FP + TN)` rate is not used because the
-population of non-secret strings in repository history is not enumerable.
+FDR is `FP / (TP + FP)`, the false-positive share of emitted findings.
+FPR is `FP / (FP + TN)` and requires a defined negative population. Unavailable
+or zero denominators are reported as undefined.
 
 ## Deferred Objectives
 

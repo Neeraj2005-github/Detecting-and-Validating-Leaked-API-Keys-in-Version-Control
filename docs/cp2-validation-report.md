@@ -7,11 +7,11 @@
 From the repository root, use the Python environment described in the [installation guide](installation-guide.md). Git must be on PATH.
 
 ```powershell
-python -m src.shd.cli cp2 --trials 3 --out artifacts/cp2_rehearsal.json
+python -m src.shd.cli cp2 --trials 3
 python -m pytest tests/test_cp2_campaign.py
 ```
 
-The command creates and removes an isolated Git fixture under `runtime/`. It accepts a trial count and an evidence output path. Without an output path it writes JSON to standard output. Exit code 0 means the synthetic rehearsal met its oracle, and exit code 1 indicates a mismatch. A setup failure exits with an error. The JSON field `formal_acceptance` records the gate decision separately from the command exit status.
+The command creates and removes an isolated Git fixture under `runtime/`. Each run writes evidence under a unique `runtime/experiments/v1/` directory. Without an explicit export path the command also writes JSON to standard output. Explicit exports require an unused path. Exit code 0 means the synthetic rehearsal met its oracle, and exit code 1 indicates a mismatch. A setup failure exits with an error. The JSON field `formal_acceptance` records the gate decision separately from the command exit status.
 
 The fixture generates a current-source case and a committed database URI whose file is later removed from HEAD. The existing O2 walker and detector search the generated history. The synthetic issuer receives only fixture record IDs. Its SQLite database is in memory, and the command makes no credential-provider calls. The database URI uses a reserved `.invalid` hostname.
 

@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import os
 import subprocess
 import zipfile
@@ -8,14 +7,13 @@ from pathlib import Path
 
 import git
 
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 from src.shd.source_scanner import scan_source
 
 
 def _evidence(name: str, payload: dict) -> Path:
-    root = Path("artifacts/evidence") / name
-    root.mkdir(parents=True, exist_ok=True)
-    path = root / "result.json"
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    path = new_run_directory(name) / "result.json"
+    write_json_once(path, payload)
     return path
 
 

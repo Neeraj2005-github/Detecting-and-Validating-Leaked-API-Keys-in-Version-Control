@@ -8,14 +8,14 @@ from typing import Any
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 from src.shd.walker_db import CP1ArtifactRow, SessionLocal, init_db
 
 
 def save_cp1_artifact(name: str, payload: dict[str, Any], path: str | Path) -> Path:
-    """Write JSON and upsert the payload into the configured SQLAlchemy DB."""
-    output = Path(path)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+    """Preserve run evidence and refresh the separate mutable database cache."""
+    output = new_run_directory(name) / Path(path).name
+    write_json_once(output, payload)
     try:
         init_db()
         with SessionLocal() as session:

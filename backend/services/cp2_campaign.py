@@ -18,7 +18,7 @@ from typing import Any
 
 import git
 
-from backend.ml.detector import MODEL_PATH, detect_lines, ensure_model
+from backend.ml.detector import detect_lines
 from backend.scanner.history_walker import walk_history
 from backend.services.audit_log import append_audit, verify_chain
 from backend.services.fixture_generator import AUTHOR, COMMIT_DATE, generate_fixture
@@ -42,7 +42,6 @@ def policy_digest() -> str:
     for filename in POLICY_FILES:
         digest.update(filename.encode("utf-8"))
         digest.update(hashlib.sha256((ROOT / filename).read_bytes()).digest())
-    digest.update(MODEL_PATH.read_bytes() if MODEL_PATH.is_file() else b"MODEL_MISSING")
     return digest.hexdigest()
 
 
@@ -87,7 +86,10 @@ def verify_exposure(
         return "not_checked", "configuration_changed"
     if not history_found:
         return "not_checked", "history_evidence_missing"
-    if not verify_chain(audit, expected_tail=audit_tail):
+    if not verify_chain(
+        audit, expected_tail=audit_tail, finding_id=finding_id,
+        actions=("finding_observed", "recovery_finding_observed"),
+    ):
         return "not_checked", "audit_evidence_invalid"
     status = registry.check(finding_id, timeout=timeout)
     if status.validity == "unknown":
@@ -208,7 +210,7 @@ def _location(finding: dict[str, Any]) -> tuple[str, str, int]:
 def _scan_locations(repo_path: Path) -> set[tuple[str, str, int]]:
     return {
         (item.commit_sha, item.file_path, item.line_number)
-        for item in detect_lines(walk_history(repo_path)) if not item.is_false_positive
+        for item in detect_lines(walk_history(repo_path), rules_only=True) if not item.is_false_positive
     }
 
 
@@ -222,7 +224,6 @@ def run_campaign(*, trials: int = 3) -> dict[str, Any]:
     runtime = ROOT / "runtime"
     runtime.mkdir(exist_ok=True)
     report_trials = []
-    ensure_model()
     approved_policy = policy_digest()
     with tempfile.TemporaryDirectory(prefix="cp2-", dir=runtime) as temporary:
         work = Path(temporary)
@@ -294,7 +295,31 @@ def run_campaign(*, trials: int = 3) -> dict[str, Any]:
         and case["expected"]["decision"] != "rotation_verified"
         for case in runs
     )
+    validity_labels = ("active", "inactive", "unknown", "not_checked")
+    validity_matrices = {
+        arm: {
+            expected: {
+                predicted: sum(
+                    case["expected"]["validity"] == expected and case[arm]["validity"] == predicted
+                    for case in adjudicated
+                )
+                for predicted in validity_labels
+            }
+            for expected in validity_labels if expected != "not_checked"
+        }
+        for arm in ("baseline", "candidate")
+    }
     summary = {
+        "unique_scenarios": len(oracle["cases"]),
+        "repeated_trials": trials,
+        "independent_evaluation_cases": 0,
+        "initial_case_executions": len(runs),
+        "validity_scored_executions": len(adjudicated),
+        "validity_confusion_matrices_expected_by_predicted": validity_matrices,
+        "negative_recovery_verified_executions": sum(
+            case["recovery"] is not None and case["recovery"]["decision"] == "rotation_verified"
+            for case in negatives
+        ),
         "kpi1_historical_count_per_trial_both_arms": [trial["historical_secrets_found"] for trial in report_trials],
         "kpi2_eligible_cases_per_trial": len(adjudicated) // trials,
         "kpi2_baseline_accuracy_percent": 100 * sum(
@@ -328,6 +353,7 @@ def run_campaign(*, trials: int = 3) -> dict[str, Any]:
     return {
         "schema_version": 1,
         "fixture_version": oracle["version"],
+        "detector_mode": "deterministic_rules_only",
         "oracle_sha256": hashlib.sha256(ORACLE.read_bytes()).hexdigest(),
         "fixture_commits": sorted({item["commit_sha"] for item in history_oracle["entries"]}),
         "current_source_fixture_detected": current_found,

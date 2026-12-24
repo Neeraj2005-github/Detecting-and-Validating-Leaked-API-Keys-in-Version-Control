@@ -29,12 +29,15 @@ def append_audit(path: str | Path, actor: str, action: str, finding_id: str, det
     return entry
 
 
-def verify_chain(path: str | Path, *, expected_tail: str | None = None) -> bool:
+def verify_chain(
+    path: str | Path, *, expected_tail: str | None = None,
+    finding_id: str | None = None, actions: tuple[str, ...] = (),
+) -> bool:
     audit_path = Path(path)
     try:
         entries = json.loads(audit_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return expected_tail is None
+        return expected_tail is None and finding_id is None and not actions
     except (OSError, ValueError):
         return False
     if not isinstance(entries, list):
@@ -49,4 +52,14 @@ def verify_chain(path: str | Path, *, expected_tail: str | None = None) -> bool:
         if saved_hash != hashlib.sha256(canonical).hexdigest():
             return False
         previous = saved_hash
-    return expected_tail is None or (bool(entries) and previous == expected_tail)
+    if expected_tail is not None and (not entries or previous != expected_tail):
+        return False
+    if finding_id is not None or actions:
+        if not entries:
+            return False
+        last = entries[-1]
+        if finding_id is not None and last.get("finding_id") != finding_id:
+            return False
+        if actions and last.get("action") not in actions:
+            return False
+    return True

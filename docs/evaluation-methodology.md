@@ -1,5 +1,9 @@
 # Evaluation Methodology
 
+RE-01 withdrew the label-conditioned ablation. Other archived scores on these
+synthetic inputs remain non-generalizable. See the [withdrawal register](research-evaluation/re01/ml-withdrawal.md)
+and [historical comparison](research-evaluation/re01/historical-analysis.md).
+
 ## Detection benchmark
 
 [`backend/services/benchmark_engine.py`](../backend/services/benchmark_engine.py)

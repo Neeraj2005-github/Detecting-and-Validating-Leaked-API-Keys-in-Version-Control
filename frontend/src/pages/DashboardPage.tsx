@@ -59,7 +59,7 @@ function mapFinding(finding: any): Finding {
 }
 
 function formatMetric(value: number) {
-  if (!Number.isFinite(value)) return 'Run `evaluate.py` to populate';
+  if (!Number.isFinite(value)) return 'NOT AVAILABLE';
   return value.toFixed(value >= 1 ? 0 : 3).replace(/\.0+$/, '');
 }
 
@@ -126,8 +126,10 @@ export default function DashboardPage() {
     });
 
     const comparisonStart = (document as jsPDF & { lastAutoTable?: { finalY: number } }).lastAutoTable?.finalY ?? 40;
+    const evidenceStatus = baselineMetrics?.evidence_status ?? baselineMetrics?.evaluation_error;
+    if (evidenceStatus) document.text(evidenceStatus, 14, comparisonStart + 7);
     autoTable(document, {
-      startY: comparisonStart + 8,
+      startY: comparisonStart + (evidenceStatus ? 12 : 8),
       head: [['Metric', 'Baseline A - Gitleaks only', 'Baseline B - Gitleaks + ML filter']],
       body: ['Precision', 'Recall', 'F1 score', 'False-Positive Rate'].map((label) => {
         const key = label === 'F1 score' ? 'f1' : label === 'False-Positive Rate' ? 'false_positive_rate' : label.toLowerCase();
@@ -173,6 +175,8 @@ export default function DashboardPage() {
           <h2>Baseline Metrics Comparison</h2>
           <span>Evaluation dataset: n={baselineMetrics?.dataset_size ?? 'NOT_AVAILABLE'} labeled examples</span>
         </div>
+        {baselineMetrics?.evidence_status && <p>{baselineMetrics.evidence_status}. Legacy synthetic evaluation.</p>}
+        {baselineMetrics?.evaluation_error && <p>{baselineMetrics.evaluation_error}</p>}
 
         <div className="baseline-grid">
           <div className="baseline-card">

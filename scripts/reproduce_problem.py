@@ -56,12 +56,12 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=_PROJECT_ROOT,
+        default=None,
         help=(
             "Directory where artifact files are written.  "
-            "JSON → <output-dir>/artifacts/o1_reproduction_log.json, "
-            "Markdown → <output-dir>/docs/o1_reproduction_log.md.  "
-            "Defaults to the project root."
+            "JSON: <output-dir>/artifacts/o1_reproduction_log.json, "
+            "Markdown: <output-dir>/docs/o1_reproduction_log.md.  "
+            "Defaults to a new versioned evidence directory."
         ),
     )
     parser.add_argument(
@@ -160,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
         result = run_reproduction(repo_dir=repo_dir)
 
         # Save artifacts -------------------------------------------------
-        output_dir: Path = args.output_dir.resolve()
+        output_dir = args.output_dir.resolve() if args.output_dir else None
         json_path, md_path = save_artifacts(result, output_dir)
         logger.info("Artifacts saved:")
         logger.info("  JSON     → %s", json_path)

@@ -421,7 +421,7 @@ function BenchmarkPage({ benchmark, setBenchmark, busy, run, expanded, setExpand
   const format = (value: any, suffix = '%') => Number.isFinite(value) ? `${Number(value).toFixed(1)}${suffix}` : 'NOT MEASURED';
   const runBenchmark = () => run('benchmark', runCp1Benchmark, (result: any) => setBenchmark(benchmarkRows(result.approaches ?? [])));
   return <div className="vg-page">
-    <SectionHeading eyebrow="Measured performance" title="AI Benchmarks" subtitle="Only recorded benchmark results are shown. Missing values are labeled NOT MEASURED." action={<ProductButton onClick={runBenchmark} icon={<RotateCw size={15} />}>{busy === 'benchmark' ? 'Running...' : 'Run live benchmark'}</ProductButton>} />
+    <SectionHeading eyebrow="Synthetic evaluation" title="AI Benchmarks" subtitle="NON-GENERALIZABLE. Results describe the bundled synthetic benchmark." action={<ProductButton onClick={runBenchmark} icon={<RotateCw size={15} />}>{busy === 'benchmark' ? 'Running...' : 'Run live benchmark'}</ProductButton>} />
     <section className="vg-panel">
       {benchmark.length === 0
         ? <p className="vg-empty-queue">NOT MEASURED. Run the benchmark when the backend and its fixture dataset are available.</p>
@@ -479,11 +479,9 @@ function Health({ overview }: any) {
   })}</div>;
 }
 function Ablation({ overview }: any) {
-  const rows = overview?.extras?.xgboost_ablation?.stages ?? [];
-  if (rows.length === 0) return <p className="vg-empty-queue">NOT MEASURED. No feature ablation results were returned.</p>;
-  return <div className="vg-ablation">{rows.map((row: any) => {
-    const f1 = row.f1 ?? row.metrics?.f1;
-    const measured = Number.isFinite(f1);
-    return <div key={row.name}><span>{row.name}</span><i><em style={{ width: `${measured ? f1 * 100 : 0}%` }} /></i><b>{measured ? `${(f1 * 100).toFixed(1)}%` : 'NOT MEASURED'}</b></div>;
-  })}</div>;
+  const evidence = overview?.extras?.xgboost_ablation;
+  if (evidence?.status === 'INVALIDATED' || evidence?.stages?.length || evidence?.ablations?.length) {
+    return <p className="vg-empty-queue">INVALIDATED. The historical ablation derived feature inputs from labels.</p>;
+  }
+  return <p className="vg-empty-queue">No approved feature ablation results are available.</p>;
 }

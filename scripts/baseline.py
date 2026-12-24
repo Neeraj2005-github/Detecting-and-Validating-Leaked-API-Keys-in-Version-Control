@@ -9,6 +9,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from backend.services.experiment_outputs import new_run_directory
+
 BASELINE_TIMEOUT_SECONDS = 1800
 
 
@@ -53,8 +56,10 @@ def _baseline(sizes: list[int], runs: int) -> int:
     if runs < 5:
         raise ValueError("The baseline requires at least five runs per scanner")
     _require_clean_checkout()
+    evidence = new_run_directory("baseline")
     with tempfile.TemporaryDirectory(prefix="secretguard-baseline-") as directory:
         checkout = Path(directory) / "checkout"
+        generated = (evidence / "comparison.json", evidence / "comparison.md")
         _run(
             [
                 "git",
@@ -77,22 +82,19 @@ def _baseline(sizes: list[int], runs: int) -> int:
                 *[str(size) for size in sizes],
                 "--runs",
                 str(runs),
+                "--output",
+                str(generated[0]),
+                "--markdown",
+                str(generated[1]),
             ],
             checkout,
             timeout=BASELINE_TIMEOUT_SECONDS,
         )
-        generated = (
-            (checkout / "artifacts" / "comparison.json"),
-            (checkout / "docs" / "comparison.md"),
-        )
         for path in generated:
             if not path.is_file():
                 raise RuntimeError(f"Baseline output is missing: {path.name}")
-        shutil.copy2(generated[0], ROOT / "artifacts" / generated[0].name)
-        shutil.copy2(generated[1], ROOT / "docs" / generated[1].name)
     print("Fixture generation, native/wrapper/detect-secrets scans, and reports completed.")
-    print(f"Evidence: {ROOT / 'artifacts' / 'comparison.json'}")
-    print(f"Evidence: {ROOT / 'docs' / 'comparison.md'}")
+    print(f"Evidence: {evidence}")
     return 0
 
 

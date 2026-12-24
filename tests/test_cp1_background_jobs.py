@@ -2,9 +2,17 @@ from __future__ import annotations
 
 import time
 
+import pytest
 from fastapi.testclient import TestClient
 
 from shd.walker_api import app
+
+
+@pytest.fixture(autouse=True)
+def owned_fixture(monkeypatch, seeded_repo):
+    import shd.walker_api as walker_api
+
+    monkeypatch.setattr(walker_api, "_cp1_fixture_path", lambda: seeded_repo)
 
 
 def _wait_job(client: TestClient, job_id: str, timeout: float = 30.0) -> dict:
@@ -53,7 +61,7 @@ def test_cp1_scan_job_returns_done_result_and_stages(monkeypatch) -> None:
 def test_cp1_filter_exception_is_sanitized_in_failed_job(monkeypatch) -> None:
     import shd.walker_api as walker_api
 
-    def raising_filter(lines):
+    def raising_filter(lines, *, model=None):
         raise RuntimeError("real internal exception text")
 
     monkeypatch.setattr(walker_api, "detect_lines", raising_filter)

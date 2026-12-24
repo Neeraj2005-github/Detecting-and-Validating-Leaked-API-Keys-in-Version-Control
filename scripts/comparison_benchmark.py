@@ -16,6 +16,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from backend.services.experiment_outputs import new_run_directory, write_json_once, write_text_once
+
 DEFAULT_JSON = ROOT / "artifacts" / "comparison.json"
 DEFAULT_MARKDOWN = ROOT / "docs" / "comparison.md"
 POSITIVE_CASES = {
@@ -552,8 +554,7 @@ def _write_markdown(payload: dict[str, Any], path: Path) -> None:
         "Precision and recall are based on the single labeled credential path for each positive scenario and the two labeled negative paths plus any unrecognized reported paths. These synthetic outcomes are not estimates of production performance.",
         "",
     ])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines), encoding="utf-8")
+    write_text_once(path, "\n".join(lines))
 
 
 def _generate_repeated_secret_fixture(repo: Path, commit_count: int) -> None:
@@ -706,8 +707,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sizes", nargs="+", type=int, default=[100, 1000])
     parser.add_argument("--runs", type=int, default=5)
-    parser.add_argument("--output", type=Path, default=DEFAULT_JSON)
-    parser.add_argument("--markdown", type=Path, default=DEFAULT_MARKDOWN)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--markdown", type=Path)
     args = parser.parse_args()
     if args.runs < 5:
         parser.error("--runs must be at least 5")
@@ -717,6 +718,11 @@ def main() -> int:
         parser.error("the lifecycle comparison requires the 100-commit fixture")
     if version("detect-secrets") != "1.5.0":
         raise RuntimeError("detect-secrets must be pinned to version 1.5.0")
+    run = new_run_directory("comparison")
+    output_path = args.output or run / DEFAULT_JSON.name
+    markdown_path = args.markdown or run / DEFAULT_MARKDOWN.name
+    if output_path.exists() or markdown_path.exists() or output_path.resolve() == markdown_path.resolve():
+        parser.error("comparison requires two distinct, unused output paths")
 
     scanners = {
         "native-gitleaks": native_scan,
@@ -777,11 +783,10 @@ def main() -> int:
                 fixture_root,
             )
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    _write_markdown(output, args.markdown)
-    print(f"Comparison report saved: {args.output}")
-    print(f"Comparison summary saved: {args.markdown}")
+    write_json_once(output_path, output)
+    _write_markdown(output, markdown_path)
+    print(f"Comparison report saved: {output_path}")
+    print(f"Comparison summary saved: {markdown_path}")
     return 0
 
 

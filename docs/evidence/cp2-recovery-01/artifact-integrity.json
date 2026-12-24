@@ -1,0 +1,97 @@
+{
+  "frozen_files": {
+    "artifacts/cp1_latest_scan.json": {
+      "tracked_artifact_versions": {
+        "0f65bcf": {
+          "byte_count": 3266,
+          "sha256": "f438b2a6992fc443bcc4ae7224a73bfc01304faa8ac2f5cffe686335a2163e14",
+          "valid_json": true
+        },
+        "b0ab7d9": {
+          "byte_count": 45923,
+          "sha256": "cceb7dc4afd96f3fba325cf3b37c96e06693bb882311c3947f5f0d016e0b8e1c",
+          "valid_json": true
+        },
+        "c1a6f45": {
+          "byte_count": 45923,
+          "sha256": "cceb7dc4afd96f3fba325cf3b37c96e06693bb882311c3947f5f0d016e0b8e1c",
+          "valid_json": true
+        },
+        "f3188af": {
+          "byte_count": 3266,
+          "sha256": "f438b2a6992fc443bcc4ae7224a73bfc01304faa8ac2f5cffe686335a2163e14",
+          "valid_json": true
+        }
+      },
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "be1af52bc9d9332d4d0e12ac551a92d81f866d1a7b15119aee377492d463941b"
+    },
+    "artifacts/cp2_rehearsal.json": {
+      "tracked_artifact_versions": {},
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "035eb92bbde2a3d14c30968496e332ddd7a8cb85c53f2b87481266fc60239a62"
+    },
+    "artifacts/failure_log.json": {
+      "tracked_artifact_versions": {},
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "b8e7d7e438f09a224d19cf232dd088338b9dae45b60eb6bbb07e5c5f92d4ec62"
+    },
+    "artifacts/ground_truth_oracle.json": {
+      "tracked_artifact_versions": {},
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "25bffe78bc851cf192a9fd3d092ee05f6087ed8dd0785b36da91a7604057a052"
+    },
+    "artifacts/rotation_state_machine.json": {
+      "tracked_artifact_versions": {
+        "0f65bcf": {
+          "byte_count": 1065,
+          "sha256": "bf6d80f562b33ec7ec80a913f272b1b697c1dd5d2b47e403f92db446983fc6c9",
+          "valid_json": true
+        },
+        "b0ab7d9": {
+          "byte_count": 1076,
+          "sha256": "52146c28a2e22e5027acbbb0a84a2928aefaf54052c1831c1de3d572a11ec804",
+          "valid_json": true
+        },
+        "c1a6f45": {
+          "byte_count": 1076,
+          "sha256": "a8253ee3478933f96b04ad17c5e72c753224511f838d88911f7299ab485a8da1",
+          "valid_json": true
+        },
+        "f3188af": {
+          "byte_count": 1835,
+          "sha256": "40ad5969327e7cb6639614307109e539852d3753d65c4281edbaf97c5186822c",
+          "valid_json": false
+        }
+      },
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "53720bfda06ace3fa4ee2d751ed3a8bf9ca725b73a4edf0ea9978780ce902f49"
+    },
+    "backend/ml_filter/model.pkl": {
+      "tracked_artifact_versions": {},
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "36a07cafb5fea96bd60f5d0da9283ea8ae24dff7617319c3b764bb24e95b0004"
+    },
+    "reports/baseline_metrics.json": {
+      "tracked_artifact_versions": {},
+      "unchanged_from_milestone_start": true,
+      "working_copy_sha256": "a174f083c151180aa837329557d0faa15cb9ff15d2032d5c059903d1da3ddaaa"
+    }
+  },
+  "milestone": "CP2-RECOVERY-01",
+  "new_report_sha256": {
+    "historical-comparison.json": "1d2214f5dd5a34152b336b2015c1db19fac121b508eb06f72800259bb139ca8a",
+    "rehearsal.json": "664d57e748fa53da1207b2e6898fa364b751a7a3d9d9a5f10e970a8d9f27c008"
+  },
+  "pre_existing_nested_repository_head": "05cd5337a39d3968da8381bc11ae073d807b89c9",
+  "recovery_status": "No verified pre-overwrite versions identified",
+  "schema_version": 1,
+  "starting_head": "f3188af52764285b16f3c327b94329f4d0f9bd47",
+  "unreferenced_scan_candidate": {
+    "git_blob": "6a9c856f7710eb0dd4c1896b443ebbcd940699b0",
+    "provenance": "unverified",
+    "total_findings": 6
+  },
+  "working_copies_investigated": 2,
+  "working_copies_recovered": 0
+}

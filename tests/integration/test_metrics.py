@@ -28,13 +28,27 @@ def test_metrics_toy_example() -> None:
     assert result["overall"]["precision"] == pytest.approx(2 / 3)
     assert result["overall"]["recall"] == pytest.approx(2 / 3)
     assert result["overall"]["f1"] == pytest.approx(2 / 3)
-    assert result["overall"]["fpr"] == pytest.approx(1 / 3)
+    assert result["overall"]["false_discovery_rate"] == pytest.approx(1 / 3)
+    assert result["overall"]["fpr"] is None
 
 
-def test_metrics_zero_denominators_are_zero() -> None:
+def test_metrics_zero_denominators_are_undefined() -> None:
     result = compute_metrics([], {"eval": {"total_planted_secrets": 0}})
 
-    assert result["overall"]["precision"] == 0.0
-    assert result["overall"]["recall"] == 0.0
-    assert result["overall"]["f1"] == 0.0
-    assert result["overall"]["fpr"] == 0.0
+    assert result["overall"]["precision"] is None
+    assert result["overall"]["recall"] is None
+    assert result["overall"]["f1"] is None
+    assert result["overall"]["fpr"] is None
+    assert result["overall"]["false_discovery_rate"] is None
+
+def test_one_class_test_preserves_undefined_recall() -> None:
+    from backend.evaluation_rates import confusion_metrics
+
+    expected = {
+        "precision": 0.0,
+        "recall": None,
+        "f1": 0.0,
+        "false_positive_rate": 0.25,
+        "false_discovery_rate": 1.0,
+    }
+    assert confusion_metrics(tp=0, fp=1, fn=0, tn=3) == expected

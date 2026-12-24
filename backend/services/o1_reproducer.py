@@ -23,7 +23,6 @@ Public API
 
 from __future__ import annotations
 
-import json
 import logging
 import re
 import subprocess
@@ -34,6 +33,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from git import Actor, Repo  # GitPython
+
+from backend.services.experiment_outputs import new_run_directory, write_json_once, write_text_once
 
 __all__ = ["run_reproduction", "save_artifacts"]
 
@@ -328,7 +329,7 @@ def run_reproduction(
 
 def save_artifacts(
     result: Dict[str, Any],
-    artifacts_dir: Path,
+    artifacts_dir: Path | None = None,
 ) -> Tuple[Path, Path]:
     """Persist reproduction results as JSON and Markdown reports.
 
@@ -347,6 +348,8 @@ def save_artifacts(
     tuple[Path, Path]
         ``(json_path, md_path)``
     """
+    if artifacts_dir is None:
+        artifacts_dir = new_run_directory("o1-reproduction")
     # ---- JSON ----
     json_dir = artifacts_dir / "artifacts"
     json_dir.mkdir(parents=True, exist_ok=True)
@@ -354,10 +357,7 @@ def save_artifacts(
 
     # Persist only redacted diff output. The raw subprocess result is used for
     # verification above and is never returned, logged, or written to disk.
-    json_path.write_text(
-        json.dumps(result, indent=2, default=str),
-        encoding="utf-8",
-    )
+    write_json_once(json_path, result)
     logger.info("JSON artifact saved to %s", json_path)
 
     # ---- Markdown ----
@@ -451,7 +451,7 @@ def save_artifacts(
         )
 
     md_lines.append("")
-    md_path.write_text("\n".join(md_lines), encoding="utf-8")
+    write_text_once(md_path, "\n".join(md_lines))
     logger.info("Markdown artifact saved to %s", md_path)
 
     return json_path, md_path

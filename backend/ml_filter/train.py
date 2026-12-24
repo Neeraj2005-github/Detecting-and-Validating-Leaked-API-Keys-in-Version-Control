@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 import joblib
@@ -10,6 +9,8 @@ from sklearn.metrics import f1_score, precision_score, recall_score
 from sklearn.model_selection import train_test_split
 
 from backend.ml_filter.features import FEATURE_COLUMNS, extract_features
+from backend.ml_filter.evaluate import _metrics_from_predictions
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 
 ROOT = Path(__file__).resolve().parents[2]
 GROUND_TRUTH = ROOT / "testdata" / "ground_truth.yaml"
@@ -48,8 +49,8 @@ def _feature_matrix(entries: list[dict]) -> tuple[list[list[float]], list[int]]:
     return X, y
 
 
-def main() -> None:
-    REPORTS_DIR.mkdir(exist_ok=True)
+def main() -> Path:
+    output = new_run_directory("ml-filter-train")
     gt = yaml.safe_load(GROUND_TRUTH.read_text(encoding="utf-8")) or []
     X, y = _feature_matrix(gt)
     if len(X) < 2:
@@ -81,33 +82,29 @@ def main() -> None:
     }
     print(metrics)
 
-    joblib.dump(model, MODEL_PATH)
+    with (output / MODEL_PATH.name).open("xb") as model_file:
+        joblib.dump(model, model_file)
     split_indices = {"train": train_indices, "val": val_indices, "test": test_indices}
-    SPLITS_PATH.write_text(json.dumps(split_indices, indent=2), encoding="utf-8")
+    write_json_once(output / SPLITS_PATH.name, split_indices)
 
     model_pred = model.predict(X_test)
     y_true = y_test
-    baseline_a = {
-        "precision": precision_score(y_true, [1] * len(y_true), zero_division=0),
-        "recall": recall_score(y_true, [1] * len(y_true), zero_division=0),
-        "f1": f1_score(y_true, [1] * len(y_true), zero_division=0),
-        "false_positive_rate": float(sum(1 for t, p in zip(y_true, [1] * len(y_true)) if t == 0 and p == 1) / max(1, sum(1 for t in y_true if t == 0))),
-    }
-    baseline_b = {
-        "precision": precision_score(y_true, model_pred, zero_division=0),
-        "recall": recall_score(y_true, model_pred, zero_division=0),
-        "f1": f1_score(y_true, model_pred, zero_division=0),
-        "false_positive_rate": float(sum(1 for t, p in zip(y_true, model_pred) if t == 0 and p == 1) / max(1, sum(1 for t in y_true if t == 0))),
-    }
+    baseline_a = _metrics_from_predictions(y_true, [1] * len(y_true))
+    baseline_b = _metrics_from_predictions(y_true, model_pred)
 
     report = {
         "baseline_A_gitleaks_only": baseline_a,
         "baseline_B_gitleaks_plus_ml_filter": baseline_b,
         "test_set_size": len(y_true),
+        "baseline_a_mode": "keep_all_candidates",
+        "research_acceptance_eligible": False,
+        "evidence_status": "NON-GENERALIZABLE",
         "model": "RandomForestClassifier",
         "random_state": 42,
     }
-    METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    write_json_once(output / METRICS_PATH.name, report)
+    print(f"Evidence: {output}")
+    return output
 
 
 if __name__ == "__main__":

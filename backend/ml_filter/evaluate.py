@@ -6,9 +6,10 @@ from pathlib import Path
 import joblib
 import yaml
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import f1_score, precision_score, recall_score
 
+from backend.evaluation_rates import confusion_metrics
 from backend.ml_filter.features import FEATURE_COLUMNS, extract_features
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 
 ROOT = Path(__file__).resolve().parents[2]
 GROUND_TRUTH = ROOT / "testdata" / "ground_truth.yaml"
@@ -47,26 +48,20 @@ def _feature_matrix(entries: list[dict]) -> tuple[list[list[float]], list[int]]:
 
 def _metrics_from_predictions(y_true: list[int], y_pred: list[int]) -> dict:
     counts = _confusion_counts(y_true, y_pred)
-    return {
-        "precision": float(precision_score(y_true, y_pred, zero_division=0)),
-        "recall": float(recall_score(y_true, y_pred, zero_division=0)),
-        "f1": float(f1_score(y_true, y_pred, zero_division=0)),
-        "false_positive_rate": float(sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1) / max(1, sum(1 for t in y_true if t == 0))),
-        "confusion_counts": counts,
-    }
+    return {**confusion_metrics(**counts), "confusion_counts": counts}
 
 
 def _confusion_counts(y_true: list[int], y_pred: list[int]) -> dict[str, int]:
     return {
-        "tp": sum(1 for truth, prediction in zip(y_true, y_pred) if truth == 1 and prediction == 1),
-        "fp": sum(1 for truth, prediction in zip(y_true, y_pred) if truth == 0 and prediction == 1),
-        "tn": sum(1 for truth, prediction in zip(y_true, y_pred) if truth == 0 and prediction == 0),
-        "fn": sum(1 for truth, prediction in zip(y_true, y_pred) if truth == 1 and prediction == 0),
+        "tp": sum(1 for truth, prediction in zip(y_true, y_pred, strict=True) if truth == 1 and prediction == 1),
+        "fp": sum(1 for truth, prediction in zip(y_true, y_pred, strict=True) if truth == 0 and prediction == 1),
+        "tn": sum(1 for truth, prediction in zip(y_true, y_pred, strict=True) if truth == 0 and prediction == 0),
+        "fn": sum(1 for truth, prediction in zip(y_true, y_pred, strict=True) if truth == 1 and prediction == 0),
     }
 
 
-def _load_split_indices() -> dict[str, list[int]]:
-    splits = json.loads(SPLITS_PATH.read_text(encoding="utf-8"))
+def _load_split_indices(path: Path) -> dict[str, list[int]]:
+    splits = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(splits, dict) or not all(key in splits for key in ("train", "val", "test")):
         raise ValueError("split_indices.json must contain train, val, and test index lists")
     return {key: [int(index) for index in splits[key]] for key in ("train", "val", "test")}
@@ -87,16 +82,13 @@ def _single_feature_leakage(X_test: list[list[float]], y_test: list[int]) -> lis
     return leakage_features
 
 
-def main() -> None:
-    REPORTS_DIR.mkdir(exist_ok=True)
-    if not MODEL_PATH.exists():
-        raise FileNotFoundError("Model not found. Run backend.ml_filter.train first.")
-    if not SPLITS_PATH.exists():
-        raise FileNotFoundError("Split indices not found. Run backend.ml_filter.train first.")
+def main(training_run: Path | None = None) -> Path:
+    model_path = MODEL_PATH if training_run is None else training_run / MODEL_PATH.name
+    splits_path = SPLITS_PATH if training_run is None else training_run / SPLITS_PATH.name
 
     gt = yaml.safe_load(GROUND_TRUTH.read_text(encoding="utf-8")) or []
     X, y = _feature_matrix(gt)
-    splits = _load_split_indices()
+    splits = _load_split_indices(splits_path)
     all_indices = set(range(len(gt)))
     split_indices = set(splits["train"]) | set(splits["val"]) | set(splits["test"])
     if split_indices != all_indices or set(splits["train"]) & set(splits["test"]):
@@ -106,7 +98,7 @@ def main() -> None:
     X_test = [X[index] for index in test_indices]
     y_test = [y[index] for index in test_indices]
 
-    model = joblib.load(MODEL_PATH)
+    model = joblib.load(model_path)
     test_pred = model.predict(X_test)
     baseline_a = _metrics_from_predictions(y_test, [1] * len(y_test))
     baseline_b = _metrics_from_predictions(y_test, test_pred)
@@ -134,6 +126,9 @@ def main() -> None:
         "test_indices": test_indices,
         "leakage_features": leakage_features,
         "evaluation_valid": evaluation_valid,
+        "research_acceptance_eligible": False,
+        "evidence_status": "NON-GENERALIZABLE",
+        "evaluation_unit": "labeled_candidate",
         "validation_warning": (
             "Test labels are perfectly separable by a single feature threshold; Baseline B is not a valid result."
             if leakage_features
@@ -141,7 +136,8 @@ def main() -> None:
         ),
         "correct_classification_features": correct_classifications,
     }
-    METRICS_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    output = new_run_directory("ml-filter-evaluate")
+    write_json_once(output / METRICS_PATH.name, report)
     print(f"Test indices: {test_indices}")
     print(f"Test set size: {len(y_test)}")
     for name, metrics in (("Baseline A", baseline_a), ("Baseline B", baseline_b)):
@@ -150,7 +146,13 @@ def main() -> None:
         print(f"Baseline B correct-classification features: {correct_classifications}")
     if leakage_features:
         print(f"DATA LEAKAGE WARNING: single feature(s) perfectly separate the test labels: {leakage_features}")
+    print(f"Evidence: {output}")
+    return output
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--training-run", type=Path)
+    main(parser.parse_args().training_run)

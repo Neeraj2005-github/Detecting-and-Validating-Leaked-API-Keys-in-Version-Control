@@ -1,5 +1,6 @@
 import hashlib
 import socket
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,20 @@ def test_run_gitleaks_not_installed(monkeypatch):
     monkeypatch.setattr(runner.shutil, "which", lambda name: None)
     with pytest.raises(RuntimeError, match="gitleaks"):
         runner.run_gitleaks(".")
+
+
+def test_native_git_failure_is_not_reported_as_an_empty_scan(tmp_path, monkeypatch):
+    from backend.detection import gitleaks_runner as runner
+
+    def failed_scan(command, **kwargs):
+        report = Path(command[command.index("--report-path") + 1])
+        report.write_text("[]", encoding="utf-8")
+        return subprocess.CompletedProcess(command, 0, "", '10:16AM ERR git log failed')
+
+    monkeypatch.setattr(runner, "_resolve_gitleaks_binary", lambda: "gitleaks")
+    monkeypatch.setattr(runner, "_run_limited_process", failed_scan)
+    with pytest.raises(RuntimeError, match="Gitleaks failed"):
+        runner.run_gitleaks(str(tmp_path))
 
 
 def test_resolve_gitleaks_binary_rejects_missing_path(monkeypatch):
@@ -37,10 +52,8 @@ def _tree_digest(root: Path) -> str:
     return digest.hexdigest()
 
 
-def test_run_gitleaks_seeded_repo_is_read_only_and_offline(monkeypatch):
-    repo_path = Path("testdata/seeded_repo")
-    if not repo_path.exists():
-        pytest.skip("seeded repo has not been generated yet")
+def test_run_gitleaks_seeded_repo_is_read_only_and_offline(monkeypatch, seeded_repo):
+    repo_path = seeded_repo
 
     before = _tree_digest(repo_path)
     outbound_attempts: list[object] = []
@@ -52,7 +65,7 @@ def test_run_gitleaks_seeded_repo_is_read_only_and_offline(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", reject_connect)
     result = run_gitleaks(str(repo_path))
 
-    assert isinstance(result, list)
+    assert result
     assert outbound_attempts == []
     assert _tree_digest(repo_path) == before
 

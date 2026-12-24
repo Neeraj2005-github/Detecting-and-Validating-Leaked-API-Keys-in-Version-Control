@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import statistics
 import subprocess
@@ -12,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backend.services.resource_profile import cpu_model_name, profile_child_process, repo_size_bytes
+from backend.services.experiment_outputs import new_run_directory, write_json_once
 sys.path.insert(0, str(ROOT))
 OUTPUT = ROOT / "artifacts" / "resource_profile.json"
 COUNTS = (100, 1000, 10000)
@@ -22,8 +22,8 @@ def gitleaks_binary() -> str | None:
     return shutil.which("gitleaks")
 
 
-def run_one(binary: str, repo: Path, run: int, timeout_seconds: int) -> dict:
-    report = repo.parent / f"{repo.name}-run-{run}.json"
+def run_one(binary: str, repo: Path, run: int, timeout_seconds: int, scratch: Path) -> dict:
+    report = scratch / f"{repo.name}-run-{run}.json"
     command = [
         binary,
         "detect",
@@ -63,8 +63,12 @@ def main() -> int:
     parser.add_argument("--counts", nargs="+", type=int, default=list(COUNTS))
     parser.add_argument("--runs", type=int, default=RUNS)
     parser.add_argument("--timeout-seconds", type=int, default=600)
-    parser.add_argument("--output", type=Path, default=OUTPUT)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    evidence = new_run_directory("resource-profile")
+    target = args.output or evidence / OUTPUT.name
+    if target.exists():
+        parser.error("report already exists")
 
     binary = gitleaks_binary()
     if not binary:
@@ -74,8 +78,7 @@ def main() -> int:
             "cpu_model": cpu_model_name(),
             "runs": [],
         }
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        write_json_once(target, payload)
         return 2
     repos = ROOT / "artifacts" / "scaling-repos"
     runs_output = []
@@ -117,7 +120,7 @@ def main() -> int:
         for run in range(1, args.runs + 1):
             try:
                 samples.append(
-                    run_one(binary, repo, run, args.timeout_seconds)
+                    run_one(binary, repo, run, args.timeout_seconds, evidence)
                 )
             except RuntimeError as exc:
                 samples.append({
@@ -168,8 +171,8 @@ def main() -> int:
         ).stdout.strip(),
         "runs": runs_output,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    write_json_once(target, payload)
+    print(f"Evidence: {target}")
     return 0
 
 

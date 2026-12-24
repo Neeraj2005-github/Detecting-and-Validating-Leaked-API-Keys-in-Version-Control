@@ -67,12 +67,21 @@ class SyntheticCredentialRegistry:
             )
 
     def check_rotation(self, old_id: str, replacement_id: str) -> str:
-        original = self.check(old_id)
-        if original.validity != "inactive":
-            return "original_still_active" if original.validity == "active" else original.reason
-        if self.check(replacement_id).validity != "active":
+        try:
+            row = self.connection.execute(
+                """SELECT original.active, replacement.active, replacement.replaces
+                   FROM credential AS original
+                   LEFT JOIN credential AS replacement ON replacement.id = ?
+                   WHERE original.id = ?""",
+                (replacement_id, old_id),
+            ).fetchone()
+        except sqlite3.Error:
+            return "issuer_unavailable"
+        if row is None:
+            return "credential_unregistered"
+        original_active, replacement_active, replaces = row
+        if original_active:
+            return "original_still_active"
+        if replacement_active != 1:
             return "replacement_not_confirmed_active"
-        row = self.connection.execute(
-            "SELECT replaces FROM credential WHERE id = ?", (replacement_id,)
-        ).fetchone()
-        return "rotation_verified" if row[0] == old_id else "replacement_not_linked"
+        return "rotation_verified" if replaces == old_id else "replacement_not_linked"

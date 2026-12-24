@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import pytest
 
@@ -18,8 +19,10 @@ def test_kappa_and_frozen_group_split() -> None:
     assert set(report["frozen_split"]["test_groups"]).isdisjoint(report["frozen_split"]["train_groups"])
 
 
-def test_xgboost_ablation_has_five_folds_and_four_configs() -> None:
-    report = run_rigour()
+def test_archived_xgboost_ablation_has_five_folds_and_four_configs_but_is_withdrawn() -> None:
+    snapshot = Path("artifacts/xgboost_ablation_report.json")
+    original = snapshot.read_bytes()
+    report = json.loads(original)
     assert report["cv"]["folds"] == 5
     assert len(report["cv"]["metrics"]) == 5
     assert [item["config"] for item in report["ablations"]] == [
@@ -30,6 +33,11 @@ def test_xgboost_ablation_has_five_folds_and_four_configs() -> None:
     ]
     for item in report["ablations"]:
         assert set(item["metrics"]) == {"precision", "recall", "f1", "roc_auc", "false_positive_rate"}
+    current = run_rigour()
+    assert current["status"] == "INVALIDATED"
+    assert current["research_acceptance_eligible"] is False
+    assert current["ablations"] == []
+    assert snapshot.read_bytes() == original
 
 
 def test_rotation_success_and_rollback_are_terminal() -> None:

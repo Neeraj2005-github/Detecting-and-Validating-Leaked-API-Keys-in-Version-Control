@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import random
-import shutil
 from pathlib import Path
 
 import yaml
@@ -53,13 +52,10 @@ def _write_file(repo: Repo, rel_path: str, content: str) -> None:
 
 
 def _make_repo() -> None:
-    if SEED_DIR.exists():
-        shutil.rmtree(SEED_DIR)
-    if GROUND_TRUTH_PATH.exists():
-        GROUND_TRUTH_PATH.unlink()
-    if RAW_DEBUG_PATH.exists():
-        RAW_DEBUG_PATH.unlink()
-
+    for path in (SEED_DIR, GROUND_TRUTH_PATH, RAW_DEBUG_PATH):
+        if path.exists():
+            raise FileExistsError(path)
+    SEED_DIR.mkdir(parents=True, exist_ok=False)
     repo = Repo.init(SEED_DIR)
     repo.config_writer().set_value("user", "name", "SecretGuard Test").release()
     repo.config_writer().set_value("user", "email", "secretguard@example.com").release()
@@ -117,7 +113,22 @@ def _make_repo() -> None:
 
     GROUND_TRUTH_PATH.write_text(yaml.safe_dump(ground_truth, sort_keys=False), encoding="utf-8")
     RAW_DEBUG_PATH.write_text(yaml.safe_dump(raw_debug, sort_keys=False), encoding="utf-8")
+    repo.close()
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+
+    sys.path.insert(0, str(ROOT))
+    from backend.services.experiment_outputs import new_run_directory
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repository", type=Path)
+    args = parser.parse_args()
+    output = new_run_directory("integration-seed")
+    SEED_DIR = args.repository or output / SEED_DIR.name
+    GROUND_TRUTH_PATH = output / GROUND_TRUTH_PATH.name
+    RAW_DEBUG_PATH = output / RAW_DEBUG_PATH.name
     _make_repo()
+    print(f"Synthetic repository: {SEED_DIR}. Evidence: {output}")

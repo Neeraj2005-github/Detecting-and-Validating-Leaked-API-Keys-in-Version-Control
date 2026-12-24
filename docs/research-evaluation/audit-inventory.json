@@ -1,0 +1,681 @@
+{
+  "artifacts": {
+    "artifacts/ground_truth_oracle.json": {
+      "bytes": 2953,
+      "sha256": "25bffe78bc851cf192a9fd3d092ee05f6087ed8dd0785b36da91a7604057a052"
+    },
+    "backend/ml/detector_model.json": {
+      "bytes": 442,
+      "sha256": "3ed34a65056994360670a44b6fe6fe14f28f566cf7ab57dafcb8fadf0e212270"
+    },
+    "backend/ml/detector_model.pkl": {
+      "bytes": 31667,
+      "sha256": "02ca1d46e44a810acf39354869320cff227607b12112dec309570f14b7c5ab6e"
+    },
+    "backend/ml_filter/model.pkl": {
+      "bytes": 63993,
+      "sha256": "36a07cafb5fea96bd60f5d0da9283ea8ae24dff7617319c3b764bb24e95b0004"
+    },
+    "data/frozen_test_split.json": {
+      "bytes": 193,
+      "sha256": "9dc54925dfd2b87263613682907903321a562b52d60d1f40ea7cc4c0b00323a9"
+    },
+    "data/o2_evaluation.json": {
+      "bytes": 4817,
+      "sha256": "38d44607be6b21c28158a6dd2eb17b84fd225c362914d5fddd516c276e9c348a"
+    },
+    "data/real_repo_20_labels.csv": {
+      "bytes": 1175,
+      "sha256": "f188bb95bd49c18af62e481a07de10ccd59d0989275bf09ca165a886d81e1108"
+    },
+    "data/synthetic_800_frozen_test_split.json": {
+      "bytes": 847,
+      "sha256": "f87801f242e900f1950061628bff4fe3fbd49f208d549df2346db2755063852f"
+    },
+    "data/synthetic_800_labels.csv": {
+      "bytes": 39759,
+      "sha256": "4573e445dee143046dc50a1905b7af016e7f55d410dab01f7b22e3e893628551"
+    },
+    "docs/evidence/cp2-recovery-01/historical-comparison.json": {
+      "bytes": 15318,
+      "sha256": "1d2214f5dd5a34152b336b2015c1db19fac121b508eb06f72800259bb139ca8a"
+    },
+    "docs/evidence/cp2-recovery-01/rehearsal.json": {
+      "bytes": 83536,
+      "sha256": "664d57e748fa53da1207b2e6898fa364b751a7a3d9d9a5f10e970a8d9f27c008"
+    },
+    "fixtures/oracle_spec.yaml": {
+      "bytes": 1515,
+      "sha256": "c9823c680639d667aa0a37a79949afa1ff60d8c66fd54a82641b62bbcda9adf3"
+    },
+    "reports/split_indices.json": {
+      "bytes": 317,
+      "sha256": "96c584512f625357f72882d7d8426734780ebcf9cf544f16ad92365d0c492a7e"
+    },
+    "testdata/ground_truth.yaml": {
+      "bytes": 6834,
+      "sha256": "6490d961c58292d82e72e1cd7c1946a9871f0f191ded1a990963b36e091723ee"
+    }
+  },
+  "audit_scope": "read-only workspace file metadata and selected aggregate queries, no model deserialization",
+  "base_rev": "f3188af52764285b16f3c327b94329f4d0f9bd47",
+  "datasets": {
+    "artifacts/ground_truth_oracle.json": {
+      "categories": {
+        "aws_access_key": 1,
+        "encoded_secret": 1,
+        "generic_token": 3,
+        "mock_key": 1,
+        "mysql_uri": 1,
+        "sha256": 1,
+        "uuid": 1,
+        "webpack_hash": 1
+      },
+      "labels": {
+        "FP_DECOY": 4,
+        "TP": 6
+      },
+      "local_fixture": {
+        "commits_visible": 7,
+        "oracle_distinct_commits": 5,
+        "oracle_rows_with_visible_commit": 0
+      },
+      "rows": 10
+    },
+    "data/o2_evaluation.json": {
+      "current_status": "invalid JSON at line 1, column 1",
+      "historical": {
+        "categories": {
+          "aws_access_key": 6,
+          "generic": 5,
+          "github_pat": 5,
+          "stripe_key": 4
+        },
+        "credential_identities": null,
+        "distinct_complete_texts": 11,
+        "labels": {
+          "EXAMPLE_DOCUMENTATION": 1,
+          "FALSE_POSITIVE": 5,
+          "TEST_FIXTURE": 4,
+          "TRUE_SECRET": 10
+        },
+        "partitions": {
+          "test": {
+            "labels": {
+              "EXAMPLE_DOCUMENTATION": 1,
+              "FALSE_POSITIVE": 3,
+              "TEST_FIXTURE": 2,
+              "TRUE_SECRET": 2
+            },
+            "rows": 8
+          },
+          "training": {
+            "labels": {
+              "TRUE_SECRET": 8
+            },
+            "rows": 8
+          },
+          "validation": {
+            "labels": {
+              "FALSE_POSITIVE": 2,
+              "TEST_FIXTURE": 2
+            },
+            "rows": 4
+          }
+        },
+        "rows": 20
+      },
+      "historical_revision": "b0ab7d9"
+    },
+    "data/real_repo_20_labels.csv": {
+      "agree": 22,
+      "annotator_1": {
+        "DECOY": 12,
+        "SECRET": 12
+      },
+      "annotator_2": {
+        "DECOY": 12,
+        "SECRET": 12
+      },
+      "credential_categories": null,
+      "credential_identities": null,
+      "disagree": 2,
+      "kappa": 0.8333333333333334,
+      "labels": {
+        "FP_DECOY": 12,
+        "TP": 12
+      },
+      "partitions": {
+        "test": {
+          "groups": 2,
+          "labels": {
+            "FP_DECOY": 4,
+            "TP": 4
+          },
+          "rows": 8
+        },
+        "train": {
+          "groups": 4,
+          "labels": {
+            "FP_DECOY": 8,
+            "TP": 8
+          },
+          "rows": 16
+        },
+        "validation": {
+          "groups": 0,
+          "labels": {},
+          "rows": 0
+        }
+      },
+      "repository_id_strings": 24,
+      "rows": 24,
+      "synthetic_repository_groups": 6
+    },
+    "data/synthetic_800_labels.csv": {
+      "agree": 792,
+      "annotator_1": {
+        "DECOY": 320,
+        "SECRET": 480
+      },
+      "annotator_2": {
+        "DECOY": 312,
+        "SECRET": 488
+      },
+      "credential_categories": null,
+      "credential_identities": null,
+      "disagree": 8,
+      "kappa": 0.9790794979079498,
+      "labels": {
+        "FP_DECOY": 320,
+        "TP": 480
+      },
+      "partitions": {
+        "test": {
+          "groups": 13,
+          "labels": {
+            "FP_DECOY": 260
+          },
+          "rows": 260
+        },
+        "train": {
+          "groups": 27,
+          "labels": {
+            "FP_DECOY": 60,
+            "TP": 480
+          },
+          "rows": 540
+        },
+        "validation": {
+          "groups": 0,
+          "labels": {},
+          "rows": 0
+        }
+      },
+      "repository_id_strings": 800,
+      "rows": 800,
+      "synthetic_repository_groups": 40
+    },
+    "docs/evidence/cp2-recovery-01/historical-comparison.json": {
+      "categories": {
+        "aws_access_key": 1,
+        "encoded_secret": 1,
+        "generic_token": 3,
+        "mock_key": 1,
+        "mysql_uri": 2,
+        "sha256": 1,
+        "uuid": 1,
+        "webpack_hash": 1
+      },
+      "labels": {
+        "FP_DECOY": 4,
+        "TP": 7
+      },
+      "rows": 11
+    },
+    "fixtures/oracle_spec.yaml": {
+      "categories": {
+        "aws_access_key": 1,
+        "encoded_secret": 1,
+        "generic_token": 3,
+        "high_entropy_decoy": 2,
+        "mysql_uri": 1
+      },
+      "distinct_literal_count": 8,
+      "labels": {
+        "FP_DECOY": 2,
+        "TP": 6
+      },
+      "rows": 8
+    },
+    "testdata/ground_truth.yaml": {
+      "categories": {
+        "aws_access_key": 3,
+        "github_pat": 3,
+        "jwt": 3,
+        "none": 15,
+        "slack_token": 3,
+        "stripe_key": 3
+      },
+      "controlled_repositories": 1,
+      "credential_hash_overlap": {
+        "train__test": 3,
+        "train__val": 2,
+        "val__test": 1
+      },
+      "labels": {
+        "false_positive": 15,
+        "true_secret": 15
+      },
+      "local_fixture": {
+        "commits_visible": 30,
+        "oracle_distinct_commits": 30,
+        "oracle_rows_with_visible_commit": 30
+      },
+      "negative_value_hashes": 7,
+      "observed_distinct_value_hashes": 20,
+      "partitions": {
+        "test": {
+          "distinct_value_hashes": 4,
+          "labels": {
+            "false_positive": 3,
+            "true_secret": 2
+          },
+          "rows": 5
+        },
+        "train": {
+          "distinct_value_hashes": 17,
+          "labels": {
+            "false_positive": 10,
+            "true_secret": 11
+          },
+          "rows": 21
+        },
+        "val": {
+          "distinct_value_hashes": 4,
+          "labels": {
+            "false_positive": 2,
+            "true_secret": 2
+          },
+          "rows": 4
+        }
+      },
+      "positive_value_hashes": 13,
+      "rows": 30
+    }
+  },
+  "local_lifecycle_repetition_counts": {
+    "independent_evaluation_cases": 0,
+    "initial_case_executions": 30,
+    "negative_recovery_verified_executions": 15,
+    "repeated_trials": 3,
+    "unique_scenarios": 10,
+    "validity_confusion_matrices_expected_by_predicted": {
+      "baseline": {
+        "active": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 9,
+          "unknown": 0
+        },
+        "inactive": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 6,
+          "unknown": 0
+        },
+        "unknown": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 6,
+          "unknown": 0
+        }
+      },
+      "candidate": {
+        "active": {
+          "active": 9,
+          "inactive": 0,
+          "not_checked": 0,
+          "unknown": 0
+        },
+        "inactive": {
+          "active": 0,
+          "inactive": 6,
+          "not_checked": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "validity_scored_executions": 21
+  },
+  "metric_arithmetic_checks": {
+    "additional_toy_checks": {
+      "category_recall": {
+        "macro": "5/8",
+        "micro": "2/3",
+        "token": "3/4",
+        "uri": "1/2"
+      },
+      "historical": {
+        "commits_searched": "7/10",
+        "in_scope_exposures": "1/2",
+        "intent_to_scan_exposures": "1/4"
+      },
+      "runtime": {
+        "commits_per_second_at_median": 3000,
+        "independent_workloads": 1,
+        "median_ms": 110,
+        "repetitions": 3
+      }
+    },
+    "expected": {
+      "accuracy": "24/25",
+      "f1": "4/5",
+      "fdr": "1/5",
+      "finite_candidate_f1": "1/4",
+      "fpr": "1/45",
+      "historical_recall": "1/5",
+      "precision": "4/5",
+      "recall": "4/5",
+      "toy_blocked_rate": "2/5",
+      "toy_rotation_completeness": "2/3",
+      "toy_unknown_rate": "1/5",
+      "toy_unsafe_closures": 0,
+      "toy_validity_intent_to_evaluate_accuracy": "1/4",
+      "toy_validity_selective_accuracy": "1/2",
+      "zero_denominator": null
+    },
+    "known_binary_vector": [
+      8,
+      2,
+      2,
+      88
+    ],
+    "meaning": "exact arithmetic and denominator checks only",
+    "ordering": [
+      "TP",
+      "FP",
+      "FN",
+      "TN"
+    ],
+    "status": "PASS"
+  },
+  "schema_version": 1,
+  "sqlite": {
+    "cross_database_identity_count": null,
+    "files": [
+      {
+        "distinct_stored_hashes_across_finding_tables": 0,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 0,
+            "types": {}
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 0,
+            "types": {}
+          }
+        },
+        "nonempty_blob_content_rows": 0,
+        "path": "runtime/cp1-extras-test.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 0,
+          "cp1_artifacts": 5,
+          "findings": 0,
+          "historical_findings": 0,
+          "repositories": 0,
+          "scans": 0
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 27,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 11,
+            "types": {
+              "high_entropy_string": 12
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 27,
+            "types": {
+              "high_entropy_string": 260
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 224,
+        "path": "runtime/shd-demo-check.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 224,
+          "findings": 12,
+          "historical_findings": 260,
+          "repositories": 1,
+          "scans": 1
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 27,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 11,
+            "types": {
+              "high_entropy_string": 24
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 27,
+            "types": {
+              "high_entropy_string": 520
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 448,
+        "path": "runtime/shd-demo-final.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 448,
+          "findings": 24,
+          "historical_findings": 520,
+          "repositories": 3,
+          "scans": 2
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 27,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 14,
+            "types": {
+              "aws_access_key": 32,
+              "generic_high_entropy": 6,
+              "github_pat": 9,
+              "stripe_key": 10
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 20,
+            "types": {
+              "aws_access_key": 81,
+              "github_token": 72,
+              "high_entropy_string": 419
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 490,
+        "path": "runtime/shd-local.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 490,
+          "cp1_artifacts": 8,
+          "cp1_metrics": 6,
+          "findings": 57,
+          "historical_findings": 572,
+          "repositories": 8,
+          "scans": 49
+        },
+        "wal_present": false
+      },
+      {
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 1
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 1,
+        "path": "runtime/shd-o1-check.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 1,
+          "findings": 1,
+          "repositories": 1,
+          "scans": 1
+        },
+        "wal_present": false
+      },
+      {
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 2,
+            "types": {
+              "aws_access_key": 1,
+              "high_entropy_string": 1
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 1,
+        "path": "runtime/shd-review2-live.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 1,
+          "findings": 2,
+          "repositories": 2,
+          "scans": 2
+        },
+        "wal_present": false
+      },
+      {
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 0,
+            "types": {}
+          }
+        },
+        "nonempty_blob_content_rows": 0,
+        "path": "runtime/shd-review2.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 0,
+          "findings": 0,
+          "repositories": 0,
+          "scans": 0
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 1,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 1
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 3
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 5,
+        "path": "runtime/experiments/v1/pytest-20261222T045226490111Z-mtaarzw5/test.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 5,
+          "cp1_artifacts": 5,
+          "findings": 1,
+          "historical_findings": 3,
+          "repositories": 4,
+          "scans": 4
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 1,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 1
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 3
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 5,
+        "path": "runtime/experiments/v1/pytest-20261222T045449259717Z-czxbitlc/test.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 5,
+          "cp1_artifacts": 6,
+          "findings": 1,
+          "historical_findings": 3,
+          "repositories": 4,
+          "scans": 4
+        },
+        "wal_present": false
+      },
+      {
+        "distinct_stored_hashes_across_finding_tables": 1,
+        "findings_metadata": {
+          "findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 1
+            }
+          },
+          "historical_findings": {
+            "distinct_stored_hashes": 1,
+            "types": {
+              "aws_access_key": 3
+            }
+          }
+        },
+        "nonempty_blob_content_rows": 5,
+        "path": "runtime/experiments/v1/pytest-20261222T050114824092Z-z9r7lwng/test.sqlite3",
+        "status": "base file read-only",
+        "table_counts": {
+          "blob_records": 5,
+          "cp1_artifacts": 6,
+          "findings": 1,
+          "historical_findings": 3,
+          "repositories": 4,
+          "scans": 4
+        },
+        "wal_present": false
+      }
+    ],
+    "unreadable_directories": [
+      "runtime/experiments/v1/pytest-20261222T054833313869Z-nl60g3em",
+      "runtime/experiments/v1/pytest-20261224T040038394505Z-qz0msdjk"
+    ]
+  }
+}

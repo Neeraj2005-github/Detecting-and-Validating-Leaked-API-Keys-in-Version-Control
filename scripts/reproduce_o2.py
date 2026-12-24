@@ -14,9 +14,10 @@ from backend.services.fixture_generator import generate_fixture
 
 
 def main() -> int:
-    generate_fixture()
+    fixture = generate_fixture()
     test = subprocess.run([sys.executable, "-m", "pytest", "tests/test_cp1_complete.py", "-q"], check=False)
-    report = run_benchmark()
+    repository = Path(fixture["repository"])
+    report = run_benchmark(repository, repository.parent / "ground_truth_oracle.json")
     print(f"Benchmark approaches: {len(report['approaches'])}")
     return test.returncode
 

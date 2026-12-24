@@ -6,6 +6,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from backend.services.experiment_outputs import write_json_once
+
 
 class PlantedSecret(BaseModel):
     model_config = ConfigDict(frozen=True)
@@ -38,10 +40,7 @@ def write_manifest(entries: list[DatasetEntry], path: str | Path) -> None:
     """Write a deterministic manifest after validating split disjointness."""
     validate_split_disjoint(entries)
     payload = {"repos": [entry.model_dump(mode="json") for entry in entries]}
-    Path(path).write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
+    write_json_once(Path(path), payload)
 
 
 def validate_split_disjoint(entries: list[DatasetEntry]) -> None:

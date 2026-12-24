@@ -1,15 +1,11 @@
 from __future__ import annotations
 
-import os
-import tempfile
 from pathlib import Path
 
 import git
 from fastapi.testclient import TestClient
 
-os.environ["DATABASE_URL"] = f"sqlite:///{Path(tempfile.mktemp(prefix='shd_api_', suffix='.sqlite3'))}"
-
-from shd.walker_api import app  # noqa: E402
+from shd.walker_api import app
 from tests.fixtures.make_synthetic_secret_repo import make_synthetic_secret_repo
 
 

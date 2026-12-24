@@ -22,7 +22,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 ORACLE_PATH = ROOT / "fixtures" / "oracle_spec.yaml"
-ARTIFACTS = ROOT / "artifacts"
 MODEL_PATH = ROOT / "backend" / "ml" / "detector_model.pkl"
 sys.path.insert(0, str(ROOT))
 
@@ -33,15 +32,9 @@ from backend.ml.detector import (  # noqa: E402
     extract_14_features,
 )
 from backend.ml.xgboost_rigour import run_rigour  # noqa: E402
+from backend.services.experiment_outputs import new_run_directory, write_json_once  # noqa: E402
 from backend.services.oracle_loader import OracleEntry, load_oracle  # noqa: E402
 from backend.services.rotation_state_machine import RotationStateMachine  # noqa: E402
-
-
-def _write(name: str, payload: dict[str, Any]) -> Path:
-    output = ARTIFACTS / name
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return output
 
 
 def _line(entry: OracleEntry) -> str:
@@ -229,31 +222,7 @@ def _run_rq3(entries: tuple[OracleEntry, ...]) -> dict[str, Any]:
     }
 
 
-def _run_ablation_chart() -> dict[str, Any]:
-    report = run_rigour()
-    ablations = report["ablations"]
-    labels = ["Regex only", "+ Entropy", "+ Context Keywords", "Full XGBoost"]
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    values = [float(item["metrics"]["f1"]) for item in ablations]
-    figure, axis = plt.subplots(figsize=(8, 4.5), dpi=160)
-    bars = axis.bar(labels, values, color=["#9ecae1", "#6baed6", "#3182bd", "#08519c"])
-    axis.set_ylim(0, 1.05)
-    axis.set_ylabel("F1-score")
-    axis.set_title("Feature-group ablation on the frozen test split")
-    axis.grid(axis="y", alpha=0.25)
-    for bar, value in zip(bars, values):
-        axis.text(bar.get_x() + bar.get_width() / 2, value + 0.02, f"{value:.3f}", ha="center")
-    figure.tight_layout()
-    figure.savefig(ARTIFACTS / "ablation_f1_chart.png")
-    plt.close(figure)
-    return {"task": "Figure 4 Feature-group Ablation", "source": "backend.ml.xgboost_rigour.run_rigour", "ablations": ablations}
-
-
-def _run_shap_plot(entries: tuple[OracleEntry, ...]) -> dict[str, Any]:
+def _run_shap_plot(entries: tuple[OracleEntry, ...], output: Path) -> dict[str, Any]:
     import matplotlib
 
     matplotlib.use("Agg")
@@ -272,7 +241,7 @@ def _run_shap_plot(entries: tuple[OracleEntry, ...]) -> dict[str, Any]:
     shap.summary_plot(values, matrix, feature_names=FEATURE_NAMES, show=False, plot_size=(10, 6))
     figure = plt.gcf()
     figure.tight_layout()
-    figure.savefig(ARTIFACTS / "shap_summary_plot.png", dpi=180, bbox_inches="tight")
+    figure.savefig(output / "shap_summary_plot.png", dpi=180, bbox_inches="tight")
     plt.close(figure)
     return {
         "task": "Figure 5 SHAP Explanation",
@@ -284,26 +253,29 @@ def _run_shap_plot(entries: tuple[OracleEntry, ...]) -> dict[str, Any]:
 
 
 def main() -> None:
+    output = new_run_directory("poster-evaluation")
     entries = load_oracle(ORACLE_PATH).entries
     rq1 = _run_rq1(entries)
     rq2 = _run_rq2(entries)
     rq3 = _run_rq3(entries)
-    ablation = _run_ablation_chart()
-    shap_plot = _run_shap_plot(entries)
-    _write("rq1_table_metrics.json", rq1)
-    _write("rq2_prioritization_metrics.json", rq2)
-    _write("rq3_rotation_metrics.json", rq3)
+    ablation = run_rigour()
+    shap_plot = _run_shap_plot(entries, output)
+    write_json_once(output / "rq1_table_metrics.json", rq1)
+    write_json_once(output / "rq2_prioritization_metrics.json", rq2)
+    write_json_once(output / "rq3_rotation_metrics.json", rq3)
     master = {
         "generated_by": "scripts/generate_poster_evaluation.py",
         "oracle": str(ORACLE_PATH.relative_to(ROOT)),
+        "research_acceptance_eligible": False,
+        "evidence_status": "NON-GENERALIZABLE",
         "rq1": rq1,
         "rq2": rq2,
         "rq3": rq3,
         "figure_4_ablation": ablation,
         "figure_5_shap": shap_plot,
     }
-    _write("poster_evaluation_master.json", master)
-    print(json.dumps({"artifacts": sorted(path.name for path in ARTIFACTS.glob("rq*_*.json")) + ["ablation_f1_chart.png", "shap_summary_plot.png", "poster_evaluation_master.json"]}, indent=2))
+    write_json_once(output / "poster_evaluation_master.json", master)
+    print(f"Evidence: {output}")
 
 
 if __name__ == "__main__":

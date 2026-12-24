@@ -38,3 +38,31 @@ def test_feature_math_and_safe_oracle_shape(tmp_path: Path) -> None:
     assert 0 <= features["normalized_entropy"] <= 1
     assert features["positive_keyword_proximity"] > 0
     assert features["assignment_operator_present"] == 1
+
+def test_rules_detect_generic_token_literals_on_quoted_git_paths(tmp_path):
+    import hashlib
+
+    import git
+
+    from backend.ml.detector import detect_lines
+    from backend.scanner.history_walker import walk_history
+
+    token = "sg_" + hashlib.sha256(b"independent-inert-re01-control").hexdigest()[:32]
+    relative = "config/caf" + chr(233) + " settings.env"
+    path = tmp_path / relative
+    path.parent.mkdir()
+    path.write_text(
+        f"SERVICE_TOKEN={token}\nBACKUP_TOKEN=FAKE_EXAMPLE_ROTATION_TOKEN\nTOKEN=${{TOKEN_FROM_VAULT}}\n",
+        encoding="utf-8",
+    )
+    actor = git.Actor("RE01", "synthetic@example.test")
+    with git.Repo.init(tmp_path) as repo:
+        repo.index.add([relative])
+        commit = repo.index.commit("Add inert controls", author=actor, committer=actor)
+    findings = detect_lines(walk_history(tmp_path), rules_only=True)
+    accepted = [finding for finding in findings if not finding.is_false_positive]
+    assert [(item.commit_sha, item.file_path, item.line_number) for item in accepted] == [
+        (commit.hexsha, relative, 1),
+    ]
+    assert token not in accepted[0].masked_match
+    assert len(findings) == 3

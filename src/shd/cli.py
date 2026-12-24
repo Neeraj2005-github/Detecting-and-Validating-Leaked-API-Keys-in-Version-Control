@@ -24,6 +24,7 @@ from .walker import walk_repository
 from backend.detection.gitleaks_runner import run_gitleaks
 from backend.detection.normalizer import normalize
 from backend.services.coverage import build_coverage
+from backend.services.experiment_outputs import new_run_directory, write_json_once, write_text_once
 from backend.services.repository_ingestion import clone_https_repository
 from backend.scanner.history_walker import walk_history
 
@@ -41,7 +42,7 @@ def run_pipeline(repo_path: str, manifest_path: str | None = None) -> list[Dedup
 def _write_json(path: str | None, payload: Any) -> None:
     text = json.dumps(payload, indent=2, sort_keys=True) + "\n"
     if path:
-        Path(path).write_text(text, encoding="utf-8")
+        write_text_once(Path(path), text)
     else:
         print(text, end="")
 
@@ -146,8 +147,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "cp2":
         from backend.services.cp2_campaign import run_campaign
 
+        if args.out and Path(args.out).exists():
+            print("CP2 output already exists. Choose a new path or omit --out.", file=sys.stderr)
+            return 4
+        evidence_dir = new_run_directory("cp2")
         report = run_campaign(trials=args.trials)
-        _write_json(args.out, report)
+        report["experiment_id"] = evidence_dir.name
+        write_json_once(evidence_dir / "cp2_rehearsal.json", report)
+        if args.out:
+            try:
+                write_json_once(Path(args.out), report)
+            except FileExistsError:
+                print("CP2 output already exists. The versioned evidence was retained.", file=sys.stderr)
+                return 4
+        else:
+            _write_json(None, report)
         return 0 if report["rehearsal_passed"] else 1
     if args.command == "scan":
         target = args.target if hasattr(args, "target") else args.legacy_repo_path
@@ -268,7 +282,7 @@ def main(argv: list[str] | None = None) -> int:
             finish_stage("report", len(redacted_findings))
             text = _render_report(report, args.format)
             if args.out:
-                Path(args.out).write_text(text, encoding="utf-8")
+                write_text_once(Path(args.out), text)
             else:
                 print(text, end="" if text.endswith("\n") else "\n")
 
@@ -330,7 +344,11 @@ def main(argv: list[str] | None = None) -> int:
 
     findings = [DedupedFinding.model_validate(item) for item in json.loads(Path(args.findings).read_text(encoding="utf-8"))]
     manifest_entries = load_manifest(args.manifest)
-    _write_json(args.output, compute_metrics(findings, manifest_entries))
+    try:
+        _write_json(args.output, compute_metrics(findings, manifest_entries))
+    except FileExistsError:
+        print("Evaluation output already exists. Choose a new path.", file=sys.stderr)
+        return 4
     return 0
 
 

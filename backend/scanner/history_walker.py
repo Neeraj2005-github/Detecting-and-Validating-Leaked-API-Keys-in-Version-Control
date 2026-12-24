@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from ast import literal_eval
 import re
 import subprocess
 from dataclasses import asdict, dataclass
@@ -126,11 +127,16 @@ def _batched_added_lines(repo_path: str) -> Iterator[tuple[str, str, int, str]]:
         diff = subprocess.run(
             [
                 "git",
+                "-c",
+                "core.quotePath=true",
                 "log",
                 "--all",
                 "--reflog",
                 "--unified=0",
                 "--no-ext-diff",
+                "--no-textconv",
+                "--no-color",
+                "--dst-prefix=b/",
                 "--format=__SECRETGUARD_COMMIT__%H",
                 "--",
             ],
@@ -148,24 +154,35 @@ def _batched_added_lines(repo_path: str) -> Iterator[tuple[str, str, int, str]]:
     commit_sha = ""
     current_file = ""
     next_line = 0
+    remaining = 0
     for raw in diff.splitlines():
         if raw.startswith("__SECRETGUARD_COMMIT__"):
             commit_sha = raw[len("__SECRETGUARD_COMMIT__"):].strip()
             current_file = ""
+            remaining = 0
             continue
-        if raw.startswith("+++ b/"):
-            current_file = raw[6:]
+        if raw.startswith("diff --git "):
+            current_file = ""
+            remaining = 0
+        if not remaining and raw.startswith("+++ "):
+            path = raw[4:].split("\t", 1)[0]
+            if path.startswith('"'):
+                path = literal_eval("b" + path).decode("utf-8", errors="replace")
+            current_file = path.removeprefix("b/") if path.startswith("b/") else ""
             continue
         hunk = _HUNK_RE.match(raw)
         if hunk:
             next_line = int(hunk.group(1))
+            remaining = int(hunk.group(2) or 1)
             continue
-        if raw.startswith("+") and not raw.startswith("+++"):
-            if commit_sha:
+        if remaining and raw.startswith("+"):
+            if commit_sha and current_file:
                 yield commit_sha, current_file, next_line, raw[1:]
             next_line += 1
-        elif not raw.startswith("-") and current_file:
+            remaining -= 1
+        elif remaining and raw.startswith(" "):
             next_line += 1
+            remaining -= 1
 
 
 def walk_history(repo_path: str | Path) -> Iterator[HistoryLine]:
@@ -175,10 +192,11 @@ def walk_history(repo_path: str | Path) -> Iterator[HistoryLine]:
         repo = git.Repo(path)
     except (git.InvalidGitRepositoryError, ValueError) as exc:
         raise ValueError(f"Not a Git repository: {path}") from exc
-    head_hashes = _head_line_hashes(repo)
-    head_commits = _reachable_head(repo)
-    ref_commits = _ref_commits(repo)
-    reflog_only = _reflog_only_commits(repo)
+    with repo:
+        head_hashes = _head_line_hashes(repo)
+        head_commits = _reachable_head(repo)
+        ref_commits = _ref_commits(repo)
+        reflog_only = _reflog_only_commits(repo)
     for commit_sha, file_path, line_number, added_line in _batched_added_lines(str(path)):
         normalized = added_line.strip()
         still = hashlib.sha256(normalized.encode("utf-8")).hexdigest() in head_hashes.get(file_path, set())

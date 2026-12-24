@@ -228,11 +228,15 @@ def run_gitleaks(repo_path: str, config_path: str = "gitleaks.toml") -> list[dic
         "--config",
         str(OWNED_CONFIG.resolve()),
         "--no-banner",
+        "--no-color",
     ]
 
     try:
         completed = _run_limited_process(command, cwd=source, env=env)
-        if completed.returncode not in (0, 1):
+        # Gitleaks 8.18 can write an empty report and exit zero after Git fails.
+        if completed.returncode not in (0, 1) or any(
+            " ERR " in f" {line} " for line in completed.stderr.splitlines()
+        ):
             raise RuntimeError("Gitleaks failed; subprocess diagnostics are suppressed")
         if not report_path.exists():
             raise RuntimeError("Gitleaks report is missing")

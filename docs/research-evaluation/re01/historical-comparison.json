@@ -1,0 +1,1062 @@
+{
+  "comparisons": {
+    "original": {
+      "corrected": {
+        "candidate_rows": [
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-aws-head",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "aws_access_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-base64",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": false,
+            "line_number": 3,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "encoded_secret",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "uuid-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 4,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "uuid",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "sha256-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 5,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "sha256",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "aws_access_key"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "mock-key-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": false,
+            "line_number": 6,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mock_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "webpack-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "static/app.3f2a9c1d.js",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "webpack_hash",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "652e3a795c88a6d9b923455e5276ee5158649284",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/legacy.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "variable reference",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "e1dd8cb3708e69bb887c5164af2f102bf5397d81",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-branch-token",
+            "expected_label": "TP",
+            "file_path": "config/legacy_auth.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "variable reference",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "e8b0da24634899bb118ba399ae5071aa0ee0626e",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-tagged-token",
+            "expected_label": "TP",
+            "file_path": "config/tagged.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "variable reference",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "0b83dc357ad25ddf404e5789c4209096ba438076",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-rewritten",
+            "expected_label": "TP",
+            "file_path": "config/rewritten.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": false,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "REWRITTEN"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "cp2-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/rotation.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          }
+        ],
+        "confusion_matrix_labeled_locations": {
+          "fn": 6,
+          "fp": 0,
+          "tn": 4,
+          "tp": 1
+        },
+        "detector_sha256": "3d09f161aa4d8ac294f2bb7f027bfe837db098c930bcaeef4d810b5fea5beeca",
+        "historical_matches": 1,
+        "labeled_occurrence_rates": {
+          "f1": 0.25,
+          "false_discovery_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.14285714285714285
+        },
+        "mode": "deterministic_rules_only",
+        "model_sha256": null,
+        "unlabeled_detected_locations": 0
+      },
+      "frozen_cp1": {
+        "candidate_rows": [
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-aws-head",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "aws_access_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-base64",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 3,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "encoded_secret",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "uuid-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 4,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "uuid",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "sha256-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 5,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "sha256",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "aws_access_key"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "mock-key-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 6,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mock_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "webpack-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "static/app.3f2a9c1d.js",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "webpack_hash",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "652e3a795c88a6d9b923455e5276ee5158649284",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/legacy.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "variable reference",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "e1dd8cb3708e69bb887c5164af2f102bf5397d81",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-branch-token",
+            "expected_label": "TP",
+            "file_path": "config/legacy_auth.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "e8b0da24634899bb118ba399ae5071aa0ee0626e",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-tagged-token",
+            "expected_label": "TP",
+            "file_path": "config/tagged.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "0b83dc357ad25ddf404e5789c4209096ba438076",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-rewritten",
+            "expected_label": "TP",
+            "file_path": "config/rewritten.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": false,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "REWRITTEN"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "cp2-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/rotation.env",
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          }
+        ],
+        "confusion_matrix_labeled_locations": {
+          "fn": 6,
+          "fp": 0,
+          "tn": 4,
+          "tp": 1
+        },
+        "detector_sha256": "824eda84f8fe401349c4469c0ddd98180eb03010cf134423deaa0c51268028d3",
+        "historical_matches": 1,
+        "labeled_occurrence_rates": {
+          "f1": 0.25,
+          "false_discovery_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.14285714285714285
+        },
+        "mode": "frozen_demo_model",
+        "model_sha256": "02ca1d46e44a810acf39354869320cff227607b12112dec309570f14b7c5ab6e",
+        "unlabeled_detected_locations": 0
+      },
+      "gitleaks": {
+        "historical_matches": 1,
+        "historical_planted": 5,
+        "native_reports": 3,
+        "normalized_occurrence_locations": 3
+      },
+      "oracle_sha256": "3799ba722a0e032974ab168d5ff070ca4d18fc4c667340fca79af32464efa89d"
+    },
+    "structural_controls": {
+      "corrected": {
+        "candidate_rows": [
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-aws-head",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "aws_access_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-base64",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": false,
+            "line_number": 3,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "encoded_secret",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "uuid-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 4,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "uuid",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "sha256-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 5,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "sha256",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "aws_access_key"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "mock-key-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": false,
+            "line_number": 6,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mock_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "webpack-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "static/app.3f2a9c1d.js",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "webpack_hash",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "87a040b1299d09d090a9a5916eda633a3c7a16c2",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/legacy.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "9521c04812cfe1866e763ba00abad74766ab28c4",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-branch-token",
+            "expected_label": "TP",
+            "file_path": "config/legacy_auth.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 2,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "54078e3eccfe0cadca19c23edee3b316c7aabac1",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-tagged-token",
+            "expected_label": "TP",
+            "file_path": "config/tagged.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "73a84eb55e09261783de296e57cf5d8589f72e4b",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-rewritten",
+            "expected_label": "TP",
+            "file_path": "config/rewritten.env",
+            "gitleaks_normalized_location_match": false,
+            "gitleaks_raw_location_count": 0,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": false,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "REWRITTEN"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "5d151dfc2841e4a6b12c63d04de8c6de66afd0a1",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "cp2-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/rotation.env",
+            "gitleaks_normalized_location_match": true,
+            "gitleaks_raw_location_count": 1,
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          }
+        ],
+        "confusion_matrix_labeled_locations": {
+          "fn": 2,
+          "fp": 0,
+          "tn": 4,
+          "tp": 5
+        },
+        "detector_sha256": "3d09f161aa4d8ac294f2bb7f027bfe837db098c930bcaeef4d810b5fea5beeca",
+        "historical_matches": 5,
+        "labeled_occurrence_rates": {
+          "f1": 0.8333333333333334,
+          "false_discovery_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.7142857142857143
+        },
+        "mode": "deterministic_rules_only",
+        "model_sha256": null,
+        "unlabeled_detected_locations": 0
+      },
+      "frozen_cp1": {
+        "candidate_rows": [
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-aws-head",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "aws_access_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-base64",
+            "expected_label": "TP",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 3,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "encoded_secret",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "uuid-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 4,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "uuid",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "sha256-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 5,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "sha256",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": false,
+                "suppression_reason": "placeholder",
+                "type": "aws_access_key"
+              }
+            ],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "mock-key-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "config/application.env",
+            "ground_truth_matched": false,
+            "line_number": 6,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mock_key",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "fac9311a081f6298bfddcea10e488fa445e942d0",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "webpack-decoy",
+            "expected_label": "FP_DECOY",
+            "file_path": "static/app.3f2a9c1d.js",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "webpack_hash",
+            "walk_lifecycle": "ACTIVE_HEAD"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "87a040b1299d09d090a9a5916eda633a3c7a16c2",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/legacy.env",
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "generic_assignment"
+              }
+            ],
+            "commit_sha": "9521c04812cfe1866e763ba00abad74766ab28c4",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "oracle-branch-token",
+            "expected_label": "TP",
+            "file_path": "config/legacy_auth.env",
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "54078e3eccfe0cadca19c23edee3b316c7aabac1",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-tagged-token",
+            "expected_label": "TP",
+            "file_path": "config/tagged.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "BRANCH_TAG"
+          },
+          {
+            "candidates": [],
+            "commit_sha": "73a84eb55e09261783de296e57cf5d8589f72e4b",
+            "deduped_location_count": 0,
+            "detected": false,
+            "eligible_before_location_dedupe": 0,
+            "entry_id": "oracle-rewritten",
+            "expected_label": "TP",
+            "file_path": "config/rewritten.env",
+            "ground_truth_matched": false,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": false,
+            "reflog_visible": true,
+            "secret_type": "generic_token",
+            "walk_lifecycle": "REWRITTEN"
+          },
+          {
+            "candidates": [
+              {
+                "feature_count": 14,
+                "kept": true,
+                "suppression_reason": "",
+                "type": "mysql_uri"
+              }
+            ],
+            "commit_sha": "5d151dfc2841e4a6b12c63d04de8c6de66afd0a1",
+            "deduped_location_count": 1,
+            "detected": true,
+            "eligible_before_location_dedupe": 1,
+            "entry_id": "cp2-db-deleted",
+            "expected_label": "TP",
+            "file_path": "config/rotation.env",
+            "ground_truth_matched": true,
+            "line_number": 1,
+            "oracle_location_verified": true,
+            "ref_reachable": true,
+            "reflog_visible": true,
+            "secret_type": "mysql_uri",
+            "walk_lifecycle": "DELETED_HISTORY"
+          }
+        ],
+        "confusion_matrix_labeled_locations": {
+          "fn": 4,
+          "fp": 0,
+          "tn": 4,
+          "tp": 3
+        },
+        "detector_sha256": "824eda84f8fe401349c4469c0ddd98180eb03010cf134423deaa0c51268028d3",
+        "historical_matches": 3,
+        "labeled_occurrence_rates": {
+          "f1": 0.6,
+          "false_discovery_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "precision": 1.0,
+          "recall": 0.42857142857142855
+        },
+        "mode": "frozen_demo_model",
+        "model_sha256": "02ca1d46e44a810acf39354869320cff227607b12112dec309570f14b7c5ab6e",
+        "unlabeled_detected_locations": 0
+      },
+      "gitleaks": {
+        "historical_matches": 4,
+        "historical_planted": 5,
+        "native_reports": 7,
+        "normalized_occurrence_locations": 6
+      },
+      "oracle_sha256": "e3b0ac3179de1296ff4e9062094260428b63b80861dec4a5de095516ab31516a"
+    }
+  },
+  "experiment_id": "re01-history-20261224T042005170033Z-tl1kpvnv",
+  "gitleaks_config_sha256": "2657bc4ba63fb519ec2e2632e0497030e9be8bb7120b06666e4dedd07a37bc64",
+  "gitleaks_version": "8.18.4",
+  "policy_sha256": "c6c221426972503e4bca6a2fd211daaf67688f86f58e451da3038a13f0c55272",
+  "reference_commit": "c1a6f4512c76a768f3522ef40097c9ec24b10880",
+  "schema_version": 2
+}

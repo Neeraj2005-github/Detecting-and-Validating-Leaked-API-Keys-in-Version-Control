@@ -58,7 +58,9 @@ def test_metrics_cover_tp_fp_fn_tn_and_empty_inputs() -> None:
     assert metric["fp"] == 1
     assert metric["fn"] == 1
     assert metric["tn"] == 1
-    assert _metrics([], [])["precision"] == 0.0
+    for field in ("precision", "recall", "f1", "false_positive_rate", "false_discovery_rate"):
+        assert metric[field] == 0.5
+        assert _metrics([], [])[field] is None
 
 
 def test_public_ip_helper_rejects_reserved_addresses() -> None:

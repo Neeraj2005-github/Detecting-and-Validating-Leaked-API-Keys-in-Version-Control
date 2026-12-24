@@ -4,32 +4,25 @@ from collections import Counter
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from backend.evaluation_rates import confusion_metrics
+
 from .dataset import DatasetEntry
 from .models import DedupedFinding
 
 
-def _ratio(numerator: int, denominator: int) -> float:
-    return numerator / denominator if denominator else 0.0
-
-
-def _measure(findings: Sequence[DedupedFinding], planted_count: int) -> dict[str, float | int]:
-    true_positive = sum(finding.label_ground_truth for finding in findings)
-    false_positive = len(findings) - true_positive
-    false_negative = max(planted_count - true_positive, 0)
-    precision = _ratio(true_positive, true_positive + false_positive)
-    recall = _ratio(true_positive, true_positive + false_negative)
-    f1 = _ratio(2 * precision * recall, precision + recall)
-    # TN is undefined for an unbounded non-secret population. This is the
-    # finite-candidate false-positive rate used by this project.
-    fpr = _ratio(false_positive, true_positive + false_positive)
+def _measure(findings: Sequence[DedupedFinding], planted_count: int | None) -> dict:
+    tp = sum(finding.label_ground_truth for finding in findings)
+    fp = len(findings) - tp
+    if planted_count is not None and tp > planted_count:
+        raise ValueError("Matched credential count exceeds the declared oracle population")
+    fn = planted_count - tp if planted_count is not None else None
     return {
-        "true_positive": true_positive,
-        "false_positive": false_positive,
-        "false_negative": false_negative,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "fpr": fpr,
+        "true_positive": tp,
+        "false_positive": fp,
+        "false_negative": fn,
+        "true_negative": None,
+        **confusion_metrics(tp, fp, fn, None),
+        "fpr": None,
     }
 
 
@@ -59,11 +52,7 @@ def compute_metrics(
     deduped_findings: list[DedupedFinding],
     manifest: Any,
 ) -> dict[str, Any]:
-    """Compute overall and per-secret-type metrics from deduped output.
-
-    FPR is defined as FP / (TP + FP), the false-positive share of emitted
-    findings, because true negatives are not enumerable in secret scanning.
-    """
+    """Measure deduplicated credential findings against a credential-count oracle."""
     counts = _manifest_counts(manifest)
     overall_planted = counts.get("__overall__", sum(counts.values()))
     by_type: dict[str, list[DedupedFinding]] = {}
@@ -76,9 +65,10 @@ def compute_metrics(
         "per_type": {
             secret_type: _measure(
                 by_type.get(secret_type, []),
-                counts.get(secret_type, 0),
+                counts.get(secret_type) if "__overall__" in counts else counts[secret_type],
             )
             for secret_type in type_names
         },
-        "fpr_definition": "false_positive / (true_positive + false_positive)",
+        "evaluation_unit": "deduplicated_credential",
+        "fpr_definition": "false_positive / (false_positive + true_negative)",
     }

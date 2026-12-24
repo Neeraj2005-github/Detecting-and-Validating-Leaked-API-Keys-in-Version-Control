@@ -6,6 +6,7 @@ import json
 import random
 import shutil
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Iterable
@@ -14,6 +15,9 @@ import psutil
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from backend.services.experiment_outputs import new_run_directory, write_json_once
+
 OUTPUT = ROOT / "artifacts" / "research_benchmark.json"
 
 
@@ -202,8 +206,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sizes", nargs="+", type=int, default=[100, 1000])
     parser.add_argument("--runs", type=int, default=5)
-    parser.add_argument("--output", default=str(OUTPUT))
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    target = args.output or new_run_directory("research-benchmark") / OUTPUT.name
+    if target.exists():
+        parser.error("report already exists")
 
     output: dict[str, object] = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -232,8 +239,8 @@ def main() -> int:
             "gitleaks": aggregate_runs(repo, "gitleaks", args.runs),
             "detect-secrets": aggregate_runs(repo, "detect-secrets", args.runs),
         }
-    Path(args.output).write_text(json.dumps(output, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"Benchmark report: {args.output}")
+    write_json_once(target, output)
+    print(f"Benchmark report: {target}")
     return 0
 
 

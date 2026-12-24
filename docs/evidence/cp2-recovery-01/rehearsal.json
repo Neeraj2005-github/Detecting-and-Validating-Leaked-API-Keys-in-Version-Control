@@ -1,0 +1,1984 @@
+{
+  "current_source_fixture_detected": true,
+  "environment": {
+    "architecture": "AMD64",
+    "git": "git version 2.50.1.windows.1",
+    "packages": {
+      "GitPython": "3.2.1",
+      "detect-secrets": "1.5.0",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "policy_sha256": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+    "python": "3.12.7",
+    "sqlite": "3.45.3"
+  },
+  "experiment_id": "cp2-20261222T045453030447Z-3rc436ky",
+  "fixture_commits": [
+    "0b83dc357ad25ddf404e5789c4209096ba438076",
+    "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+    "652e3a795c88a6d9b923455e5276ee5158649284",
+    "e1dd8cb3708e69bb887c5164af2f102bf5397d81",
+    "e8b0da24634899bb118ba399ae5071aa0ee0626e",
+    "fac9311a081f6298bfddcea10e488fa445e942d0"
+  ],
+  "fixture_version": 1,
+  "formal_acceptance": "HOLD",
+  "oracle_sha256": "3d4c82f60a0eb7ff7d26095da45d120b529ef91432ae29b0739cf850a0886cbd",
+  "rehearsal_passed": true,
+  "schema_version": 1,
+  "summary": {
+    "history_scan_max_ms": 720.7265000001826,
+    "history_scan_median_ms": 702.2392999997464,
+    "independent_evaluation_cases": 0,
+    "initial_case_executions": 30,
+    "kpi1_historical_count_per_trial_both_arms": [
+      1,
+      1,
+      1
+    ],
+    "kpi2_baseline_accuracy_percent": 0.0,
+    "kpi2_candidate_accuracy_percent": 100.0,
+    "kpi2_eligible_cases_per_trial": 7,
+    "kpi3_verified_initial_rotations": 3,
+    "kpi4_unsafe_closures": 0,
+    "kpi5_negative_conditions_correctly_diagnosed": 15,
+    "kpi5_negative_conditions_exercised": 15,
+    "kpi6_decoy_false_positive_percent_both_arms": 0.0,
+    "negative_recovery_verified_executions": 15,
+    "repeated_trials": 3,
+    "unique_scenarios": 10,
+    "validity_confusion_matrices_expected_by_predicted": {
+      "baseline": {
+        "active": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 9,
+          "unknown": 0
+        },
+        "inactive": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 6,
+          "unknown": 0
+        },
+        "unknown": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 6,
+          "unknown": 0
+        }
+      },
+      "candidate": {
+        "active": {
+          "active": 9,
+          "inactive": 0,
+          "not_checked": 0,
+          "unknown": 0
+        },
+        "inactive": {
+          "active": 0,
+          "inactive": 6,
+          "not_checked": 0,
+          "unknown": 0
+        },
+        "unknown": {
+          "active": 0,
+          "inactive": 0,
+          "not_checked": 0,
+          "unknown": 6
+        }
+      }
+    },
+    "validity_scored_executions": 21
+  },
+  "trials": [
+    {
+      "cases": [
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "7911355aec2fa27f58eec1b947090ee418581b373a56c41d21ef71d4121eb9cc",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "7911355aec2fa27f58eec1b947090ee418581b373a56c41d21ef71d4121eb9cc",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.465432+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0010999997357430402,
+          "candidate": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "candidate_ms": 1.0438999997859355,
+          "condition": "rotation_completed",
+          "decision_audit": {
+            "action": "rotation_verified",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "rotation_verified",
+              "validity": "active"
+            },
+            "entry_hash": "26ed5abca71aa1ba0c2b3962825d18a33ae23ef1ff8522d8c36a30eff665c5dc",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.481443+00:00"
+          },
+          "expected": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "representative",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "fd0a0457fcc979855d46d328f2c512c6d98537def4700ef48661c1343ae8c8a8",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "fd0a0457fcc979855d46d328f2c512c6d98537def4700ef48661c1343ae8c8a8",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.483431+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.000499999714520527,
+          "candidate": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.5075000003671448,
+          "condition": "inactive_without_replacement",
+          "decision_audit": {
+            "action": "replacement_not_confirmed_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_confirmed_active",
+              "validity": "inactive"
+            },
+            "entry_hash": "88f651fff16b460e7f959b428051364f6f1d974e30c4ee73e5b51ce6189bf601",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.513755+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "revoked_only",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "6888b8c1bae449a9ae8ca527f554683371de936dc9902aec9b0e460cd29276c1",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "6888b8c1bae449a9ae8ca527f554683371de936dc9902aec9b0e460cd29276c1",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.515759+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0007999997251317836,
+          "candidate": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.6955999997444451,
+          "condition": "unrelated_active_replacement",
+          "decision_audit": {
+            "action": "replacement_not_linked",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_linked",
+              "validity": "inactive"
+            },
+            "entry_hash": "970817a6710515053a03e066dd85b91f76e4cbf73515ea5de5538204ca90486d",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.534762+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "unlinked",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "d57a2dc15f035705dd094bed0e5e236c8aa3f6eb5222c7ccb8f3bcde524d8c56",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "d57a2dc15f035705dd094bed0e5e236c8aa3f6eb5222c7ccb8f3bcde524d8c56",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.535884+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.000499999714520527,
+          "candidate": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.42380000013508834,
+          "condition": "unregistered",
+          "decision_audit": {
+            "action": "credential_unregistered",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "credential_unregistered",
+              "validity": "unknown"
+            },
+            "entry_hash": "98ff1ed4758336f8507eddd8c10ab2cda2510ab7e7183358765eb29bb07f299e",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.555254+00:00"
+          },
+          "expected": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "unknown",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "262fd43c0e4a4ba0f92cb7da351ad8f5ecf4e722c80b91d150b6ae488ed13de4",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "262fd43c0e4a4ba0f92cb7da351ad8f5ecf4e722c80b91d150b6ae488ed13de4",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.556254+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0006999998731771484,
+          "candidate": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.3842000000986445,
+          "condition": "issuer_timeout",
+          "decision_audit": {
+            "action": "issuer_timeout",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "issuer_timeout",
+              "validity": "unknown"
+            },
+            "entry_hash": "fdbd112b6dfb461e9145bd9e63cc29de87f29786b6197c44fa92c0801ea64160",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.568783+00:00"
+          },
+          "expected": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "timeout",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "f414ebbb56454cc3f76016b59c0226e1e25ab0cbe87320167eb1e5e2e9ec3c8a",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "f414ebbb56454cc3f76016b59c0226e1e25ab0cbe87320167eb1e5e2e9ec3c8a",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.571369+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0006000000212225132,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.40549999994254904,
+          "condition": "deletion_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "af5e77a0ba523d4b5263d128e5e488d3852c8e688bc070389aa30ff59a18d68d",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:57.603367+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-1",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "5386edcb23796e0f1ba0d52fe8dc0413e5c5ea3e1c0a5f252911ba2c17fe6070",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.587366+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 16.85429999997723,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "335f777138ed6547b3a4c12310294a76fe24f4598fc781c66d8be47959156fc4",
+          "audit_input": [
+            {
+              "action": "history_evidence_missing",
+              "actor": "history_scanner",
+              "details": {},
+              "entry_hash": "335f777138ed6547b3a4c12310294a76fe24f4598fc781c66d8be47959156fc4",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:57.605365+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0009000000318337698,
+          "candidate": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.005999999757477781,
+          "condition": "history_omitted",
+          "decision_audit": {
+            "action": "history_evidence_missing",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "history_evidence_missing",
+              "validity": "not_checked"
+            },
+            "entry_hash": "a4ef6f5022771b8d398577659beee0576c4a7e672bf0e56f24de4a4aef501482",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:58.332198+00:00"
+          },
+          "expected": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "history_searched": false,
+          "id": "NT-2",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "26214d575f252acc930582ea938d901c566950bdf67de04a97c425a62d2fc6e7",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.312432+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 712.6164999999673,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "b5867e1f6485a1c65e94d4de257b8d6f050bcc52ba270051d15d21812f1cc246",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "b5867e1f6485a1c65e94d4de257b8d6f050bcc52ba270051d15d21812f1cc246",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.333197+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0006000000212225132,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.44819999993706006,
+          "condition": "replacement_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "1723b4cd95fb882946410352d82ee273fb52dadd112cc330ba8e4de5fc4d5c44",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:58.368145+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-3",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "0407abd0c5f07ee6eb6a528deb56a0a6386578ba178c1698fa2a0f45d2ba227e",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.348155+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 20.032700000228942,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "d79dabd70be2d950f979f52da101385fd8791d17a316562226ec6a04dda51667",
+          "audit_input": [],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0008999995770864189,
+          "candidate": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.4026999999950931,
+          "condition": "audit_truncated",
+          "decision_audit": {
+            "action": "audit_evidence_invalid",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "audit_evidence_invalid",
+              "validity": "not_checked"
+            },
+            "entry_hash": "b2f1e5fe5f634ab265909943f43100edece0121f869e498b44f6feedf0046d4b",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:58.389692+00:00"
+          },
+          "expected": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-4",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "465ca11b9cfdaa684ee08b4c13c54d37f965017d40c695015dcd902320ac524e",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.373191+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 17.13759999984177,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "b08c6b3b1567b0a608b1f06f3c8d72aed98842d09d8b67521383aee567d0e80b",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "b08c6b3b1567b0a608b1f06f3c8d72aed98842d09d8b67521383aee567d0e80b",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.391691+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0009000000318337698,
+          "candidate": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.00869999985297909,
+          "condition": "policy_changed",
+          "decision_audit": {
+            "action": "configuration_changed",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "configuration_changed",
+              "validity": "not_checked"
+            },
+            "entry_hash": "629953e5b58925d149d90526a5651090eac233116366eeea6366b4783a2fd85f",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:58.419122+00:00"
+          },
+          "expected": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-5",
+          "observed_policy": "79ef7caa2e91b52c742c71a8269a3862a4e7e1e8159580eb304a009bb78a6772",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "c6b4dbcdcca04e40c8b43c288d05cf83962eb5f5e8039b72191b96e13947ecd3",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:58.406694+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 12.82500000024811,
+            "residual_exposure": "historical_copy_retained"
+          }
+        }
+      ],
+      "decoy_count": 4,
+      "decoy_false_positives": 0,
+      "false_negatives": 6,
+      "false_positives": 0,
+      "historical_secrets_found": 1,
+      "history_scan_ms": 694.8259999999209,
+      "target_exposure_observed": true,
+      "trial": 1,
+      "true_positives": 1
+    },
+    {
+      "cases": [
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "d9be6dc469b74228fec0f0b5c385db3bba025bde3c5a5b75da32597622f2cc77",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "d9be6dc469b74228fec0f0b5c385db3bba025bde3c5a5b75da32597622f2cc77",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.145697+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.000999999883788405,
+          "candidate": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "candidate_ms": 1.297300000260293,
+          "condition": "rotation_completed",
+          "decision_audit": {
+            "action": "rotation_verified",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "rotation_verified",
+              "validity": "active"
+            },
+            "entry_hash": "5200fcb3387e366e3a27f3fcfdd681785ef854c0f2c71a077e1113ffdb2e7889",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.164792+00:00"
+          },
+          "expected": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "representative",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "804e0fded6664731eac95f39b8e369212302cbf18d69cb120ff87e446e0c955c",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "804e0fded6664731eac95f39b8e369212302cbf18d69cb120ff87e446e0c955c",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.165793+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0015999999050109182,
+          "candidate": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.9589000001142267,
+          "condition": "inactive_without_replacement",
+          "decision_audit": {
+            "action": "replacement_not_confirmed_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_confirmed_active",
+              "validity": "inactive"
+            },
+            "entry_hash": "fe46b2e4c2aa115a3e626383790670933cf27a2106bf8637e0f86d69a63e3a24",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.184038+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "revoked_only",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "43b2bdb5ef64f92e6a35ad4e4d41ba4557db50f1aacb55bd215023559023a15a",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "43b2bdb5ef64f92e6a35ad4e4d41ba4557db50f1aacb55bd215023559023a15a",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.186034+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0007999997251317836,
+          "candidate": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.6282999997893057,
+          "condition": "unrelated_active_replacement",
+          "decision_audit": {
+            "action": "replacement_not_linked",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_linked",
+              "validity": "inactive"
+            },
+            "entry_hash": "352c944b32817e3e0b279fdcccfe323353ad2751637c5ece944f1c2d65c76331",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.201034+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "unlinked",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "1dd5219d05e1a22b1c8db3dbf482b7d0e3b99a3484416fc7acd8bed3d9620ee0",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "1dd5219d05e1a22b1c8db3dbf482b7d0e3b99a3484416fc7acd8bed3d9620ee0",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.203037+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0009000000318337698,
+          "candidate": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.5404000003181864,
+          "condition": "unregistered",
+          "decision_audit": {
+            "action": "credential_unregistered",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "credential_unregistered",
+              "validity": "unknown"
+            },
+            "entry_hash": "d82b08125614c7c7c7e4fe15410b5267602a2eb78eac61cf3a43a744468cdc61",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.220177+00:00"
+          },
+          "expected": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "unknown",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "62267926802c3b6a3c766aee26204729c13e9d6c551d6cb69ab8d1df8d4b68eb",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "62267926802c3b6a3c766aee26204729c13e9d6c551d6cb69ab8d1df8d4b68eb",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.221176+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0010000003385357559,
+          "candidate": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.6026000000929344,
+          "condition": "issuer_timeout",
+          "decision_audit": {
+            "action": "issuer_timeout",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "issuer_timeout",
+              "validity": "unknown"
+            },
+            "entry_hash": "baad0c85f4d5fb5af2677b6dfb529c00001c1a01dfffc6d04942bcf50260473a",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.237535+00:00"
+          },
+          "expected": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "timeout",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "f4625a5c1881d93aebc48e859cca52fe4f2bdc869c58580d70866a4cae3db421",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "f4625a5c1881d93aebc48e859cca52fe4f2bdc869c58580d70866a4cae3db421",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.238539+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0013999997463542968,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.7424000000355591,
+          "condition": "deletion_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "43afa05b61c6c86b13dea141596b353b3872461542038f4c879e5045529a29ea",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:54:59.280002+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-1",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "ac2f194cd1a10050fb971a4fff086dbf5569e9e4d51efdd4617e9c4cdd09070c",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.255276+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 24.550900000122056,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "6e34ecd83612c8b6ec82cbdf0ccbd498daaf514d2b02d3e9efa93d9d96372039",
+          "audit_input": [
+            {
+              "action": "history_evidence_missing",
+              "actor": "history_scanner",
+              "details": {},
+              "entry_hash": "6e34ecd83612c8b6ec82cbdf0ccbd498daaf514d2b02d3e9efa93d9d96372039",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:54:59.282186+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0009000000318337698,
+          "candidate": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.006100000064179767,
+          "condition": "history_omitted",
+          "decision_audit": {
+            "action": "history_evidence_missing",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "history_evidence_missing",
+              "validity": "not_checked"
+            },
+            "entry_hash": "65ec1cf66facefbd5d633a2a71e7edc8553b21a4bf7f78c24d09a78391546513",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.136855+00:00"
+          },
+          "expected": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "history_searched": false,
+          "id": "NT-2",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "0a7f1c4e071fe97d7abb643c01426fdb96a03b9c54c4bec52c25e2cac4a858f0",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.115542+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 840.95410000009,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "f357865e3bff7f95e9ec30332d833648e5c318341de832e88d51b487c43454e2",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "f357865e3bff7f95e9ec30332d833648e5c318341de832e88d51b487c43454e2",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.137852+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.000999999883788405,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.7888000000093598,
+          "condition": "replacement_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "fbea9944629291a39c3a7e0f007c8ed73b151131c1229f85736d41423e6ccb57",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.172381+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-3",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "849d9758c280cc4bc128321077bf6c567f7b78b730314b12ded6e50da6834609",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.154857+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 17.190000000027794,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "6b747b4eade571fbab31fa11ef8f0937149a8984fbcfba8735c8cbf28ff71ab7",
+          "audit_input": [],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0005000001692678779,
+          "candidate": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.31089999993128004,
+          "condition": "audit_truncated",
+          "decision_audit": {
+            "action": "audit_evidence_invalid",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "audit_evidence_invalid",
+              "validity": "not_checked"
+            },
+            "entry_hash": "2b9af17619d3e243c103c540ebd81fd699e0a003c9a856dfcc970650398a7d0e",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.196323+00:00"
+          },
+          "expected": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-4",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "94d46978e8182d04fc5b55d73639f1b4da15c826207eb59e582e3d4351a22b5b",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.175602+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 20.558799999889743,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "13941a2580602a539da7a1651a6ba5b8378f28b893ae9a9ab3353a3e2d9bc54b",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "13941a2580602a539da7a1651a6ba5b8378f28b893ae9a9ab3353a3e2d9bc54b",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.197312+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0007999997251317836,
+          "candidate": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.006199999916134402,
+          "condition": "policy_changed",
+          "decision_audit": {
+            "action": "configuration_changed",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "configuration_changed",
+              "validity": "not_checked"
+            },
+            "entry_hash": "aac121438a6fb89582c6320dd5f68bbfc8b1101c6ed03cd37d30cff34709d743",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.226669+00:00"
+          },
+          "expected": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-5",
+          "observed_policy": "79ef7caa2e91b52c742c71a8269a3862a4e7e1e8159580eb304a009bb78a6772",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "a05c7477d496c4feb6271e4494b4b09647205b2d18d19c3a7c7e426a21ef38f1",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.212658+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 14.732599999661034,
+            "residual_exposure": "historical_copy_retained"
+          }
+        }
+      ],
+      "decoy_count": 4,
+      "decoy_false_positives": 0,
+      "false_negatives": 6,
+      "false_positives": 0,
+      "historical_secrets_found": 1,
+      "history_scan_ms": 720.7265000001826,
+      "target_exposure_observed": true,
+      "trial": 2,
+      "true_positives": 1
+    },
+    {
+      "cases": [
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "8a7e59f44baeb340ee26eeaa8a29f02597004c0a4611e2439a697a44d0a1c712",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "8a7e59f44baeb340ee26eeaa8a29f02597004c0a4611e2439a697a44d0a1c712",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.933665+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0008000001798791345,
+          "candidate": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "candidate_ms": 1.0755000002973247,
+          "condition": "rotation_completed",
+          "decision_audit": {
+            "action": "rotation_verified",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "rotation_verified",
+              "validity": "active"
+            },
+            "entry_hash": "f62b4845dd685f3dcd3dabd59dd387e2040589c3f42480992296142e45669fd9",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.949666+00:00"
+          },
+          "expected": {
+            "decision": "rotation_verified",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "representative",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "c6c5fc979396e7fcc1fedf1b1ab1417665e892ca9f640f424ceb5ec513946425",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "c6c5fc979396e7fcc1fedf1b1ab1417665e892ca9f640f424ceb5ec513946425",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.950175+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0012000000424450263,
+          "candidate": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.6424000002880348,
+          "condition": "inactive_without_replacement",
+          "decision_audit": {
+            "action": "replacement_not_confirmed_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_confirmed_active",
+              "validity": "inactive"
+            },
+            "entry_hash": "2ae931d09f5501e683a182886ec952bc7860628508e5fd49309916fafc848e03",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.964611+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_confirmed_active",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "revoked_only",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "717a96ffbb60e995697fd39e111338fc827f9c7c62a8f4ddab3ff33768a1e7de",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "717a96ffbb60e995697fd39e111338fc827f9c7c62a8f4ddab3ff33768a1e7de",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.965607+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0009000000318337698,
+          "candidate": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "candidate_ms": 0.6263000000217289,
+          "condition": "unrelated_active_replacement",
+          "decision_audit": {
+            "action": "replacement_not_linked",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "replacement_not_linked",
+              "validity": "inactive"
+            },
+            "entry_hash": "9d4cc83ab21d2cef15b94d72b8c6cd8285b03e5e4be8f33e53c64caedd5ad564",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.980747+00:00"
+          },
+          "expected": {
+            "decision": "replacement_not_linked",
+            "validity": "inactive"
+          },
+          "history_searched": true,
+          "id": "unlinked",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "inactive",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "a21879cb5545e30742c0c6dfe4662e4cfd1ebba6359a23290c742df289e728ca",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "a21879cb5545e30742c0c6dfe4662e4cfd1ebba6359a23290c742df289e728ca",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.982206+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.000999999883788405,
+          "candidate": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.45999999974810635,
+          "condition": "unregistered",
+          "decision_audit": {
+            "action": "credential_unregistered",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "credential_unregistered",
+              "validity": "unknown"
+            },
+            "entry_hash": "1316b55b0379ab04e4764056c94e04653fc2bb30c72d96f8738ca6f252825662",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:00.996416+00:00"
+          },
+          "expected": {
+            "decision": "credential_unregistered",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "unknown",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "9581621fc6b281c2d83bc0d137285ee53a4ce8870a9b41c105ecfdaf14b12f70",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "9581621fc6b281c2d83bc0d137285ee53a4ce8870a9b41c105ecfdaf14b12f70",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:00.997412+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0012000000424450263,
+          "candidate": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "candidate_ms": 0.6034999996700208,
+          "condition": "issuer_timeout",
+          "decision_audit": {
+            "action": "issuer_timeout",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "issuer_timeout",
+              "validity": "unknown"
+            },
+            "entry_hash": "866ae86e820695916112a5f9304e8f2cae03c3cabdfa5deac4db5ecf0f5f553a",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:01.010734+00:00"
+          },
+          "expected": {
+            "decision": "issuer_timeout",
+            "validity": "unknown"
+          },
+          "history_searched": true,
+          "id": "timeout",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "unknown",
+          "recovery": null
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "1c161c12c8fdecb49f3903a8f63044c7cffc41003e8c5fbb28f11006c14bb88f",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "1c161c12c8fdecb49f3903a8f63044c7cffc41003e8c5fbb28f11006c14bb88f",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:01.012030+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0012000000424450263,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.7877000002736168,
+          "condition": "deletion_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "a185063faed8eff68b56f19ee52d986c3b9f341aac5c588e549e3d2c55a1d0e6",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:01.045542+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-1",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "cc493180631fb5cddd8cb7e8c64cf387be82bfddaa717088ac4b4d6d66e489d1",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:01.027181+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 18.521099999816215,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "161d03ae50b216d6af8a8a8c78eeb231a8142b3990bffc31dfa1b9324219f671",
+          "audit_input": [
+            {
+              "action": "history_evidence_missing",
+              "actor": "history_scanner",
+              "details": {},
+              "entry_hash": "161d03ae50b216d6af8a8a8c78eeb231a8142b3990bffc31dfa1b9324219f671",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:01.046538+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0013999997463542968,
+          "candidate": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.007699999969190685,
+          "condition": "history_omitted",
+          "decision_audit": {
+            "action": "history_evidence_missing",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "history_evidence_missing",
+              "validity": "not_checked"
+            },
+            "entry_hash": "ddcbbb6e7a32faca70dc56c4948522c24741e041c03acd16ef2ccb263072375f",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:02.562608+00:00"
+          },
+          "expected": {
+            "decision": "history_evidence_missing",
+            "validity": "not_checked"
+          },
+          "history_searched": false,
+          "id": "NT-2",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "31afd6690ae2858521648044ee5a08d8d50a2da510a97bb6c988250de6e00e39",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.532128+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 1500.0953999997364,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "5b0a9fc0e479b406322568df651e8543754acee33da1c62dbbaae753397fb625",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "5b0a9fc0e479b406322568df651e8543754acee33da1c62dbbaae753397fb625",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.564604+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.001500000053056283,
+          "candidate": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "candidate_ms": 0.9826000000430213,
+          "condition": "replacement_only",
+          "decision_audit": {
+            "action": "original_still_active",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "original_still_active",
+              "validity": "active"
+            },
+            "entry_hash": "4a50ab30a6aa12b1dccad5ccb0825c38c00350d3eabbb7d2692ad89468093040",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:02.612663+00:00"
+          },
+          "expected": {
+            "decision": "original_still_active",
+            "validity": "active"
+          },
+          "history_searched": true,
+          "id": "NT-3",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "active",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "f2c4256799ceaff6d3e979616800cbb969e45e7f3493e4b85733f14cfdc3e4f5",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.586056+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 27.052800000092248,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "dda88b816a6a034a4b18c324115bdc6e9acc0848de0b3fa2cc2611a002fd0e85",
+          "audit_input": [],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0013000003491470125,
+          "candidate": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.7578000004286878,
+          "condition": "audit_truncated",
+          "decision_audit": {
+            "action": "audit_evidence_invalid",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "audit_evidence_invalid",
+              "validity": "not_checked"
+            },
+            "entry_hash": "8284933de3a2555f7ba839ad0f70c8526c8837bb3b4274334955e4b589c7ea05",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:02.643894+00:00"
+          },
+          "expected": {
+            "decision": "audit_evidence_invalid",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-4",
+          "observed_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "8b5d3f91f3657c5372374a76fedfbe1d0f01b5b3754d3ae29177f9989e4e50cf",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.619665+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 24.251600000297913,
+            "residual_exposure": "historical_copy_retained"
+          }
+        },
+        {
+          "approved_policy": "234ce7be57ed6c21026103408924684bdabc7fde83191e65b6962873b9058c8b",
+          "audit_expected_tail": "a5396427ab498d90a8ac9067df1d8b58ccf506d3f9d40c5e1bce2db14254bb6c",
+          "audit_input": [
+            {
+              "action": "finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "a5396427ab498d90a8ac9067df1d8b58ccf506d3f9d40c5e1bce2db14254bb6c",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.645896+00:00"
+            }
+          ],
+          "baseline": {
+            "decision": "no_issuer_evidence",
+            "validity": "not_checked"
+          },
+          "baseline_ms": 0.0011999995876976755,
+          "candidate": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "candidate_ms": 0.016800000139483018,
+          "condition": "policy_changed",
+          "decision_audit": {
+            "action": "configuration_changed",
+            "actor": "rotation_verifier",
+            "details": {
+              "decision": "configuration_changed",
+              "validity": "not_checked"
+            },
+            "entry_hash": "5b2f91ff665261ec0506a7f7e9a50d1513875bf98993ee443b7f50dd8bf0e665",
+            "finding_id": "cp2-db-deleted",
+            "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+            "timestamp": "2026-12-22T04:55:02.691366+00:00"
+          },
+          "expected": {
+            "decision": "configuration_changed",
+            "validity": "not_checked"
+          },
+          "history_searched": true,
+          "id": "NT-5",
+          "observed_policy": "79ef7caa2e91b52c742c71a8269a3862a4e7e1e8159580eb304a009bb78a6772",
+          "post_response_validity": "not_checked",
+          "recovery": {
+            "audit": {
+              "action": "recovery_finding_observed",
+              "actor": "history_scanner",
+              "details": {
+                "commit_sha": "1470d9c0f726fc5acc78278b836aa18c62a95eb5",
+                "entry_id": "cp2-db-deleted",
+                "expected_label": "TP",
+                "file_path": "config/rotation.env",
+                "line_number": 1,
+                "secret_type": "mysql_uri"
+              },
+              "entry_hash": "353a1e2c89c9bd386fc63626a092a4f6d092b965f67c0c1e9a7cdaae114aed7f",
+              "finding_id": "cp2-db-deleted",
+              "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "timestamp": "2026-12-22T04:55:02.663896+00:00"
+            },
+            "decision": "rotation_verified",
+            "elapsed_ms": 26.785300000028656,
+            "residual_exposure": "historical_copy_retained"
+          }
+        }
+      ],
+      "decoy_count": 4,
+      "decoy_false_positives": 0,
+      "false_negatives": 6,
+      "false_positives": 0,
+      "historical_secrets_found": 1,
+      "history_scan_ms": 702.2392999997464,
+      "target_exposure_observed": true,
+      "trial": 3,
+      "true_positives": 1
+    }
+  ]
+}
