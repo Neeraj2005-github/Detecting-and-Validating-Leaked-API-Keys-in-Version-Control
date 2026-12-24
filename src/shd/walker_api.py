@@ -17,7 +17,7 @@ from typing import Generator, Literal
 import git
 from fastapi import Depends, FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
@@ -312,6 +312,11 @@ class BlobResponse(BaseModel):
     commit_timestamp: datetime
     file_path: str
     blob_content: str
+
+    @field_validator("blob_content")
+    @classmethod
+    def hide_legacy_source(cls, _value: str) -> str:
+        return "[REDACTED]"
     is_head: bool
     change_type: str
 

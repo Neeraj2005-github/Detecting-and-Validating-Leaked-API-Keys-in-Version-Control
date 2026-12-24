@@ -1,0 +1,1 @@
+"""SecretGuard research catalog."""

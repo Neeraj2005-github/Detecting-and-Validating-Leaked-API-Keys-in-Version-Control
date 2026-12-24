@@ -1,0 +1,63 @@
+{
+  "method": "one isolated SQLite database and child process per size",
+  "purpose": "capacity_only_not_a_training_or_evaluation_corpus",
+  "results": [
+    {
+      "checksum": "28e9ad551bb7d70b3e120ac36c15ebafc0e523a06243f7f5096831ac632eacf3",
+      "checksum_verified": true,
+      "database_bytes": 1855488,
+      "duplicate_rejected": true,
+      "import_seconds": 0.4896214999998847,
+      "integrity": "ok",
+      "median_indexed_query_ms": 0.0064000000747910235,
+      "post_rejection_rows": 0,
+      "query_repetitions": 21,
+      "records": 2000,
+      "row_counts": {
+        "annotations": 2000,
+        "feature_vectors": 2000,
+        "samples": 2000
+      },
+      "status": "complete",
+      "worker_peak_rss_bytes": 77111296
+    },
+    {
+      "checksum": "e24cd93aba59005b82f51ff9cf639699aa181637861d49f87b5f370ff8fbcdf8",
+      "checksum_verified": true,
+      "database_bytes": 8687616,
+      "duplicate_rejected": true,
+      "import_seconds": 2.0535439999998744,
+      "integrity": "ok",
+      "median_indexed_query_ms": 0.006399999620043673,
+      "post_rejection_rows": 0,
+      "query_repetitions": 21,
+      "records": 10000,
+      "row_counts": {
+        "annotations": 10000,
+        "feature_vectors": 10000,
+        "samples": 10000
+      },
+      "status": "complete",
+      "worker_peak_rss_bytes": 136126464
+    },
+    {
+      "checksum": "9689b134033486f1674d96a12820cc5fcf5dd3fcd689b3e6d96068223026400a",
+      "checksum_verified": true,
+      "database_bytes": 21454848,
+      "duplicate_rejected": true,
+      "import_seconds": 5.323026800000207,
+      "integrity": "ok",
+      "median_indexed_query_ms": 0.00850000014906982,
+      "post_rejection_rows": 0,
+      "query_repetitions": 21,
+      "records": 25000,
+      "row_counts": {
+        "annotations": 25000,
+        "feature_vectors": 25000,
+        "samples": 25000
+      },
+      "status": "complete",
+      "worker_peak_rss_bytes": 253325312
+    }
+  ]
+}

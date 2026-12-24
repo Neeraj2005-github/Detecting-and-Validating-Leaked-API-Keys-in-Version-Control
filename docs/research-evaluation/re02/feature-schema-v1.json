@@ -1,0 +1,145 @@
+{
+  "features": [
+    {
+      "definition": "Base-2 Shannon entropy of token characters.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 21,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "entropy",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Entropy divided by log2 of the observed alphabet, or zero for one symbol.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "normalized_entropy",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Token character count.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 2147483647,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "token_length",
+      "type": "integer",
+      "version": 1
+    },
+    {
+      "definition": "Fraction of digit characters.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "digit_ratio",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Fraction of uppercase characters.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "uppercase_ratio",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Fraction of lowercase characters.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "lowercase_ratio",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Fraction of non-alphanumeric characters.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "symbol_ratio",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Fraction of adjacent character pairs that differ.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "transition_frequency",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "Distinct positive keywords present in the token-centered context window.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 7,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "positive_keyword_proximity",
+      "type": "integer",
+      "version": 1
+    },
+    {
+      "definition": "Distinct negative keywords present in the token-centered context window.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 8,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "negative_keyword_proximity",
+      "type": "integer",
+      "version": 1
+    },
+    {
+      "definition": "Path risk: 0.15 for test/doc paths, 1 for config paths, 0.5 otherwise.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "file_path_risk_score",
+      "type": "float",
+      "version": 1
+    },
+    {
+      "definition": "One if candidate provenance indicates base64, otherwise zero.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "is_base64_encoded",
+      "type": "integer",
+      "version": 1
+    },
+    {
+      "definition": "One if the line contains an equals sign or colon, otherwise zero.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 1,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "assignment_operator_present",
+      "type": "integer",
+      "version": 1
+    },
+    {
+      "definition": "Context line character count.",
+      "extractor": "backend.ml.detector.extract_14_features",
+      "maximum": 2147483647,
+      "minimum": 0,
+      "missing": "reject",
+      "name": "line_length",
+      "type": "integer",
+      "version": 1
+    }
+  ],
+  "schema_version": 1
+}

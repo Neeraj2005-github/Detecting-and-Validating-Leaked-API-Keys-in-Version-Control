@@ -139,11 +139,18 @@ def _build_parser() -> argparse.ArgumentParser:
     campaign_parser = subparsers.add_parser("cp2", help="run the isolated rotation acceptance rehearsal")
     campaign_parser.add_argument("--trials", type=int, choices=range(1, 31), default=3, metavar="1-30")
     campaign_parser.add_argument("--out", help="write the redacted evidence JSON to this path")
+    from backend.research.cli import add_commands
+
+    add_commands(subparsers)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.command == "research":
+        from backend.research.cli import run
+
+        return run(args)
     if args.command == "cp2":
         from backend.services.cp2_campaign import run_campaign
 

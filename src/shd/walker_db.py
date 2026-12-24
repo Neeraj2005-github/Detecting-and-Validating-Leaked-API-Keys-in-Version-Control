@@ -285,21 +285,10 @@ def _to_row(record: BlobRecord, repo_id: str) -> BlobRecordRow:
         commit_hash=record.commit_hash,
         commit_timestamp=record.commit_timestamp,
         file_path=record.file_path,
-        blob_content=_redact_blob_content(record),
+        blob_content="[REDACTED]",
         is_head=record.is_head,
         change_type=record.change_type,
     )
-
-
-def _redact_blob_content(record: BlobRecord) -> str:
-    content = record.blob_content
-    for finding in match(record):
-        value = finding.matched_string.strip()
-        if not value:
-            continue
-        preview = value if len(value) <= 8 else f"{value[:4]}{'*' * max(4, len(value) - 8)}{value[-4:]}"
-        content = content.replace(value, preview)
-    return content
 
 
 def get_commits(repo_id: str, session: Session) -> list[BlobRecordRow]:
