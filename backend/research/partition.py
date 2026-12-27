@@ -9,9 +9,10 @@ from .ingest import dataset, validate
 
 PARTITIONS = ("train", "validation", "test")
 ALGORITHM = "component-stratified-v1"
+GROUP_FIELDS = ("repo_group", "credential_id", "credential_family", "fixture_family", "issuer_group")
 
 
-def _components(rows):
+def _components(rows, group_fields=GROUP_FIELDS):
     parent = list(range(len(rows)))
 
     def root(index):
@@ -22,7 +23,7 @@ def _components(rows):
 
     seen = {}
     for index, row in enumerate(rows):
-        for field in ("repo_group", "credential_id", "credential_family", "fixture_family", "issuer_group"):
+        for field in group_fields:
             if row[field] is not None:
                 previous = seen.setdefault((field, row[field]), index)
                 parent[root(index)] = root(previous)

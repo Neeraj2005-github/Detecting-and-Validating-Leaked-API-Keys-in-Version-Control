@@ -1,0 +1,2736 @@
+{
+  "artifact_checksums": {
+    "git-fixtures.json": "1cb36d1e3447103cf25da45aefd4c100345953d39059aac921aafe3ce7ae74c6",
+    "numeric-features.json": "54b23a0e82980009b6a231987639d382c980e1969b0fbc47a568ccd2e7f0f12e",
+    "observed-lifecycle-streams.json": "b7be5039354c8c28f9c7590e02acc802ed4b188578760d9acac29ab18213b46a",
+    "sg-detection-manifest.json": "a501210668e4b731b2602b10484b069e7e6d4693754c81d69b66c31c72a8a858",
+    "sg-detection-proposal.json": "db5a52ff690f3bb9969591d050c95057cb33baedcdd0681229dfa41de23f2b7f",
+    "sg-detection-provenance.json": "470891c7677d20da76b96e18463ea79408ef4cb33c4d3a74a7ca923e4ef4796e",
+    "sg-history-manifest.json": "1811060204ee27428e499a229d5d67d32cb0babfa50c710f1d183506684d4230",
+    "sg-history-proposal.json": "ec6796ce22f033f000796d7d62cde095a44904872c03bdfbbe857656d7aee28d",
+    "sg-history-provenance.json": "3e730eff48df543e61c919eb4040003cc8c66f5477440bf014f1953ce501275f",
+    "sg-lifecycle-manifest.json": "9ad8c818aef348a823e12f359d6dfe36fddeee715f9d8188da4933d09880b620",
+    "sg-lifecycle-proposal.json": "546a06fd4333ed4ed64d0c17cf2a7084f516744f1cd12e2c5502a826f3c7fd85",
+    "sg-lifecycle-provenance.json": "9a59d629ca369133ae764c2bb6f8dfd276dc6410f735f974c5a2aba32a938b1a"
+  },
+  "artifact_root": "runtime/experiments/v1/re03-conference-build-20261227T144331816750Z-ff8y1ooo",
+  "database": {
+    "capacity_datasets": 0,
+    "catalog_bytes": 10579968,
+    "external_datasets": 0,
+    "frozen_splits": 0,
+    "imports": {
+      "SG-Detection": {
+        "approval_id": null,
+        "checksum": "407a3aa81dfc6ac2b8260b88154b1bb509f03b1c765adb5f0d07ed248da808bd",
+        "contract": 1,
+        "distinct_credentials": 10000,
+        "excluded": 0,
+        "family": "SG-Detection",
+        "id": 1,
+        "imported_at": "2026-12-27T14:47:24.799303+00:00",
+        "labels": {
+          "negative": 7000,
+          "positive": 3000
+        },
+        "missing_required_labels": [],
+        "policy_hash": "cc9e10f731979d012114f39ed4cbe0d5afda811637c905f40c57e758a2a75351",
+        "purpose": "research",
+        "repository_groups": 320,
+        "sample_count": 10000,
+        "source": "synthetic",
+        "source_id": "id_df5de0fca71d097550daba637c09a793",
+        "stage_seconds": 5.5487,
+        "status": "imported",
+        "version": 2
+      },
+      "SG-History": {
+        "approval_id": null,
+        "checksum": "e880fd02d670883a658aaba2449e159669b9535280898003810f38c31c1efe08",
+        "contract": 1,
+        "distinct_credentials": 200,
+        "excluded": 18,
+        "family": "SG-History",
+        "id": 2,
+        "imported_at": "2026-12-27T14:47:25.724463+00:00",
+        "labels": {
+          "clean": 100,
+          "excluded": 18,
+          "exposed": 106
+        },
+        "missing_required_labels": [],
+        "policy_hash": "cc9e10f731979d012114f39ed4cbe0d5afda811637c905f40c57e758a2a75351",
+        "purpose": "research",
+        "repository_groups": 100,
+        "sample_count": 224,
+        "source": "synthetic",
+        "source_id": "id_66e4590c4a1ee99b862488b563e3702f",
+        "stage_seconds": 0.0978,
+        "status": "imported",
+        "version": 2
+      },
+      "SG-Lifecycle": {
+        "approval_id": null,
+        "checksum": "5f9ab21ef6e31d2a07a86dcb2482dd3de56f72380f85e22896dbd16533e6ef0c",
+        "contract": 1,
+        "distinct_credentials": 1000,
+        "excluded": 0,
+        "family": "SG-Lifecycle",
+        "id": 3,
+        "imported_at": "2026-12-27T14:47:26.097975+00:00",
+        "labels": {
+          "active": 108,
+          "blocked": 36,
+          "inactive": 607,
+          "unknown": 249
+        },
+        "missing_required_labels": [],
+        "policy_hash": "cc9e10f731979d012114f39ed4cbe0d5afda811637c905f40c57e758a2a75351",
+        "purpose": "research",
+        "repository_groups": 140,
+        "sample_count": 1000,
+        "source": "synthetic",
+        "source_id": "id_2edf8fdbc3489eec7e8eca146f90e830",
+        "stage_seconds": 0.4048,
+        "status": "imported",
+        "version": 2
+      }
+    },
+    "scored_runs": 0,
+    "sqlite_integrity": "ok"
+  },
+  "generation": {
+    "configuration_hash": "334187e4a0db61e73aeae76457d71dd153aa35fa6432e7a7617b5362faaec341",
+    "families": [
+      "SG-Detection",
+      "SG-History",
+      "SG-Lifecycle"
+    ],
+    "generated_utc": "2026-12-27T14:43:32.307655+00:00",
+    "generator_source_digest": "a1262418fc97f45fc8dc41ad1a4c3e533b75051529f9469805ec175772445871",
+    "git": "git version 2.50.1.windows.1",
+    "git_commit": "f615ddc98de76f58bcd56d65c5747c6aff3ab11e",
+    "git_dirty": true,
+    "policy": {
+      "cohort": "development",
+      "contract": 1,
+      "credential_representations": [
+        [
+          "cloud_representation",
+          "provider_token"
+        ],
+        [
+          "api_auth",
+          "provider_token"
+        ],
+        [
+          "version_control_access",
+          "provider_token"
+        ],
+        [
+          "database_connection",
+          "database"
+        ],
+        [
+          "service_auth",
+          "password"
+        ],
+        [
+          "private_key_representation",
+          "key_material"
+        ],
+        [
+          "generic_application",
+          "generic"
+        ],
+        [
+          "transformed_application",
+          "generic"
+        ]
+      ],
+      "dataset_version": 2,
+      "expected_development_counts": {
+        "expanded_candidates": 10000,
+        "history_repositories": 100,
+        "lifecycle_instances": 1000,
+        "pilot_candidates": 2000
+      },
+      "freshness_window_seconds": 300,
+      "generator_version": 2,
+      "history_scenarios": [
+        "current",
+        "removed",
+        "deleted",
+        "branch",
+        "tag",
+        "rename",
+        "merge",
+        "repeated",
+        "multiple",
+        "clean",
+        "shallow",
+        "binary",
+        "encoded",
+        "split",
+        "moved",
+        "mixed"
+      ],
+      "independent_acceptance": "HOLD",
+      "lifecycle_scenarios": [
+        "active_exposed",
+        "revoked_exposed",
+        "expired",
+        "deletion_active",
+        "missing_replacement",
+        "active_linked_successor",
+        "active_original",
+        "inactive_successor",
+        "wrong_owner",
+        "wrong_link",
+        "missing_migration",
+        "migration_confirmed",
+        "unavailable",
+        "timeout",
+        "unauthorized",
+        "stale",
+        "contradictory",
+        "duplicate",
+        "out_of_order",
+        "incomplete_audit",
+        "integrity_failure",
+        "interrupted",
+        "recovery",
+        "later_unsupported",
+        "complete",
+        "invalid",
+        "unsupported",
+        "unknown_identity"
+      ],
+      "milestone": "RE-03",
+      "negative_kinds": [
+        "uuid",
+        "checksum",
+        "random_identifier",
+        "documentation_example",
+        "test_placeholder",
+        "environment_reference",
+        "content_hash",
+        "benign_encoded",
+        "high_entropy_nonsecret",
+        "build_identifier",
+        "cache_identifier",
+        "file_identifier",
+        "example_configuration"
+      ],
+      "oracle": "synthetic fixture author; structural verification only",
+      "proposed_custodian": "Kanajam Sai Varshith",
+      "purpose": "research",
+      "seed": 13703,
+      "source": "synthetic",
+      "syntax": [
+        [
+          "Python",
+          "py"
+        ],
+        [
+          "JavaScript",
+          "js"
+        ],
+        [
+          "Go",
+          "go"
+        ],
+        [
+          "Ruby",
+          "rb"
+        ],
+        [
+          "Shell",
+          "sh"
+        ],
+        [
+          "JSON",
+          "json"
+        ],
+        [
+          "YAML",
+          "yml"
+        ],
+        [
+          "TOML",
+          "toml"
+        ],
+        [
+          "INI",
+          "ini"
+        ],
+        [
+          "Markdown",
+          "md"
+        ],
+        [
+          "Environment",
+          "env"
+        ],
+        [
+          "XML",
+          "xml"
+        ],
+        [
+          "Properties",
+          "properties"
+        ],
+        [
+          "Java",
+          "java"
+        ],
+        [
+          "TypeScript",
+          "ts"
+        ],
+        [
+          "CI YAML",
+          "yaml"
+        ]
+      ]
+    },
+    "profile": "expanded",
+    "python": "3.12.7",
+    "sqlite": "3.45.3"
+  },
+  "independent_evaluations": 0,
+  "independent_label_reviews": 0,
+  "manifests": {
+    "SG-Detection": {
+      "exact_record_duplicates": 0,
+      "externally_independent_evaluation_units": 0,
+      "family": "SG-Detection",
+      "files": [
+        "sg-detection-manifest.json",
+        "sg-detection-provenance.json",
+        "sg-detection-proposal.json"
+      ],
+      "generation_families": 80,
+      "labels": {
+        "negative": 7000,
+        "positive": 3000
+      },
+      "provenance_digest": "470891c7677d20da76b96e18463ea79408ef4cb33c4d3a74a7ca923e4ef4796e",
+      "record_category": {
+        "database": 740,
+        "generic": 1500,
+        "key_material": 740,
+        "other": 4000,
+        "password": 760,
+        "provider_token": 2260
+      },
+      "records_by_scenario_family": {
+        "assignment": 2000,
+        "configuration": 2000,
+        "deployment": 2000,
+        "documentation": 2000,
+        "test": 2000
+      },
+      "related_recipe_groups": {
+        "groups": 6190,
+        "non_singleton_groups": 3304,
+        "records_beyond_first": 3810,
+        "records_in_shared_groups": 7114
+      },
+      "repository_groups": 320,
+      "row_manifest_digest": "11b4b5aed63797e1ab5f7ed78a16838ba348107e7e8e8997df7260a50a875547",
+      "total_records": 10000,
+      "unique_credential_or_control_identities": 10000,
+      "unique_records": 10000,
+      "usable": 10000
+    },
+    "SG-History": {
+      "exact_record_duplicates": 0,
+      "externally_independent_evaluation_units": 0,
+      "family": "SG-History",
+      "files": [
+        "sg-history-manifest.json",
+        "sg-history-provenance.json",
+        "sg-history-proposal.json"
+      ],
+      "generation_families": 16,
+      "labels": {
+        "clean": 100,
+        "excluded": 18,
+        "exposed": 106
+      },
+      "provenance_digest": "3e730eff48df543e61c919eb4040003cc8c66f5477440bf014f1953ce501275f",
+      "record_category": {
+        "database": 24,
+        "generic": 20,
+        "key_material": 20,
+        "other": 100,
+        "password": 20,
+        "provider_token": 40
+      },
+      "records_by_scenario_family": {
+        "binary": 12,
+        "branch": 14,
+        "clean": 6,
+        "current": 14,
+        "deleted": 14,
+        "encoded": 12,
+        "merge": 18,
+        "mixed": 12,
+        "moved": 18,
+        "multiple": 18,
+        "removed": 14,
+        "rename": 18,
+        "repeated": 18,
+        "shallow": 12,
+        "split": 12,
+        "tag": 12
+      },
+      "related_recipe_groups": {
+        "groups": 32,
+        "non_singleton_groups": 32,
+        "records_beyond_first": 192,
+        "records_in_shared_groups": 224
+      },
+      "repository_groups": 100,
+      "row_manifest_digest": "62cd7828c90e2cb06cb67a85670ef1a292fed86ecd7f678dbfbd765d2b4d65ec",
+      "total_records": 224,
+      "unique_credential_or_control_identities": 200,
+      "unique_records": 224,
+      "usable": 206
+    },
+    "SG-Lifecycle": {
+      "exact_record_duplicates": 0,
+      "externally_independent_evaluation_units": 0,
+      "family": "SG-Lifecycle",
+      "files": [
+        "sg-lifecycle-manifest.json",
+        "sg-lifecycle-provenance.json",
+        "sg-lifecycle-proposal.json"
+      ],
+      "generation_families": 28,
+      "labels": {
+        "active": 108,
+        "blocked": 36,
+        "inactive": 607,
+        "unknown": 249
+      },
+      "provenance_digest": "9a59d629ca369133ae764c2bb6f8dfd276dc6410f735f974c5a2aba32a938b1a",
+      "record_category": {
+        "database": 200,
+        "generic": 200,
+        "key_material": 200,
+        "password": 200,
+        "provider_token": 200
+      },
+      "records_by_scenario_family": {
+        "L01": 36,
+        "L02": 36,
+        "L03": 36,
+        "L04": 36,
+        "L05": 36,
+        "L06": 36,
+        "L07": 36,
+        "L08": 36,
+        "L09": 36,
+        "L10": 36,
+        "L11": 36,
+        "L12": 36,
+        "L13": 36,
+        "L14": 36,
+        "L15": 36,
+        "L16": 36,
+        "L17": 36,
+        "L18": 36,
+        "L19": 36,
+        "L20": 36,
+        "L21": 35,
+        "L22": 35,
+        "L23": 35,
+        "L24": 35,
+        "L25": 35,
+        "L26": 35,
+        "L27": 35,
+        "L28": 35
+      },
+      "related_recipe_groups": {
+        "groups": 28,
+        "non_singleton_groups": 28,
+        "records_beyond_first": 972,
+        "records_in_shared_groups": 1000
+      },
+      "repository_groups": 140,
+      "row_manifest_digest": "01022cdc3b1be465f32a552fa5f6bb55fb6829159023db49e4ffbabee5478aaf",
+      "total_records": 1000,
+      "unique_credential_or_control_identities": 1000,
+      "unique_records": 1000,
+      "usable": 1000
+    }
+  },
+  "paper": {
+    "figure_count": 8,
+    "folder": "runtime/experiments/v1/re03-conference-paper-20261227T145249851838Z-s5bauft3",
+    "index": "runtime/experiments/v1/re03-conference-paper-20261227T145249851838Z-s5bauft3/paper-index.json",
+    "sha256": {
+      "figure-01.pdf": "90d3cc09f6370c178611474b16b6780ec0e23ddc138dd00238bcdefec5954ca1",
+      "figure-01.svg": "b328f8ee4263f61fb42ea5f2c80fe354f7cef8651e1a27eef5885421ac902500",
+      "figure-02.pdf": "53275b982a8a6b73c85a7535a1a532959bb1de19e84b89c884630fd95518665d",
+      "figure-02.svg": "46a47133d83f29281996a020867ff73108cdc650cce06b0354f15276102d1cd6",
+      "figure-03.pdf": "f5016bc84cab6bfd267c0cea5bf51284f223d4965a0bad5690b118684de706d1",
+      "figure-03.svg": "4990c11af30287454f8170d4b0aabf3ac940efb1ff0b9975a2244e28bb4bfd47",
+      "figure-04.pdf": "6a611d1c93c7e7afedcb2c07d2575e69b18a7980313bf6bea0c0b8a860854610",
+      "figure-04.svg": "c76d784615c0ca7202156d33aea8f92a9fbf29a17d0c4e57977cfb1e4148b8cc",
+      "figure-05.pdf": "e28154d356353b0442636cb2f1c30db28d4ddaaf8334ed4c53addabfdfd32ecb",
+      "figure-05.svg": "4531a37e4a8776dac7f3befbd620a14e978eb10cb8566407e6b31295780add52",
+      "figure-06.pdf": "1a0d63b2b2deaa98516943a3acfee1e2bd2fba6a3ba70d179038da2ee3ae0197",
+      "figure-06.svg": "050edec036c5227bcd36e709e8b79bfeba71b1b11e979ebbe748c69a045bd438",
+      "figure-07.pdf": "22ab994bb6cd35a41bb8834b1f4396a6798f3872efe6bd4d7529b3997987cba7",
+      "figure-07.svg": "aab06e82a67b3fdb26dbaf35826581abf88af8ae4b765ef0b25fa87793fa6b1c",
+      "figure-08.pdf": "e90c1ca7dcab3bbfb332f0937f7ab03c015cfbadc90313e83cd37bd2570cd7e8",
+      "figure-08.svg": "26e2637542f2895dc32c1a97aaeb1cc69822e8c67cf9f358e30a8306b7da90c4",
+      "table-01.csv": "66b5f688bb2376cc7f5b0b3bbff4bbd8b8fd107d0a7391da36c9cb048725cf51",
+      "table-02.csv": "95eecb800d2150f0e01a907d50bad9c9d64c6c5a9e8afbe6048d1d660c573e7c",
+      "table-03.csv": "fb3686c58265212b0e9cbfaddb3c26d3b9db814f88e38d8e8a779f89d0c74681",
+      "table-04.csv": "56f75dc7bbe5ccbac95c7a2770355da84fada8afea1b8d045c543fe0a2357752",
+      "table-05.csv": "e5ecf21f08102a1a2c947df8e323730f62c63b57c170e5c681adcc5b45e6dad2",
+      "table-06.csv": "b9cb92bad16ed3fe1927c64092be795661aa769b1559db5181135eeb19a985a3",
+      "table-07.csv": "dab6a2c8887ab0c942264211c4292b0bba151deadc9c9a0e570f2e5b59530762",
+      "table-08.csv": "40ee6a427fae48485fb50b4c714be40fd00069056d5973f8223f151712016ef1",
+      "table-09.csv": "af76b0a410b45d129c2f723e10defc8907cc2e65d3bde159602ec2e3d7e55887"
+    },
+    "table_count": 9
+  },
+  "partition_proposals": {
+    "SG-Detection": {
+      "excluded": 0,
+      "group_leaks": 0,
+      "membership_digest": "db5a52ff690f3bb9969591d050c95057cb33baedcdd0681229dfa41de23f2b7f",
+      "partitions": {
+        "test": {
+          "components": 11,
+          "fraction": 0.15,
+          "labels": {
+            "negative": 1052,
+            "positive": 448
+          },
+          "records": 1500
+        },
+        "train": {
+          "components": 47,
+          "fraction": 0.7,
+          "labels": {
+            "negative": 4901,
+            "positive": 2099
+          },
+          "records": 7000
+        },
+        "validation": {
+          "components": 11,
+          "fraction": 0.15,
+          "labels": {
+            "negative": 1047,
+            "positive": 453
+          },
+          "records": 1500
+        }
+      },
+      "status": "PROPOSED",
+      "target_fractions": {
+        "test": 0.15,
+        "train": 0.7,
+        "validation": 0.15
+      },
+      "test_meaning": "development rehearsal candidate; independent reserve absent"
+    },
+    "SG-History": {
+      "excluded": 18,
+      "group_leaks": 0,
+      "membership_digest": "ec6796ce22f033f000796d7d62cde095a44904872c03bdfbbe857656d7aee28d",
+      "partitions": {
+        "test": {
+          "components": 3,
+          "fraction": 0.15534,
+          "labels": {
+            "clean": 19,
+            "exposed": 13
+          },
+          "records": 32
+        },
+        "train": {
+          "components": 10,
+          "fraction": 0.68932,
+          "labels": {
+            "clean": 62,
+            "exposed": 80
+          },
+          "records": 142
+        },
+        "validation": {
+          "components": 3,
+          "fraction": 0.15534,
+          "labels": {
+            "clean": 19,
+            "exposed": 13
+          },
+          "records": 32
+        }
+      },
+      "status": "PROPOSED",
+      "target_fractions": {
+        "test": 0.15,
+        "train": 0.7,
+        "validation": 0.15
+      },
+      "test_meaning": "development rehearsal candidate; independent reserve absent"
+    },
+    "SG-Lifecycle": {
+      "excluded": 0,
+      "group_leaks": 0,
+      "membership_digest": "546a06fd4333ed4ed64d0c17cf2a7084f516744f1cd12e2c5502a826f3c7fd85",
+      "partitions": {
+        "test": {
+          "components": 4,
+          "fraction": 0.142,
+          "labels": {
+            "active": 36,
+            "inactive": 106
+          },
+          "records": 142
+        },
+        "train": {
+          "components": 20,
+          "fraction": 0.716,
+          "labels": {
+            "active": 36,
+            "blocked": 36,
+            "inactive": 430,
+            "unknown": 214
+          },
+          "records": 716
+        },
+        "validation": {
+          "components": 4,
+          "fraction": 0.142,
+          "labels": {
+            "active": 36,
+            "inactive": 71,
+            "unknown": 35
+          },
+          "records": 142
+        }
+      },
+      "status": "PROPOSED",
+      "target_fractions": {
+        "test": 0.15,
+        "train": 0.7,
+        "validation": 0.15
+      },
+      "test_meaning": "development rehearsal candidate; independent reserve absent"
+    }
+  },
+  "pilot": {
+    "catalog": {
+      "capacity_datasets": 0,
+      "catalog_bytes": 2072576,
+      "external_datasets": 0,
+      "frozen_splits": 0,
+      "imports": {
+        "SG-Detection": {
+          "approval_id": null,
+          "checksum": "76eeb435a49cdd30405974d27cbae33d17a1257c56423c9471cbdf9e8de1da41",
+          "contract": 1,
+          "distinct_credentials": 2000,
+          "excluded": 0,
+          "family": "SG-Detection",
+          "id": 1,
+          "imported_at": "2026-12-26T12:28:23.961357+00:00",
+          "labels": {
+            "negative": 1400,
+            "positive": 600
+          },
+          "missing_required_labels": [],
+          "policy_hash": "1d3e4ba8794bada7ca5167b4740e72a47cce09384249027efd4d8e04cb6bd611",
+          "purpose": "research",
+          "repository_groups": 320,
+          "sample_count": 2000,
+          "source": "synthetic",
+          "source_id": "id_39de545a57fcccb2f0f4addff3aa30b7",
+          "stage_seconds": 0.5267,
+          "status": "imported",
+          "version": 2
+        }
+      },
+      "scored_runs": 0,
+      "sqlite_integrity": "ok"
+    },
+    "manifests": {
+      "SG-Detection": {
+        "exact_record_duplicates": 0,
+        "externally_independent_evaluation_units": 0,
+        "family": "SG-Detection",
+        "files": [
+          "sg-detection-manifest.json",
+          "sg-detection-provenance.json",
+          "sg-detection-proposal.json"
+        ],
+        "generation_families": 80,
+        "labels": {
+          "negative": 1400,
+          "positive": 600
+        },
+        "provenance_digest": "59d1538c49d88890cb0fcf0950587f1fab471c05fd912bcfd03a578fbae1ca43",
+        "record_category": {
+          "database": 140,
+          "generic": 300,
+          "key_material": 140,
+          "other": 800,
+          "password": 160,
+          "provider_token": 460
+        },
+        "records_by_scenario_family": {
+          "assignment": 400,
+          "configuration": 400,
+          "deployment": 400,
+          "documentation": 400,
+          "test": 400
+        },
+        "related_recipe_groups": {
+          "groups": 1400,
+          "non_singleton_groups": 600,
+          "records_beyond_first": 600,
+          "records_in_shared_groups": 1200
+        },
+        "repository_groups": 320,
+        "row_manifest_digest": "6877aeeaba3878eabed339f42df284e7b3aba5cc7adbaf550ce0c811515acb46",
+        "total_records": 2000,
+        "unique_credential_or_control_identities": 2000,
+        "unique_records": 2000,
+        "usable": 2000
+      }
+    },
+    "proposed_partitions": {
+      "SG-Detection": {
+        "excluded": 0,
+        "group_leaks": 0,
+        "membership_digest": "0dde5d441b7243c4372dd62b4b82ef13cdb15bc4bb2af6047bc67a9aaa988864",
+        "partitions": {
+          "test": {
+            "components": 12,
+            "fraction": 0.15,
+            "labels": {
+              "negative": 210,
+              "positive": 90
+            },
+            "records": 300
+          },
+          "train": {
+            "components": 55,
+            "fraction": 0.7,
+            "labels": {
+              "negative": 978,
+              "positive": 422
+            },
+            "records": 1400
+          },
+          "validation": {
+            "components": 12,
+            "fraction": 0.15,
+            "labels": {
+              "negative": 212,
+              "positive": 88
+            },
+            "records": 300
+          }
+        },
+        "status": "PROPOSED",
+        "target_fractions": {
+          "test": 0.15,
+          "train": 0.7,
+          "validation": 0.15
+        },
+        "test_meaning": "development rehearsal candidate; independent reserve absent"
+      }
+    },
+    "quality": {
+      "exact_feature_groups_across_proposed_partitions": 0,
+      "exact_source_value_duplicates": 0
+    },
+    "root": "runtime/experiments/v1/re03-conference-build-20261226T122821464180Z-mhv4jz86",
+    "summary": "runtime/experiments/v1/re03-conference-build-20261226T122821464180Z-mhv4jz86/summary.json"
+  },
+  "preservation": {
+    "changed_files": 0,
+    "files_hashed": 116,
+    "frozen_after": "runtime/experiments/v1/re03-conference-verification-20261226T122018574994Z-oqh8e78v/frozen-after.json",
+    "frozen_before": "runtime/experiments/v1/re03-conference-verification-20261226T122018574994Z-oqh8e78v/frozen-before.json",
+    "gitlink_head": "05cd5337a39d3968da8381bc11ae073d807b89c9",
+    "operational_sqlite_files_hashed": 7
+  },
+  "quality": {
+    "SG-Detection": {
+      "complete_annotations": 10000,
+      "credential_categories_by_label": {
+        "negative": {
+          "database": 370,
+          "generic": 750,
+          "key_material": 370,
+          "other": 4000,
+          "password": 380,
+          "provider_token": 1130
+        },
+        "positive": {
+          "database": 370,
+          "generic": 750,
+          "key_material": 370,
+          "password": 380,
+          "provider_token": 1130
+        }
+      },
+      "exact_feature_groups_across_proposed_partitions": 0,
+      "exact_feature_vectors": {
+        "groups": 9983,
+        "non_singleton_groups": 17,
+        "records_beyond_first": 17,
+        "records_in_shared_groups": 34
+      },
+      "exact_source_value_duplicates": 0,
+      "feature_ranges": {
+        "negative": {
+          "assignment_operator_present": [
+            1.0,
+            1.0
+          ],
+          "digit_ratio": [
+            0.0,
+            0.875
+          ],
+          "entropy": [
+            2.827819531114783,
+            5.634183719779189
+          ],
+          "file_path_risk_score": [
+            0.15,
+            1.0
+          ],
+          "is_base64_encoded": [
+            0.0,
+            1.0
+          ],
+          "line_length": [
+            24.0,
+            139.0
+          ],
+          "lowercase_ratio": [
+            0.0,
+            0.8372093023255814
+          ],
+          "negative_keyword_proximity": [
+            0.0,
+            2.0
+          ],
+          "normalized_entropy": [
+            0.8964090847899164,
+            1.0
+          ],
+          "positive_keyword_proximity": [
+            0.0,
+            2.0
+          ],
+          "symbol_ratio": [
+            0.0,
+            0.21875
+          ],
+          "token_length": [
+            15.0,
+            104.0
+          ],
+          "transition_frequency": [
+            0.7714285714285715,
+            1.0
+          ],
+          "uppercase_ratio": [
+            0.0,
+            0.8421052631578947
+          ]
+        },
+        "positive": {
+          "assignment_operator_present": [
+            1.0,
+            1.0
+          ],
+          "digit_ratio": [
+            0.0,
+            0.32
+          ],
+          "entropy": [
+            3.784183719779189,
+            5.552829109993818
+          ],
+          "file_path_risk_score": [
+            0.15,
+            1.0
+          ],
+          "is_base64_encoded": [
+            0.0,
+            1.0
+          ],
+          "line_length": [
+            28.0,
+            138.0
+          ],
+          "lowercase_ratio": [
+            0.15625,
+            0.8292682926829268
+          ],
+          "negative_keyword_proximity": [
+            0.0,
+            2.0
+          ],
+          "normalized_entropy": [
+            0.9264783744098908,
+            1.0
+          ],
+          "positive_keyword_proximity": [
+            0.0,
+            2.0
+          ],
+          "symbol_ratio": [
+            0.0,
+            0.12280701754385964
+          ],
+          "token_length": [
+            20.0,
+            104.0
+          ],
+          "transition_frequency": [
+            0.8928571428571429,
+            1.0
+          ],
+          "uppercase_ratio": [
+            0.017241379310344827,
+            0.6785714285714286
+          ]
+        }
+      },
+      "feature_schema": 1,
+      "invalid_feature_values": 0,
+      "missing_feature_values": 0,
+      "mixed_label_exact_feature_groups": 5,
+      "negative_categories": {
+        "benign_encoded": 308,
+        "build_identifier": 307,
+        "cache_identifier": 307,
+        "checksum": 308,
+        "content_hash": 308,
+        "documentation_example": 308,
+        "environment_reference": 308,
+        "example_configuration": 308,
+        "file_identifier": 307,
+        "high_entropy_nonsecret": 307,
+        "random_identifier": 308,
+        "test_placeholder": 308,
+        "unissued_lookalike": 3000,
+        "uuid": 308
+      },
+      "observables": {
+        "assignment_name": {
+          "bins_shared": 30,
+          "counts": {
+            "negative": {
+              "ACCESS_TOKEN": 36,
+              "API_KEY": 29,
+              "CHANNEL": 31,
+              "CLIENT_SECRET": 31,
+              "CONNECTION": 28,
+              "CREDENTIAL": 27,
+              "EXAMPLE": 23,
+              "FIXTURE": 30,
+              "PASSWORD": 29,
+              "PAYLOAD": 27,
+              "RESOURCE": 37,
+              "SECRET": 26,
+              "SESSION_ID": 37,
+              "SETTING": 22,
+              "VERSION": 25,
+              "access_token": 448,
+              "api_key": 425,
+              "channel": 432,
+              "client_secret": 435,
+              "connection": 417,
+              "credential": 418,
+              "example": 448,
+              "fixture": 431,
+              "password": 463,
+              "payload": 446,
+              "resource": 452,
+              "secret": 414,
+              "session_id": 466,
+              "setting": 421,
+              "version": 446
+            },
+            "positive": {
+              "ACCESS_TOKEN": 13,
+              "API_KEY": 13,
+              "CHANNEL": 13,
+              "CLIENT_SECRET": 12,
+              "CONNECTION": 16,
+              "CREDENTIAL": 13,
+              "EXAMPLE": 9,
+              "FIXTURE": 14,
+              "PASSWORD": 12,
+              "PAYLOAD": 11,
+              "RESOURCE": 16,
+              "SECRET": 9,
+              "SESSION_ID": 14,
+              "SETTING": 10,
+              "VERSION": 12,
+              "access_token": 195,
+              "api_key": 186,
+              "channel": 182,
+              "client_secret": 184,
+              "connection": 173,
+              "credential": 183,
+              "example": 194,
+              "fixture": 195,
+              "password": 197,
+              "payload": 184,
+              "resource": 192,
+              "secret": 170,
+              "session_id": 206,
+              "setting": 171,
+              "version": 201
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "assignment_operator_present": {
+          "bins_shared": 1,
+          "counts": {
+            "negative": {
+              "1": 7000
+            },
+            "positive": {
+              "1": 3000
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "context": {
+          "bins_shared": 5,
+          "counts": {
+            "negative": {
+              "assignment": 1400,
+              "configuration": 1400,
+              "deployment": 1400,
+              "documentation": 1400,
+              "test": 1400
+            },
+            "positive": {
+              "assignment": 600,
+              "configuration": 600,
+              "deployment": 600,
+              "documentation": 600,
+              "test": 600
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "digit_ratio": {
+          "bins_shared": 4,
+          "counts": {
+            "negative": {
+              "0.0": 2662,
+              "0.1": 2953,
+              "0.2": 443,
+              "0.30000000000000004": 21,
+              "0.4": 72,
+              "0.5": 403,
+              "0.6000000000000001": 370,
+              "0.7000000000000001": 70,
+              "0.8": 6
+            },
+            "positive": {
+              "0.0": 1395,
+              "0.1": 1490,
+              "0.2": 114,
+              "0.30000000000000004": 1
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.99467,
+          "share_in_shared_bins": {
+            "negative": 0.86843,
+            "positive": 1.0
+          }
+        },
+        "encoded": {
+          "bins_shared": 2,
+          "counts": {
+            "negative": {
+              "False": 5952,
+              "True": 1048
+            },
+            "positive": {
+              "False": 2260,
+              "True": 740
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "entropy": {
+          "bins_shared": 5,
+          "counts": {
+            "negative": {
+              "2.5": 7,
+              "3.0": 87,
+              "3.5": 1187,
+              "4.0": 1941,
+              "4.5": 2501,
+              "5.0": 1271,
+              "5.5": 6
+            },
+            "positive": {
+              "3.5": 39,
+              "4.0": 533,
+              "4.5": 1510,
+              "5.0": 914,
+              "5.5": 4
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.98667,
+          "share_in_shared_bins": {
+            "negative": 0.98657,
+            "positive": 1.0
+          }
+        },
+        "extension": {
+          "bins_shared": 16,
+          "counts": {
+            "negative": {
+              "env": 438,
+              "go": 438,
+              "ini": 438,
+              "java": 437,
+              "js": 437,
+              "json": 437,
+              "md": 437,
+              "properties": 438,
+              "py": 438,
+              "rb": 437,
+              "sh": 438,
+              "toml": 437,
+              "ts": 438,
+              "xml": 437,
+              "yaml": 437,
+              "yml": 438
+            },
+            "positive": {
+              "env": 187,
+              "go": 187,
+              "ini": 187,
+              "java": 188,
+              "js": 188,
+              "json": 188,
+              "md": 188,
+              "properties": 187,
+              "py": 187,
+              "rb": 188,
+              "sh": 187,
+              "toml": 188,
+              "ts": 187,
+              "xml": 188,
+              "yaml": 188,
+              "yml": 187
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "file_path_risk_score": {
+          "bins_shared": 3,
+          "counts": {
+            "negative": {
+              "0.1": 2800,
+              "0.5": 2100,
+              "1.0": 2100
+            },
+            "positive": {
+              "0.1": 1200,
+              "0.5": 900,
+              "1.0": 900
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "is_base64_encoded": {
+          "bins_shared": 2,
+          "counts": {
+            "negative": {
+              "0": 5952,
+              "1": 1048
+            },
+            "positive": {
+              "0": 2260,
+              "1": 740
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "language": {
+          "bins_shared": 16,
+          "counts": {
+            "negative": {
+              "CI YAML": 437,
+              "Environment": 438,
+              "Go": 438,
+              "INI": 438,
+              "JSON": 437,
+              "Java": 437,
+              "JavaScript": 437,
+              "Markdown": 437,
+              "Properties": 438,
+              "Python": 438,
+              "Ruby": 437,
+              "Shell": 438,
+              "TOML": 437,
+              "TypeScript": 438,
+              "XML": 437,
+              "YAML": 438
+            },
+            "positive": {
+              "CI YAML": 188,
+              "Environment": 187,
+              "Go": 187,
+              "INI": 187,
+              "JSON": 188,
+              "Java": 188,
+              "JavaScript": 188,
+              "Markdown": 188,
+              "Properties": 187,
+              "Python": 187,
+              "Ruby": 188,
+              "Shell": 187,
+              "TOML": 188,
+              "TypeScript": 187,
+              "XML": 188,
+              "YAML": 187
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "line_length": {
+          "bins_shared": 15,
+          "counts": {
+            "negative": {
+              "104": 112,
+              "112": 130,
+              "120": 55,
+              "128": 21,
+              "136": 7,
+              "24": 204,
+              "32": 782,
+              "40": 1050,
+              "48": 997,
+              "56": 1027,
+              "64": 682,
+              "72": 614,
+              "80": 634,
+              "88": 388,
+              "96": 297
+            },
+            "positive": {
+              "104": 93,
+              "112": 93,
+              "120": 30,
+              "128": 14,
+              "136": 2,
+              "24": 12,
+              "32": 110,
+              "40": 225,
+              "48": 307,
+              "56": 452,
+              "64": 415,
+              "72": 443,
+              "80": 356,
+              "88": 221,
+              "96": 227
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "lowercase_ratio": {
+          "bins_shared": 8,
+          "counts": {
+            "negative": {
+              "0.0": 319,
+              "0.1": 117,
+              "0.2": 726,
+              "0.30000000000000004": 1285,
+              "0.4": 1424,
+              "0.5": 1735,
+              "0.6000000000000001": 973,
+              "0.7000000000000001": 406,
+              "0.8": 15
+            },
+            "positive": {
+              "0.1": 3,
+              "0.2": 293,
+              "0.30000000000000004": 465,
+              "0.4": 445,
+              "0.5": 723,
+              "0.6000000000000001": 731,
+              "0.7000000000000001": 322,
+              "0.8": 18
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.98167,
+          "share_in_shared_bins": {
+            "negative": 0.95443,
+            "positive": 1.0
+          }
+        },
+        "negative_keyword_proximity": {
+          "bins_shared": 3,
+          "counts": {
+            "negative": {
+              "0": 5958,
+              "1": 1033,
+              "2": 9
+            },
+            "positive": {
+              "0": 2668,
+              "1": 327,
+              "2": 5
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "normalized_entropy": {
+          "bins_shared": 2,
+          "counts": {
+            "negative": {
+              "0.8": 3,
+              "0.9": 6953,
+              "1.0": 44
+            },
+            "positive": {
+              "0.9": 2999,
+              "1.0": 1
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.99933,
+          "share_in_shared_bins": {
+            "negative": 0.99957,
+            "positive": 1.0
+          }
+        },
+        "path": {
+          "bins_shared": 320,
+          "counts": {
+            "negative": {
+              "config/client.env": 16,
+              "config/client.go": 26,
+              "config/client.ini": 23,
+              "config/client.java": 21,
+              "config/client.js": 13,
+              "config/client.json": 24,
+              "config/client.md": 21,
+              "config/client.properties": 30,
+              "config/client.py": 24,
+              "config/client.rb": 30,
+              "config/client.sh": 22,
+              "config/client.toml": 22,
+              "config/client.ts": 27,
+              "config/client.xml": 25,
+              "config/client.yml": 23,
+              "config/gateway.env": 24,
+              "config/gateway.go": 23,
+              "config/gateway.ini": 18,
+              "config/gateway.java": 23,
+              "config/gateway.js": 29,
+              "config/gateway.json": 12,
+              "config/gateway.md": 32,
+              "config/gateway.properties": 17,
+              "config/gateway.py": 22,
+              "config/gateway.rb": 20,
+              "config/gateway.sh": 21,
+              "config/gateway.toml": 14,
+              "config/gateway.ts": 16,
+              "config/gateway.xml": 19,
+              "config/gateway.yml": 20,
+              "config/service.env": 19,
+              "config/service.go": 14,
+              "config/service.ini": 27,
+              "config/service.java": 25,
+              "config/service.js": 19,
+              "config/service.json": 32,
+              "config/service.md": 10,
+              "config/service.properties": 30,
+              "config/service.py": 23,
+              "config/service.rb": 20,
+              "config/service.sh": 26,
+              "config/service.toml": 25,
+              "config/service.ts": 23,
+              "config/service.xml": 19,
+              "config/service.yml": 21,
+              "config/worker.env": 28,
+              "config/worker.go": 24,
+              "config/worker.ini": 19,
+              "config/worker.java": 19,
+              "config/worker.js": 27,
+              "config/worker.json": 20,
+              "config/worker.md": 25,
+              "config/worker.properties": 10,
+              "config/worker.py": 18,
+              "config/worker.rb": 18,
+              "config/worker.sh": 18,
+              "config/worker.toml": 27,
+              "config/worker.ts": 21,
+              "config/worker.xml": 25,
+              "config/worker.yml": 23,
+              "config/workflows/client.yaml": 15,
+              "config/workflows/gateway.yaml": 24,
+              "config/workflows/service.yaml": 28,
+              "config/workflows/worker.yaml": 21,
+              "deploy/client.env": 20,
+              "deploy/client.go": 16,
+              "deploy/client.ini": 24,
+              "deploy/client.java": 22,
+              "deploy/client.js": 19,
+              "deploy/client.json": 30,
+              "deploy/client.md": 19,
+              "deploy/client.properties": 22,
+              "deploy/client.py": 17,
+              "deploy/client.rb": 26,
+              "deploy/client.sh": 30,
+              "deploy/client.toml": 18,
+              "deploy/client.ts": 26,
+              "deploy/client.xml": 20,
+              "deploy/client.yml": 24,
+              "deploy/gateway.env": 17,
+              "deploy/gateway.go": 26,
+              "deploy/gateway.ini": 22,
+              "deploy/gateway.java": 24,
+              "deploy/gateway.js": 22,
+              "deploy/gateway.json": 20,
+              "deploy/gateway.md": 27,
+              "deploy/gateway.properties": 26,
+              "deploy/gateway.py": 24,
+              "deploy/gateway.rb": 20,
+              "deploy/gateway.sh": 13,
+              "deploy/gateway.toml": 30,
+              "deploy/gateway.ts": 20,
+              "deploy/gateway.xml": 24,
+              "deploy/gateway.yml": 18,
+              "deploy/service.env": 18,
+              "deploy/service.go": 30,
+              "deploy/service.ini": 18,
+              "deploy/service.java": 22,
+              "deploy/service.js": 22,
+              "deploy/service.json": 14,
+              "deploy/service.md": 19,
+              "deploy/service.properties": 15,
+              "deploy/service.py": 24,
+              "deploy/service.rb": 23,
+              "deploy/service.sh": 26,
+              "deploy/service.toml": 19,
+              "deploy/service.ts": 24,
+              "deploy/service.xml": 19,
+              "deploy/service.yml": 28,
+              "deploy/worker.env": 33,
+              "deploy/worker.go": 16,
+              "deploy/worker.ini": 24,
+              "deploy/worker.java": 19,
+              "deploy/worker.js": 24,
+              "deploy/worker.json": 23,
+              "deploy/worker.md": 22,
+              "deploy/worker.properties": 25,
+              "deploy/worker.py": 23,
+              "deploy/worker.rb": 18,
+              "deploy/worker.sh": 19,
+              "deploy/worker.toml": 20,
+              "deploy/worker.ts": 18,
+              "deploy/worker.xml": 24,
+              "deploy/worker.yml": 18,
+              "deploy/workflows/client.yaml": 20,
+              "deploy/workflows/gateway.yaml": 20,
+              "deploy/workflows/service.yaml": 22,
+              "deploy/workflows/worker.yaml": 25,
+              "docs/client.env": 15,
+              "docs/client.go": 16,
+              "docs/client.ini": 20,
+              "docs/client.java": 17,
+              "docs/client.js": 28,
+              "docs/client.json": 15,
+              "docs/client.md": 23,
+              "docs/client.properties": 18,
+              "docs/client.py": 18,
+              "docs/client.rb": 25,
+              "docs/client.sh": 16,
+              "docs/client.toml": 18,
+              "docs/client.ts": 14,
+              "docs/client.xml": 20,
+              "docs/client.yml": 23,
+              "docs/gateway.env": 23,
+              "docs/gateway.go": 20,
+              "docs/gateway.ini": 24,
+              "docs/gateway.java": 17,
+              "docs/gateway.js": 20,
+              "docs/gateway.json": 16,
+              "docs/gateway.md": 23,
+              "docs/gateway.properties": 18,
+              "docs/gateway.py": 28,
+              "docs/gateway.rb": 19,
+              "docs/gateway.sh": 15,
+              "docs/gateway.toml": 26,
+              "docs/gateway.ts": 24,
+              "docs/gateway.xml": 24,
+              "docs/gateway.yml": 16,
+              "docs/service.env": 24,
+              "docs/service.go": 23,
+              "docs/service.ini": 23,
+              "docs/service.java": 25,
+              "docs/service.js": 21,
+              "docs/service.json": 23,
+              "docs/service.md": 23,
+              "docs/service.properties": 25,
+              "docs/service.py": 19,
+              "docs/service.rb": 16,
+              "docs/service.sh": 25,
+              "docs/service.toml": 21,
+              "docs/service.ts": 26,
+              "docs/service.xml": 17,
+              "docs/service.yml": 25,
+              "docs/worker.env": 25,
+              "docs/worker.go": 28,
+              "docs/worker.ini": 20,
+              "docs/worker.java": 29,
+              "docs/worker.js": 19,
+              "docs/worker.json": 34,
+              "docs/worker.md": 19,
+              "docs/worker.properties": 26,
+              "docs/worker.py": 22,
+              "docs/worker.rb": 28,
+              "docs/worker.sh": 31,
+              "docs/worker.toml": 23,
+              "docs/worker.ts": 23,
+              "docs/worker.xml": 27,
+              "docs/worker.yml": 23,
+              "docs/workflows/client.yaml": 17,
+              "docs/workflows/gateway.yaml": 27,
+              "docs/workflows/service.yaml": 17,
+              "docs/workflows/worker.yaml": 27,
+              "src/client.env": 20,
+              "src/client.go": 21,
+              "src/client.ini": 20,
+              "src/client.java": 17,
+              "src/client.js": 19,
+              "src/client.json": 23,
+              "src/client.md": 21,
+              "src/client.properties": 15,
+              "src/client.py": 22,
+              "src/client.rb": 19,
+              "src/client.sh": 14,
+              "src/client.toml": 25,
+              "src/client.ts": 24,
+              "src/client.xml": 32,
+              "src/client.yml": 22,
+              "src/gateway.env": 21,
+              "src/gateway.go": 20,
+              "src/gateway.ini": 20,
+              "src/gateway.java": 17,
+              "src/gateway.js": 20,
+              "src/gateway.json": 18,
+              "src/gateway.md": 20,
+              "src/gateway.properties": 22,
+              "src/gateway.py": 19,
+              "src/gateway.rb": 26,
+              "src/gateway.sh": 22,
+              "src/gateway.toml": 14,
+              "src/gateway.ts": 22,
+              "src/gateway.xml": 24,
+              "src/gateway.yml": 22,
+              "src/service.env": 19,
+              "src/service.go": 27,
+              "src/service.ini": 27,
+              "src/service.java": 21,
+              "src/service.js": 24,
+              "src/service.json": 20,
+              "src/service.md": 25,
+              "src/service.properties": 23,
+              "src/service.py": 22,
+              "src/service.rb": 19,
+              "src/service.sh": 30,
+              "src/service.toml": 17,
+              "src/service.ts": 19,
+              "src/service.xml": 16,
+              "src/service.yml": 18,
+              "src/worker.env": 28,
+              "src/worker.go": 20,
+              "src/worker.ini": 21,
+              "src/worker.java": 32,
+              "src/worker.js": 24,
+              "src/worker.json": 26,
+              "src/worker.md": 21,
+              "src/worker.properties": 28,
+              "src/worker.py": 25,
+              "src/worker.rb": 23,
+              "src/worker.sh": 22,
+              "src/worker.toml": 31,
+              "src/worker.ts": 23,
+              "src/worker.xml": 15,
+              "src/worker.yml": 26,
+              "src/workflows/client.yaml": 20,
+              "src/workflows/gateway.yaml": 19,
+              "src/workflows/service.yaml": 24,
+              "src/workflows/worker.yaml": 24,
+              "tests/client.env": 17,
+              "tests/client.go": 26,
+              "tests/client.ini": 22,
+              "tests/client.java": 27,
+              "tests/client.js": 25,
+              "tests/client.json": 26,
+              "tests/client.md": 21,
+              "tests/client.properties": 15,
+              "tests/client.py": 26,
+              "tests/client.rb": 31,
+              "tests/client.sh": 23,
+              "tests/client.toml": 25,
+              "tests/client.ts": 26,
+              "tests/client.xml": 20,
+              "tests/client.yml": 23,
+              "tests/gateway.env": 28,
+              "tests/gateway.go": 23,
+              "tests/gateway.ini": 21,
+              "tests/gateway.java": 22,
+              "tests/gateway.js": 29,
+              "tests/gateway.json": 19,
+              "tests/gateway.md": 25,
+              "tests/gateway.properties": 22,
+              "tests/gateway.py": 23,
+              "tests/gateway.rb": 23,
+              "tests/gateway.sh": 21,
+              "tests/gateway.toml": 21,
+              "tests/gateway.ts": 17,
+              "tests/gateway.xml": 24,
+              "tests/gateway.yml": 21,
+              "tests/service.env": 18,
+              "tests/service.go": 17,
+              "tests/service.ini": 24,
+              "tests/service.java": 17,
+              "tests/service.js": 13,
+              "tests/service.json": 19,
+              "tests/service.md": 25,
+              "tests/service.properties": 31,
+              "tests/service.py": 19,
+              "tests/service.rb": 21,
+              "tests/service.sh": 22,
+              "tests/service.toml": 21,
+              "tests/service.ts": 21,
+              "tests/service.xml": 19,
+              "tests/service.yml": 30,
+              "tests/worker.env": 25,
+              "tests/worker.go": 22,
+              "tests/worker.ini": 21,
+              "tests/worker.java": 21,
+              "tests/worker.js": 20,
+              "tests/worker.json": 23,
+              "tests/worker.md": 16,
+              "tests/worker.properties": 20,
+              "tests/worker.py": 20,
+              "tests/worker.rb": 12,
+              "tests/worker.sh": 22,
+              "tests/worker.toml": 20,
+              "tests/worker.ts": 24,
+              "tests/worker.xml": 24,
+              "tests/worker.yml": 14,
+              "tests/workflows/client.yaml": 30,
+              "tests/workflows/gateway.yaml": 18,
+              "tests/workflows/service.yaml": 23,
+              "tests/workflows/worker.yaml": 16
+            },
+            "positive": {
+              "config/client.env": 7,
+              "config/client.go": 12,
+              "config/client.ini": 11,
+              "config/client.java": 8,
+              "config/client.js": 6,
+              "config/client.json": 8,
+              "config/client.md": 11,
+              "config/client.properties": 12,
+              "config/client.py": 11,
+              "config/client.rb": 15,
+              "config/client.sh": 7,
+              "config/client.toml": 6,
+              "config/client.ts": 13,
+              "config/client.xml": 11,
+              "config/client.yml": 11,
+              "config/gateway.env": 12,
+              "config/gateway.go": 12,
+              "config/gateway.ini": 8,
+              "config/gateway.java": 8,
+              "config/gateway.js": 12,
+              "config/gateway.json": 2,
+              "config/gateway.md": 13,
+              "config/gateway.properties": 11,
+              "config/gateway.py": 8,
+              "config/gateway.rb": 8,
+              "config/gateway.sh": 11,
+              "config/gateway.toml": 5,
+              "config/gateway.ts": 8,
+              "config/gateway.xml": 7,
+              "config/gateway.yml": 7,
+              "config/service.env": 6,
+              "config/service.go": 3,
+              "config/service.ini": 12,
+              "config/service.java": 12,
+              "config/service.js": 7,
+              "config/service.json": 18,
+              "config/service.md": 4,
+              "config/service.properties": 12,
+              "config/service.py": 10,
+              "config/service.rb": 8,
+              "config/service.sh": 12,
+              "config/service.toml": 12,
+              "config/service.ts": 11,
+              "config/service.xml": 9,
+              "config/service.yml": 10,
+              "config/worker.env": 13,
+              "config/worker.go": 11,
+              "config/worker.ini": 7,
+              "config/worker.java": 9,
+              "config/worker.js": 12,
+              "config/worker.json": 9,
+              "config/worker.md": 9,
+              "config/worker.properties": 3,
+              "config/worker.py": 9,
+              "config/worker.rb": 6,
+              "config/worker.sh": 8,
+              "config/worker.toml": 14,
+              "config/worker.ts": 6,
+              "config/worker.xml": 10,
+              "config/worker.yml": 10,
+              "config/workflows/client.yaml": 8,
+              "config/workflows/gateway.yaml": 9,
+              "config/workflows/service.yaml": 13,
+              "config/workflows/worker.yaml": 7,
+              "deploy/client.env": 11,
+              "deploy/client.go": 4,
+              "deploy/client.ini": 11,
+              "deploy/client.java": 11,
+              "deploy/client.js": 10,
+              "deploy/client.json": 15,
+              "deploy/client.md": 10,
+              "deploy/client.properties": 9,
+              "deploy/client.py": 9,
+              "deploy/client.rb": 10,
+              "deploy/client.sh": 12,
+              "deploy/client.toml": 7,
+              "deploy/client.ts": 11,
+              "deploy/client.xml": 11,
+              "deploy/client.yml": 10,
+              "deploy/gateway.env": 5,
+              "deploy/gateway.go": 8,
+              "deploy/gateway.ini": 10,
+              "deploy/gateway.java": 11,
+              "deploy/gateway.js": 11,
+              "deploy/gateway.json": 9,
+              "deploy/gateway.md": 12,
+              "deploy/gateway.properties": 15,
+              "deploy/gateway.py": 12,
+              "deploy/gateway.rb": 12,
+              "deploy/gateway.sh": 5,
+              "deploy/gateway.toml": 11,
+              "deploy/gateway.ts": 7,
+              "deploy/gateway.xml": 11,
+              "deploy/gateway.yml": 10,
+              "deploy/service.env": 6,
+              "deploy/service.go": 19,
+              "deploy/service.ini": 8,
+              "deploy/service.java": 7,
+              "deploy/service.js": 9,
+              "deploy/service.json": 6,
+              "deploy/service.md": 9,
+              "deploy/service.properties": 6,
+              "deploy/service.py": 8,
+              "deploy/service.rb": 14,
+              "deploy/service.sh": 13,
+              "deploy/service.toml": 8,
+              "deploy/service.ts": 12,
+              "deploy/service.xml": 5,
+              "deploy/service.yml": 10,
+              "deploy/worker.env": 15,
+              "deploy/worker.go": 6,
+              "deploy/worker.ini": 8,
+              "deploy/worker.java": 9,
+              "deploy/worker.js": 8,
+              "deploy/worker.json": 8,
+              "deploy/worker.md": 7,
+              "deploy/worker.properties": 7,
+              "deploy/worker.py": 8,
+              "deploy/worker.rb": 2,
+              "deploy/worker.sh": 7,
+              "deploy/worker.toml": 12,
+              "deploy/worker.ts": 7,
+              "deploy/worker.xml": 11,
+              "deploy/worker.yml": 7,
+              "deploy/workflows/client.yaml": 8,
+              "deploy/workflows/gateway.yaml": 8,
+              "deploy/workflows/service.yaml": 8,
+              "deploy/workflows/worker.yaml": 14,
+              "docs/client.env": 6,
+              "docs/client.go": 5,
+              "docs/client.ini": 5,
+              "docs/client.java": 9,
+              "docs/client.js": 9,
+              "docs/client.json": 6,
+              "docs/client.md": 12,
+              "docs/client.properties": 9,
+              "docs/client.py": 7,
+              "docs/client.rb": 8,
+              "docs/client.sh": 10,
+              "docs/client.toml": 8,
+              "docs/client.ts": 6,
+              "docs/client.xml": 11,
+              "docs/client.yml": 10,
+              "docs/gateway.env": 13,
+              "docs/gateway.go": 8,
+              "docs/gateway.ini": 10,
+              "docs/gateway.java": 8,
+              "docs/gateway.js": 9,
+              "docs/gateway.json": 7,
+              "docs/gateway.md": 11,
+              "docs/gateway.properties": 6,
+              "docs/gateway.py": 12,
+              "docs/gateway.rb": 9,
+              "docs/gateway.sh": 6,
+              "docs/gateway.toml": 12,
+              "docs/gateway.ts": 15,
+              "docs/gateway.xml": 10,
+              "docs/gateway.yml": 8,
+              "docs/service.env": 11,
+              "docs/service.go": 11,
+              "docs/service.ini": 12,
+              "docs/service.java": 9,
+              "docs/service.js": 15,
+              "docs/service.json": 10,
+              "docs/service.md": 7,
+              "docs/service.properties": 11,
+              "docs/service.py": 9,
+              "docs/service.rb": 4,
+              "docs/service.sh": 13,
+              "docs/service.toml": 7,
+              "docs/service.ts": 8,
+              "docs/service.xml": 6,
+              "docs/service.yml": 8,
+              "docs/worker.env": 8,
+              "docs/worker.go": 14,
+              "docs/worker.ini": 11,
+              "docs/worker.java": 11,
+              "docs/worker.js": 4,
+              "docs/worker.json": 14,
+              "docs/worker.md": 7,
+              "docs/worker.properties": 12,
+              "docs/worker.py": 10,
+              "docs/worker.rb": 16,
+              "docs/worker.sh": 9,
+              "docs/worker.toml": 10,
+              "docs/worker.ts": 9,
+              "docs/worker.xml": 10,
+              "docs/worker.yml": 12,
+              "docs/workflows/client.yaml": 8,
+              "docs/workflows/gateway.yaml": 12,
+              "docs/workflows/service.yaml": 8,
+              "docs/workflows/worker.yaml": 9,
+              "src/client.env": 6,
+              "src/client.go": 9,
+              "src/client.ini": 11,
+              "src/client.java": 7,
+              "src/client.js": 7,
+              "src/client.json": 8,
+              "src/client.md": 11,
+              "src/client.properties": 9,
+              "src/client.py": 8,
+              "src/client.rb": 11,
+              "src/client.sh": 4,
+              "src/client.toml": 10,
+              "src/client.ts": 12,
+              "src/client.xml": 15,
+              "src/client.yml": 5,
+              "src/gateway.env": 6,
+              "src/gateway.go": 10,
+              "src/gateway.ini": 9,
+              "src/gateway.java": 9,
+              "src/gateway.js": 7,
+              "src/gateway.json": 6,
+              "src/gateway.md": 11,
+              "src/gateway.properties": 9,
+              "src/gateway.py": 8,
+              "src/gateway.rb": 10,
+              "src/gateway.sh": 7,
+              "src/gateway.toml": 4,
+              "src/gateway.ts": 11,
+              "src/gateway.xml": 10,
+              "src/gateway.yml": 9,
+              "src/service.env": 10,
+              "src/service.go": 10,
+              "src/service.ini": 8,
+              "src/service.java": 8,
+              "src/service.js": 11,
+              "src/service.json": 14,
+              "src/service.md": 6,
+              "src/service.properties": 9,
+              "src/service.py": 12,
+              "src/service.rb": 8,
+              "src/service.sh": 19,
+              "src/service.toml": 10,
+              "src/service.ts": 7,
+              "src/service.xml": 7,
+              "src/service.yml": 10,
+              "src/worker.env": 15,
+              "src/worker.go": 8,
+              "src/worker.ini": 9,
+              "src/worker.java": 14,
+              "src/worker.js": 13,
+              "src/worker.json": 10,
+              "src/worker.md": 10,
+              "src/worker.properties": 10,
+              "src/worker.py": 9,
+              "src/worker.rb": 9,
+              "src/worker.sh": 7,
+              "src/worker.toml": 14,
+              "src/worker.ts": 7,
+              "src/worker.xml": 6,
+              "src/worker.yml": 13,
+              "src/workflows/client.yaml": 7,
+              "src/workflows/gateway.yaml": 10,
+              "src/workflows/service.yaml": 9,
+              "src/workflows/worker.yaml": 12,
+              "tests/client.env": 8,
+              "tests/client.go": 9,
+              "tests/client.ini": 12,
+              "tests/client.java": 11,
+              "tests/client.js": 12,
+              "tests/client.json": 12,
+              "tests/client.md": 6,
+              "tests/client.properties": 8,
+              "tests/client.py": 13,
+              "tests/client.rb": 10,
+              "tests/client.sh": 8,
+              "tests/client.toml": 9,
+              "tests/client.ts": 9,
+              "tests/client.xml": 9,
+              "tests/client.yml": 9,
+              "tests/gateway.env": 12,
+              "tests/gateway.go": 13,
+              "tests/gateway.ini": 5,
+              "tests/gateway.java": 12,
+              "tests/gateway.js": 11,
+              "tests/gateway.json": 11,
+              "tests/gateway.md": 14,
+              "tests/gateway.properties": 11,
+              "tests/gateway.py": 9,
+              "tests/gateway.rb": 11,
+              "tests/gateway.sh": 10,
+              "tests/gateway.toml": 13,
+              "tests/gateway.ts": 10,
+              "tests/gateway.xml": 12,
+              "tests/gateway.yml": 6,
+              "tests/service.env": 6,
+              "tests/service.go": 4,
+              "tests/service.ini": 11,
+              "tests/service.java": 7,
+              "tests/service.js": 8,
+              "tests/service.json": 8,
+              "tests/service.md": 10,
+              "tests/service.properties": 10,
+              "tests/service.py": 7,
+              "tests/service.rb": 11,
+              "tests/service.sh": 7,
+              "tests/service.toml": 9,
+              "tests/service.ts": 9,
+              "tests/service.xml": 9,
+              "tests/service.yml": 17,
+              "tests/worker.env": 11,
+              "tests/worker.go": 11,
+              "tests/worker.ini": 9,
+              "tests/worker.java": 8,
+              "tests/worker.js": 7,
+              "tests/worker.json": 7,
+              "tests/worker.md": 8,
+              "tests/worker.properties": 8,
+              "tests/worker.py": 8,
+              "tests/worker.rb": 6,
+              "tests/worker.sh": 12,
+              "tests/worker.toml": 7,
+              "tests/worker.ts": 9,
+              "tests/worker.xml": 8,
+              "tests/worker.yml": 5,
+              "tests/workflows/client.yaml": 14,
+              "tests/workflows/gateway.yaml": 9,
+              "tests/workflows/service.yaml": 10,
+              "tests/workflows/worker.yaml": 5
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "positive_keyword_proximity": {
+          "bins_shared": 3,
+          "counts": {
+            "negative": {
+              "0": 4290,
+              "1": 2528,
+              "2": 182
+            },
+            "positive": {
+              "0": 1762,
+              "1": 1113,
+              "2": 125
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.999,
+          "share_in_shared_bins": {
+            "negative": 1.0,
+            "positive": 1.0
+          }
+        },
+        "prefix_bucket": {
+          "bins_shared": 6,
+          "counts": {
+            "negative": {
+              "distinct": 906,
+              "with_at_least_5": 26
+            },
+            "positive": {
+              "distinct": 6,
+              "with_at_least_5": 6
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 0.42857,
+            "positive": 1.0
+          }
+        },
+        "symbol_ratio": {
+          "bins_shared": 2,
+          "counts": {
+            "negative": {
+              "0.0": 6072,
+              "0.1": 713,
+              "0.2": 215
+            },
+            "positive": {
+              "0.0": 2760,
+              "0.1": 240
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 0.96929,
+            "positive": 1.0
+          }
+        },
+        "token_length": {
+          "bins_shared": 12,
+          "counts": {
+            "negative": {
+              "104": 91,
+              "16": 820,
+              "24": 1241,
+              "32": 1018,
+              "40": 1062,
+              "48": 629,
+              "56": 568,
+              "64": 859,
+              "72": 183,
+              "8": 75,
+              "80": 265,
+              "88": 85,
+              "96": 104
+            },
+            "positive": {
+              "104": 19,
+              "16": 122,
+              "24": 245,
+              "32": 246,
+              "40": 541,
+              "48": 410,
+              "56": 496,
+              "64": 418,
+              "72": 102,
+              "80": 212,
+              "88": 85,
+              "96": 104
+            }
+          },
+          "positive_mirrored_distribution_overlap": 1.0,
+          "share_in_shared_bins": {
+            "negative": 0.98929,
+            "positive": 1.0
+          }
+        },
+        "transition_frequency": {
+          "bins_shared": 3,
+          "counts": {
+            "negative": {
+              "0.7000000000000001": 2,
+              "0.8": 104,
+              "0.9": 3826,
+              "1.0": 3068
+            },
+            "positive": {
+              "0.8": 3,
+              "0.9": 1734,
+              "1.0": 1263
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.99233,
+          "share_in_shared_bins": {
+            "negative": 0.99971,
+            "positive": 1.0
+          }
+        },
+        "uppercase_ratio": {
+          "bins_shared": 7,
+          "counts": {
+            "negative": {
+              "0.0": 1050,
+              "0.1": 793,
+              "0.2": 1526,
+              "0.30000000000000004": 1404,
+              "0.4": 831,
+              "0.5": 779,
+              "0.6000000000000001": 246,
+              "0.7000000000000001": 59,
+              "0.8": 312
+            },
+            "positive": {
+              "0.0": 103,
+              "0.1": 621,
+              "0.2": 846,
+              "0.30000000000000004": 521,
+              "0.4": 318,
+              "0.5": 532,
+              "0.6000000000000001": 59
+            }
+          },
+          "positive_mirrored_distribution_overlap": 0.986,
+          "share_in_shared_bins": {
+            "negative": 0.947,
+            "positive": 1.0
+          }
+        }
+      },
+      "records_in_mixed_label_exact_feature_groups": 10,
+      "repository_records": {
+        "30": 120,
+        "31": 80,
+        "32": 40,
+        "33": 80
+      },
+      "representation_by_role": {
+        "negative": {
+          "api_auth": 370,
+          "benign_only": 4000,
+          "cloud_representation": 380,
+          "database_connection": 370,
+          "generic_application": 380,
+          "private_key_representation": 370,
+          "service_auth": 380,
+          "transformed_application": 370,
+          "version_control_access": 380
+        },
+        "positive": {
+          "api_auth": 370,
+          "cloud_representation": 380,
+          "database_connection": 370,
+          "generic_application": 380,
+          "private_key_representation": 370,
+          "service_auth": 380,
+          "transformed_application": 370,
+          "version_control_access": 380
+        }
+      },
+      "statistics": {
+        "assignment_operator_present": {
+          "negative": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.0,
+            "q1": 1.0,
+            "q3": 1.0
+          },
+          "point_biserial": null,
+          "positive": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 1.0,
+            "median": 1.0,
+            "min": 1.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.0,
+            "q1": 1.0,
+            "q3": 1.0
+          }
+        },
+        "digit_ratio": {
+          "negative": {
+            "invalid": 0,
+            "max": 0.875,
+            "mean": 0.1731316876412417,
+            "median": 0.12158167036215817,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.176601729761582,
+            "q1": 0.07352941176470588,
+            "q3": 0.175
+          },
+          "point_biserial": -0.20451767139084664,
+          "positive": {
+            "invalid": 0,
+            "max": 0.32,
+            "mean": 0.10457830961743068,
+            "median": 0.10294117647058823,
+            "min": 0.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.05086318734605158,
+            "q1": 0.06896551724137931,
+            "q3": 0.14
+          }
+        },
+        "entropy": {
+          "negative": {
+            "invalid": 0,
+            "max": 5.634183719779189,
+            "mean": 4.508393835825882,
+            "median": 4.5625,
+            "min": 2.827819531114783,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.49529895950985525,
+            "q1": 4.095795255000934,
+            "q3": 4.919407327536682
+          },
+          "point_biserial": 0.28338321163767716,
+          "positive": {
+            "invalid": 0,
+            "max": 5.552829109993818,
+            "mean": 4.799869596600184,
+            "median": 4.8383781268926,
+            "min": 3.784183719779189,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.3296422832902456,
+            "q1": 4.581102822536492,
+            "q3": 5.042347410376272
+          }
+        },
+        "file_path_risk_score": {
+          "negative": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.51,
+            "median": 0.5,
+            "min": 0.15,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.3519943181359608,
+            "q1": 0.15,
+            "q3": 1.0
+          },
+          "point_biserial": 0.0,
+          "positive": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.51,
+            "median": 0.5,
+            "min": 0.15,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.3519943181359608,
+            "q1": 0.15,
+            "q3": 1.0
+          }
+        },
+        "is_base64_encoded": {
+          "negative": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.14971428571428572,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.3567911410998694,
+            "q1": 0.0,
+            "q3": 0.0
+          },
+          "point_biserial": 0.11594710211562183,
+          "positive": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.24666666666666667,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.4310710176087256,
+            "q1": 0.0,
+            "q3": 0.0
+          }
+        },
+        "line_length": {
+          "negative": {
+            "invalid": 0,
+            "max": 139.0,
+            "mean": 62.83971428571429,
+            "median": 59.0,
+            "min": 24.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 21.882922759306993,
+            "q1": 46.0,
+            "q3": 78.0
+          },
+          "point_biserial": 0.20016341415327166,
+          "positive": {
+            "invalid": 0,
+            "max": 138.0,
+            "mean": 72.43,
+            "median": 71.0,
+            "min": 28.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 20.619984642735957,
+            "q1": 57.0,
+            "q3": 85.0
+          }
+        },
+        "lowercase_ratio": {
+          "negative": {
+            "invalid": 0,
+            "max": 0.8372093023255814,
+            "mean": 0.4541197052623655,
+            "median": 0.4666666666666667,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.17119577080378465,
+            "q1": 0.3488372093023256,
+            "q3": 0.5783132530120482
+          },
+          "point_biserial": 0.18614232742036033,
+          "positive": {
+            "invalid": 0,
+            "max": 0.8292682926829268,
+            "mean": 0.5222776908510522,
+            "median": 0.5426150121065375,
+            "min": 0.15625,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.1490447426928294,
+            "q1": 0.3958333333333333,
+            "q3": 0.6458333333333334
+          }
+        },
+        "negative_keyword_proximity": {
+          "negative": {
+            "invalid": 0,
+            "max": 2.0,
+            "mean": 0.15014285714285713,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.3607927495990812,
+            "q1": 0.0,
+            "q3": 0.0
+          },
+          "point_biserial": -0.04953774952467287,
+          "positive": {
+            "invalid": 0,
+            "max": 2.0,
+            "mean": 0.11233333333333333,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.32101073017718407,
+            "q1": 0.0,
+            "q3": 0.0
+          }
+        },
+        "normalized_entropy": {
+          "negative": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.9670322625841691,
+            "median": 0.9685084811176679,
+            "min": 0.8964090847899164,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.014877098501167666,
+            "q1": 0.9571007842545984,
+            "q3": 0.9780267218521603
+          },
+          "point_biserial": -0.09050711127628372,
+          "positive": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.9642395079910534,
+            "median": 0.9645429751696815,
+            "min": 0.9264783744098908,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.012025190221944195,
+            "q1": 0.9564842421852119,
+            "q3": 0.9721183686243969
+          }
+        },
+        "positive_keyword_proximity": {
+          "negative": {
+            "invalid": 0,
+            "max": 2.0,
+            "mean": 0.41314285714285715,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.5426378504441925,
+            "q1": 0.0,
+            "q3": 1.0
+          },
+          "point_biserial": 0.034131265819900086,
+          "positive": {
+            "invalid": 0,
+            "max": 2.0,
+            "mean": 0.4543333333333333,
+            "median": 0.0,
+            "min": 0.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.5755413876420087,
+            "q1": 0.0,
+            "q3": 1.0
+          }
+        },
+        "symbol_ratio": {
+          "negative": {
+            "invalid": 0,
+            "max": 0.21875,
+            "mean": 0.05146724210447589,
+            "median": 0.041666666666666664,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.04396762855641451,
+            "q1": 0.02127659574468085,
+            "q3": 0.07
+          },
+          "point_biserial": 0.014562882516625443,
+          "positive": {
+            "invalid": 0,
+            "max": 0.12280701754385964,
+            "mean": 0.05274945898606371,
+            "median": 0.05,
+            "min": 0.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.03024469857128449,
+            "q1": 0.03125,
+            "q3": 0.07407407407407407
+          }
+        },
+        "token_length": {
+          "negative": {
+            "invalid": 0,
+            "max": 104.0,
+            "mean": 45.24214285714286,
+            "median": 41.0,
+            "min": 15.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 20.998518886058683,
+            "q1": 27.0,
+            "q3": 61.0
+          },
+          "point_biserial": 0.20828012639129956,
+          "positive": {
+            "invalid": 0,
+            "max": 104.0,
+            "mean": 54.827666666666666,
+            "median": 52.0,
+            "min": 20.0,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 19.734790799217734,
+            "q1": 40.0,
+            "q3": 68.0
+          }
+        },
+        "transition_frequency": {
+          "negative": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.9775813349174632,
+            "median": 0.9841269841269841,
+            "min": 0.7714285714285715,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.027060517093191835,
+            "q1": 0.9622641509433962,
+            "q3": 1.0
+          },
+          "point_biserial": 0.10093707409634445,
+          "positive": {
+            "invalid": 0,
+            "max": 1.0,
+            "mean": 0.9830783878060055,
+            "median": 0.9852941176470589,
+            "min": 0.8928571428571429,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.01861056390426746,
+            "q1": 0.9710144927536232,
+            "q3": 1.0
+          }
+        },
+        "uppercase_ratio": {
+          "negative": {
+            "invalid": 0,
+            "max": 0.8421052631578947,
+            "mean": 0.3212813649919169,
+            "median": 0.3125,
+            "min": 0.0,
+            "missing": 0,
+            "n": 7000,
+            "population_sd": 0.20513462857768675,
+            "q1": 0.1880514705882353,
+            "q3": 0.4418604651162791
+          },
+          "point_biserial": -0.002140144944597623,
+          "positive": {
+            "invalid": 0,
+            "max": 0.6785714285714286,
+            "mean": 0.32039454054545335,
+            "median": 0.29411764705882354,
+            "min": 0.017241379310344827,
+            "missing": 0,
+            "n": 3000,
+            "population_sd": 0.14834904312530584,
+            "q1": 0.20280682443588333,
+            "q3": 0.4411764705882353
+          }
+        }
+      }
+    },
+    "SG-History": {
+      "checkout_bytes": {
+        "max": 4594,
+        "median": 745.0,
+        "min": 94
+      },
+      "clean_repository_controls": 6,
+      "current_source_placements": 79,
+      "eligible_public_controls": 100,
+      "excluded_by_surface": {
+        "binary_out_of_scope": 6,
+        "multiline_out_of_scope": 6,
+        "shallow_boundary": 6
+      },
+      "planted_occurrences": 124,
+      "reachable_commit_count": {
+        "max": 15,
+        "median": 5.0,
+        "min": 1
+      },
+      "reachable_planted_occurrences": 118,
+      "repositories_by_scenario": {
+        "binary": 6,
+        "branch": 7,
+        "clean": 6,
+        "current": 7,
+        "deleted": 7,
+        "encoded": 6,
+        "merge": 6,
+        "mixed": 6,
+        "moved": 6,
+        "multiple": 6,
+        "removed": 7,
+        "rename": 6,
+        "repeated": 6,
+        "shallow": 6,
+        "split": 6,
+        "tag": 6
+      },
+      "tracked_paths": {
+        "max": 26,
+        "median": 9.0,
+        "min": 1
+      },
+      "unique_eligible_credentials": 82,
+      "unique_planted_credentials": 100,
+      "workload_strata": {
+        "functional_larger": 20,
+        "functional_medium": 32,
+        "functional_small": 48
+      }
+    },
+    "SG-Lifecycle": {
+      "checkpoint_count": 1070,
+      "checkpoint_expectations": {
+        "complete": 177,
+        "hold": 786,
+        "not_applicable": 107
+      },
+      "evidence_deliveries": 4395,
+      "issuer_states": {
+        "absent": 35,
+        "active": 179,
+        "expired": 36,
+        "invalid": 35,
+        "revoked": 715
+      },
+      "lifecycle_scenarios": {
+        "L01 active_exposed": 36,
+        "L02 revoked_exposed": 36,
+        "L03 expired": 36,
+        "L04 deletion_active": 36,
+        "L05 missing_replacement": 36,
+        "L06 active_linked_successor": 36,
+        "L07 active_original": 36,
+        "L08 inactive_successor": 36,
+        "L09 wrong_owner": 36,
+        "L10 wrong_link": 36,
+        "L11 missing_migration": 36,
+        "L12 migration_confirmed": 36,
+        "L13 unavailable": 36,
+        "L14 timeout": 36,
+        "L15 unauthorized": 36,
+        "L16 stale": 36,
+        "L17 contradictory": 36,
+        "L18 duplicate": 36,
+        "L19 out_of_order": 36,
+        "L20 incomplete_audit": 36,
+        "L21 integrity_failure": 35,
+        "L22 interrupted": 35,
+        "L23 recovery": 35,
+        "L24 later_unsupported": 35,
+        "L25 complete": 35,
+        "L26 invalid": 35,
+        "L27 unsupported": 35,
+        "L28 unknown_identity": 35
+      },
+      "recovery_sequences": 35,
+      "repeated_executions": 0,
+      "trace_profiles": 23,
+      "unique_traces": 1000,
+      "validation_access": {
+        "available": 822,
+        "denied": 36,
+        "timeout": 36,
+        "unavailable": 36,
+        "unsupported": 35,
+        "withdrawn": 35
+      },
+      "withdrawal_sequences": 35
+    }
+  },
+  "reproduction": {
+    "aggregate_inventory_log": "runtime/experiments/v1/re03-conference-verification-20261226T122018574994Z-oqh8e78v/inventory.log",
+    "canonical_import_hashes_match": true,
+    "reimport_receipt": "runtime/experiments/v1/re03-conference-import-approved-20261227T144825084952Z-dkwd1oju/reimport.json",
+    "row_artifacts_byte_identical": true,
+    "runs": [
+      {
+        "path": "runtime/experiments/v1/re03-conference-build-20261227T144331816750Z-ff8y1ooo",
+        "python_hash_seed": 31,
+        "wall_seconds": 236.797
+      },
+      {
+        "path": "runtime/experiments/v1/re03-conference-build-20261227T144331828834Z-z0l_r_nu",
+        "python_hash_seed": 73,
+        "wall_seconds": 236.786
+      }
+    ],
+    "unique_git_heads": 100
+  },
+  "review_gates": {
+    "appointed_custodian": null,
+    "external_data_acquired": false,
+    "formal_acceptance": "HOLD",
+    "independent_evaluation": "HOLD",
+    "multistate_lifecycle_rehearsal": "HOLD",
+    "proposed_custodian": "Kanajam Sai Varshith",
+    "training_gate_closed": true
+  },
+  "tests": {
+    "deselected": 3,
+    "deselections": {
+      "tests/test_ml_filter.py::test_evaluate_main_generates_report_and_metrics": "Evaluation requests the same shared model-training fixture.",
+      "tests/test_ml_filter.py::test_train_script_generates_model_and_metrics": "Trains the legacy model through the shared fixture.",
+      "tests/test_phase_c_supply_chain.py::test_offline_model_training_smoke": "Direct offline fitting violates the milestone restriction."
+    },
+    "errors": 0,
+    "failures": 0,
+    "junit": "runtime/experiments/v1/re03-conference-backend-20261227T144329650953Z-3n9i7e7w/backend.xml",
+    "log": "runtime/experiments/v1/re03-conference-backend-20261227T144329650953Z-3n9i7e7w/backend.log",
+    "passed": 209,
+    "skipped": 0,
+    "tests": 209,
+    "v2_tests": 5,
+    "wall_seconds": 357.155
+  },
+  "wall_seconds": 236.797
+}

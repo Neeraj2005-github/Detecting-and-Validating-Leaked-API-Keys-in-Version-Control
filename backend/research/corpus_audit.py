@@ -5,7 +5,8 @@ from collections import Counter, defaultdict
 from .contracts import COVERAGE, EXCLUSIONS, digest
 from .corpus_identity import rng_for
 from .db import ResearchError
-from .partition import PARTITIONS, _components
+from .features import FEATURE_NAMES
+from .partition import GROUP_FIELDS, PARTITIONS, _components
 
 TARGETS = dict(zip(PARTITIONS, (0.70, 0.15, 0.15), strict=True))
 
@@ -21,13 +22,21 @@ def related_counts(values):
             "records_beyond_first": sum(n - 1 for n in histogram.values())}
 
 
-def propose(family, rows, evidence):
+def propose(family, rows, evidence, *, enhanced=False):
     details = {item["id"]: item for item in evidence}
     if len(details) != len(rows) or set(details) != {row["id"] for row in rows}:
         raise ResearchError("Provenance must correspond one-to-one with the corpus")
     normalized = [{**row, "issuer_group": row.get("lifecycle", {}).get("issuer_group"),
                    "label": row["annotation"]["label"]} for row in rows]
-    groups = _components(normalized)
+    fields = GROUP_FIELDS
+    if enhanced:
+        fields += ("near_duplicate_group", "paired_template", "feature_signature")
+        for row in normalized:
+            metadata = details[row["id"]]
+            row.update(near_duplicate_group=metadata["near_duplicate_group"],
+                       paired_template=metadata.get("paired_template"),
+                       feature_signature=digest(row["features"]["values"]) if family == "SG-Detection" else None)
+    groups = _components(normalized, fields)
     eligible = sum(row["label"] not in EXCLUSIONS for row in normalized)
     required = set(COVERAGE[family])
     eligible_groups = [
@@ -46,14 +55,23 @@ def propose(family, rows, evidence):
         component_counts[part] += 1
 
     mixed = [group for group in eligible_groups if required <= {row["label"] for row in group}]
-    if len(mixed) < len(PARTITIONS):
+    if not enhanced and len(mixed) < len(PARTITIONS):
         raise ResearchError("Too few isolated corpus components contain required classes")
     for part in PARTITIONS:
         starter_size = eligible * TARGETS[part] / 2
-        group = min(mixed, key=lambda current: abs(len(current) - starter_size))
-        mixed.remove(group)
-        eligible_groups.remove(group)
-        place(part, group)
+        if mixed:
+            group = min(mixed, key=lambda current: abs(len(current) - starter_size))
+            mixed.remove(group)
+            eligible_groups.remove(group)
+            place(part, group)
+        else:
+            for label in sorted(required):
+                options = [group for group in eligible_groups if any(row["label"] == label for row in group)]
+                if not options:
+                    raise ResearchError("Too few isolated corpus components contain required classes")
+                group = min(options, key=lambda current: abs(len(current) - starter_size / len(required)))
+                eligible_groups.remove(group)
+                place(part, group)
     for group in eligible_groups:
         def cost(part):
             target = eligible * TARGETS[part]
@@ -64,7 +82,6 @@ def propose(family, rows, evidence):
     joined = defaultdict(set)
     for row in normalized:
         if row["id"] in membership:
-            fields = ("repo_group", "credential_id", "credential_family", "fixture_family", "issuer_group")
             for field in fields:
                 if row[field] is not None:
                     joined[(field, row[field])].add(membership[row["id"]])
@@ -95,7 +112,7 @@ def audit_detection(rows, evidence, membership=None):
         "encoded": lambda x: str(x[1]["encoded"]),
         "prefix_bucket": lambda x: x[1]["prefix_bucket"],
     }
-    feature_names = next(iter(rows))["features"]["values"].keys()
+    feature_names = FEATURE_NAMES
     for index, name in enumerate(feature_names):
         width = (0.5, 0.1, 8, 0.1, 0.1, 0.1, 0.1, 0.1, 1, 1, 0.1, 1, 1, 8)[index]
 
