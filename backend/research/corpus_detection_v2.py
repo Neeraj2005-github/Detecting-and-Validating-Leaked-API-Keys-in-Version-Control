@@ -73,7 +73,7 @@ def verify_v2(token, path, line, encoded, role, subgroup, category, kind):
         verify_source(token, path, line, encoded, category, role, kind)
 
 
-def generate_detection_v2(profile):
+def generate_detection_v2(profile, *, observe=None):
     rows, evidence, tokens = [], [], set()
     extractor_hash = source_digest((Path(features.__file__), Path(detector.__file__)))
     for syntax_index, (language, extension, template) in enumerate(V2_SYNTAX):
@@ -113,6 +113,8 @@ def generate_detection_v2(profile):
                         token, encoded = benign_value(rng, kind)
                 line = template.format(name=name, value=token) + suffix
                 verify_v2(token, path, line, encoded, role, subgroup, category, kind)
+                if observe is not None:
+                    observe(token, path, line, encoded)
                 token_digest = digest(["v2 source value", token])
                 if token_digest in tokens:
                     raise ResearchError("Duplicate generated v2 candidate")

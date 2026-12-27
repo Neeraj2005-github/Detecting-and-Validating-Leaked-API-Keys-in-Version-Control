@@ -6,7 +6,7 @@ import sqlite3
 from .contracts import Experiment, ModelRegistration, RunResult, canonical, parse
 from .db import ResearchError
 from .ingest import dataset, utc_now
-from .partition import require_training_ready
+from .partition import DEVELOPMENT_ALGORITHM, require_training_ready
 
 TASKS = {
     "classification": ("SG-Detection", "positive", "negative"),
@@ -32,10 +32,12 @@ def start_run(db, family, version, value):
     data = dataset(db, family, version)
     if data["purpose"] != "research" or TASKS[run.task][0] != family:
         raise ResearchError("Experiment task requires an eligible research dataset family")
-    split = db.execute("SELECT digest FROM splits WHERE dataset_id=? AND version=?",
+    split = db.execute("SELECT algorithm FROM splits WHERE dataset_id=? AND version=?",
                        (data["id"], run.split_version)).fetchone()
     if split is None:
         raise ResearchError("Experiment requires a frozen split")
+    if split["algorithm"] == DEVELOPMENT_ALGORITHM:
+        raise ResearchError("A development freeze does not authorize experiment runs")
     if run.model_id is not None:
         if run.task != "classification":
             raise ResearchError("Registered classification models require a classification task")

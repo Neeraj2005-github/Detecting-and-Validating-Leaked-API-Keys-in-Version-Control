@@ -1,0 +1,34 @@
+{
+  "KPI-1": {
+    "cohort": "RE-01 structurally valid historical controls",
+    "exact_occurrence": {
+      "corrected_local": {
+        "denominator": 5,
+        "numerator": 5
+      },
+      "frozen_cp1": {
+        "denominator": 5,
+        "numerator": 3
+      }
+    },
+    "other_criteria": "UNVERIFIED for the approved paired population",
+    "source": "docs/research-evaluation/re01/historical-comparison.json",
+    "weighted_score": null
+  },
+  "KPI-3": {
+    "cohort": "known complete rehearsal fixture executions",
+    "original_inactivity_signal": {
+      "denominator": 3,
+      "distinct_scenario_conditions": 1,
+      "numerator": 3,
+      "observed_phase": "post-response issuer observation; the earlier candidate observation was active"
+    },
+    "other_criteria": "UNVERIFIED for the approved paired population; local issuer evidence lacks complete consumer evidence",
+    "source": "docs/evidence/cp2-recovery-01/rehearsal.json",
+    "weighted_score": null
+  },
+  "acceptance": "HOLD",
+  "new_detector_or_lifecycle_policy_predictions": 0,
+  "raters": 0,
+  "status": "provisional development worksheet on preserved observations"
+}

@@ -1,0 +1,120 @@
+{
+  "base_commit": "d50e6caf35550d1c18d37826ca140e0c2775d17a",
+  "development_database_sha256": "1fe9f7ba0f247aac60725a0f8639800e40fb48a9921e774493314b124618108d",
+  "formal_acceptance": "HOLD",
+  "frozen_artifact_preservation": {
+    "after": "runtime/experiments/v1/re04-verification-20261227T150027417064Z-kmryajgj/frozen-after.json",
+    "before": "runtime/experiments/v1/re04-verification-20261227T150027417064Z-kmryajgj/frozen-before.json",
+    "changes": 0,
+    "existing_runtime_sqlite_files": 7,
+    "files": 237,
+    "gitlink": "05cd5337a39d3968da8381bc11ae073d807b89c9"
+  },
+  "implementation_sha256": {
+    "backend/research/corpus_detection_v2.py": "f53c63f6ce8cce33dd367fdad07f3aa9083262c7c8a434908bef3a6f8b79c329",
+    "backend/research/custody_re04.py": "e33921b68f14b40343b83a4b6350f3ffc58f05c9c5bf2de00e0f7368fda9ff0b",
+    "backend/research/experiments.py": "95164f381a3b35c92dda2b8af1984278f941d5a5df93c479e941bc2e72097af4",
+    "backend/research/lifecycle_re04.py": "5dfc4b2e6b0f58e088668ef93fe322c0ed414eb6aa5e40822432ad2adf00cd65",
+    "backend/research/partition.py": "70a03ecf05b83dfffa143e50011f41f2bfeb0a355eb70e0efcc8839a28a0944c",
+    "backend/research/re04.py": "bb74ec92f245f622482b02b1d0e7c2db36e42fd8c97c775260c76c6d27adfc7b",
+    "scripts/re04_tables.py": "196327c2ac4184e50c95015bf6eb2901113c54fd1852cc9e662b7a075fcf15b1",
+    "tests/test_research_re04.py": "94f08feadede6e589b1760791fb56e8182a84e1531c8e47b9101ae1c29f85004"
+  },
+  "methods_and_evidence_sha256": {
+    "docs/research-evaluation/re04/dataset-reconciliation.json": "234ffae937e9c78e4574b30350359bb07f249ed1219161ac01f13ed3d3969c85",
+    "docs/research-evaluation/re04/dataset-reconciliation.md": "1fc87323309c9793579cbab46ab9370cdcd4d943e4222f1249bf1f61798b8086",
+    "docs/research-evaluation/re04/experimental-protocol.md": "ea1ec0dfd1ec53889680fbc183e05d03e7b97bcbf0487fbd0242c74e21dcdbe6",
+    "docs/research-evaluation/re04/feature-leakage-verification.md": "c61486bc013d9842e5944252d06c098f641585fac22b5812a935110df09d3480",
+    "docs/research-evaluation/re04/frozen-development-partitions.json": "f869b3173e81a8391ce93daf6a9015af943af3cde8a415ed791cc6aa6ceaf88b",
+    "docs/research-evaluation/re04/ground-truth-validation.md": "815ffd315880429680b51948689f6ea549db4d1cc6449428d54a05ea903e2f36",
+    "docs/research-evaluation/re04/guide-approval-requirements.md": "e16827f9d9f0f8bb9a675d9db78f4c22847d661fb1022e8d1934a7bca005e831",
+    "docs/research-evaluation/re04/independent-custody-protocol.md": "8728824a1f6c02726a39c85f33dd0f6a92677c2dab2f5af0f6492ccf03d40d53",
+    "docs/research-evaluation/re04/independent-custody-status.md": "1439cb5a5e24b54eee45af7d83b5a2d3b9ccc9906088a66d839c7f185f3ad80b",
+    "docs/research-evaluation/re04/lifecycle-comparison-protocol.md": "29350d8674718557ec498ee4d9e1c16b298ec1eb7353ca85f241bd94782ceb95",
+    "docs/research-evaluation/re04/lifecycle-state-coverage.md": "675acee2c2a3cde042b1cd5a0902ce9838a6bd2311f7a383b07394294374916c",
+    "docs/research-evaluation/re04/ml-training-protocol.md": "9b7ccac178c4c066261a445a90b911b1d0577ecf359cf91ea328689effc69bd1",
+    "docs/research-evaluation/re04/paper-tables.md": "ba8c6cc68c56af5f7418746db68e57f3920d20fc5802d378c2ea1656115a1fa0",
+    "docs/research-evaluation/re04/proposed-kpi-rubrics.md": "a556a51228b15f2ce84c2690c93cb424c17c86f9461bb8b3eeb3a2e232a19f60",
+    "docs/research-evaluation/re04/provisional-rubric-evaluation.json": "b525dd81336d8ef4972a0db6f5f637ed27162bd296d1927f9a45d624bf3f04f0",
+    "docs/research-evaluation/re04/report.md": "597da0afe6af31f65d1d6cee4e5e73b29948608eadfcbf12f69d1a1ed790c89c",
+    "docs/research-evaluation/re04/scanner-benchmark-contract.md": "f7ac72c5338bed9d1249bd6ea9236263bca715d5c02df5ae2dd943282b196e53",
+    "docs/research-evaluation/re04/statistical-analysis-plan.md": "7f90a8219512c5ef6616587659ce9a135e0a9c7b0a476a8846d64eae707366d5",
+    "docs/research-evaluation/re04/test-evidence.md": "c8ae1ac255698977a4cf054f919c4db022d76741e6de6df25d225e0cb9899b22",
+    "docs/research-evaluation/re04/university-traceability.md": "83039208ae19e964a54974b89ee1c6abc85668000ecb206ed3fa7aee966d3666"
+  },
+  "milestone": "RE-04",
+  "protocol_revision": 1,
+  "provisional_resources": {
+    "arm_concurrency": 1,
+    "commit_count_for_target": 100,
+    "formal_approval": "HOLD",
+    "functional_timeout_seconds": 30,
+    "peak_rss_limit_bytes": 512000000,
+    "wall_target_seconds": 5
+  },
+  "re05_model_fitting_authorization": "HOLD",
+  "replay_data_sha256": "77b0356ef23f3f514468c7e38334173d9d9047d17bd937fd5aca333096944840",
+  "reproduced_development_sha256": {
+    "dataset-reconciliation.json": "ee6d3949a01585778d0dc051feae82d4bfcfdcd6b0af738a143a64615808747b",
+    "lifecycle-manifest.json": "7922c43e262dc8b4d24af34166fa9f58a5da96037204d41d346a19e5544f23eb",
+    "lifecycle-observations.json": "ca57221566ff46a531f5195993fa9c6fc416a4281af94e6e2d2eaed2914952eb",
+    "lifecycle-oracle.json": "1288cad4b9c13506f20bf6bb6f5a5570b7b5f6992dc18cbea2e5d307c00a5dfd",
+    "lifecycle-policy.json": "cc760ed619564f88a7cedb4ec5c48f243663c04c07cc9391846ad7bb75e7d94a",
+    "sg-detection-development-membership.json": "72f56ebb6555145b24d5589213a72be988d905e5ba285ef156c354c3cdcc5794",
+    "sg-history-development-membership.json": "633448d0c00304a9ca8137c63ed9f1390fe4181bca6a40f217a2f538500ee828",
+    "sg-lifecycle-development-membership.json": "9cc5c923e2036cf9215e4d6724d299a9cbc000a35de90daa2c7e9cd955acdea5"
+  },
+  "reproduced_partition_and_catalog_content_hashes": true,
+  "runtime_directories": {
+    "git_replay": "runtime/experiments/v1/re04-git-oracle-20261227T150132888024Z-scd8geoc",
+    "main": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv",
+    "repeat": "runtime/experiments/v1/re04-development-20261227T151502697634Z-ymz5b2ea",
+    "verification": "runtime/experiments/v1/re04-verification-20261227T150027417064Z-kmryajgj"
+  },
+  "source_re03_manually_committed": true,
+  "test_run": {
+    "deselected": {
+      "tests/test_ml_filter.py::test_evaluate_main_generates_report_and_metrics": "The evaluation invokes the same model-fitting fixture.",
+      "tests/test_ml_filter.py::test_train_script_generates_model_and_metrics": "Its shared fixture fits the legacy model.",
+      "tests/test_phase_c_supply_chain.py::test_offline_model_training_smoke": "The test performs direct model fitting."
+    },
+    "errors": 0,
+    "failures": 0,
+    "new_checks": [
+      "test_detailed_lifecycle_taxonomy_in_both_partitions",
+      "test_unresolved_oracle_cannot_label_remediation_complete[unauthorized]",
+      "test_unresolved_oracle_cannot_label_remediation_complete[stale]",
+      "test_unresolved_oracle_cannot_label_remediation_complete[issuer_observation_absent]",
+      "test_history_unsupported_denominator_excludes_only_planted",
+      "test_cross_corpus_replay_and_detection_quality",
+      "test_frozen_development_seals_membership_and_preserves_closed_gates",
+      "test_group_checks_refuse_a_one_class_partition",
+      "test_custody_preflight_rejects_shared_paths_and_sensitive_receipt_fields"
+    ],
+    "passed": 218,
+    "seconds": 397.683,
+    "skipped": 0,
+    "tests": 218
+  },
+  "tool_environment": {
+    "detect_secrets": {
+      "no_verify_flag_confirmed_by_help": true,
+      "version": "1.5.0"
+    },
+    "git": "git version 2.50.1.windows.1",
+    "gitleaks": {
+      "binary_sha256": "b3ef977b1b8b3f6921e16759e7cfbd91cf738c4f6aa13e676d8e0ed264103912",
+      "offline_flags_confirmed_by_help": true,
+      "version": "8.18.4"
+    },
+    "logical_cpus_reported": 12,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.7",
+    "sqlite": "3.45.3",
+    "trufflehog": {
+      "candidate_version": "v3.90.8",
+      "local_installed": false
+    }
+  },
+  "worktree_dirty_at_freeze": true
+}

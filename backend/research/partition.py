@@ -9,6 +9,8 @@ from .ingest import dataset, validate
 
 PARTITIONS = ("train", "validation", "test")
 ALGORITHM = "component-stratified-v1"
+DEVELOPMENT_ALGORITHM = "development-component-re04-v1"
+DEVELOPMENT_PARTITIONS = ("train", "validation")
 GROUP_FIELDS = ("repo_group", "credential_id", "credential_family", "fixture_family", "issuer_group")
 
 
@@ -65,7 +67,7 @@ def _allocate(groups, required, seed):
     return {row["id"]: part for part, groups in plan.items() for group in groups for row in group}
 
 
-def freeze(db, family, version, split_version, seed, assignments=None):
+def freeze(db, family, version, split_version, seed, assignments=None, *, development_groups=None):
     data = validate(db, family, version, verify=True)
     if (type(split_version) is not int or not 1 <= split_version <= 2147483647
             or type(seed) is not int or not 0 <= seed <= 2147483647):
@@ -75,25 +77,34 @@ def freeze(db, family, version, split_version, seed, assignments=None):
     if db.execute("SELECT 1 FROM splits WHERE dataset_id=? AND version=?", (data["id"], split_version)).fetchone():
         raise ResearchError("Split version already frozen")
     rows = db.execute(
-        """SELECT s.*, a.label, l.issuer_group FROM samples s
+        """SELECT s.*, a.label, l.issuer_group, f.vector FROM samples s
            JOIN annotations a ON (a.dataset_id,a.sample_id)=(s.dataset_id,s.id)
            LEFT JOIN lifecycle_scenarios l ON (l.dataset_id,l.sample_id)=(s.dataset_id,s.id)
+           LEFT JOIN feature_vectors f ON (f.dataset_id,f.sample_id)=(s.dataset_id,s.id)
            WHERE s.dataset_id=? ORDER BY s.id""", (data["id"],),
     ).fetchall()
-    groups = _components(rows)
+    scope = DEVELOPMENT_PARTITIONS if development_groups is not None else PARTITIONS
+    if development_groups is None:
+        groups = _components(rows)
+    else:
+        if set(development_groups) != {row["id"] for row in rows} or assignments is None:
+            raise ResearchError("Development freeze requires validated related groups and explicit membership")
+        extended = [{**row, "near_duplicate_group": development_groups[row["id"]][0],
+                     "paired_template": development_groups[row["id"]][1]} for row in rows]
+        groups = _components(extended, GROUP_FIELDS + ("near_duplicate_group", "paired_template", "vector"))
     eligible = {r["id"] for r in rows if r["label"] not in EXCLUSIONS}
     automatic = assignments is None
     if automatic:
         assignments = _allocate(groups, COVERAGE[family], seed)
     elif not isinstance(assignments, dict) or set(assignments) != eligible:
         raise ResearchError("Manual split must cover each eligible sample exactly once")
-    members, coverage = [], {part: Counter() for part in PARTITIONS}
+    members, coverage = [], {part: Counter() for part in scope}
     for group in groups:
         ids = [r["id"] for r in group if r["id"] in eligible]
         if not ids:
             continue
         partitions = [assignments[key] for key in ids]
-        if any(part not in PARTITIONS for part in partitions) or len(set(partitions)) != 1:
+        if any(part not in scope for part in partitions) or len(set(partitions)) != 1:
             raise ResearchError("Related repository, credential, issuer or fixture groups cross partitions")
         part = partitions[0]
         component = digest([r["id"] for r in group])
@@ -104,31 +115,65 @@ def freeze(db, family, version, split_version, seed, assignments=None):
     for part, counts in coverage.items():
         if not all(counts[label] for label in COVERAGE[family]):
             raise ResearchError(f"Partition {part} lacks required class coverage")
-    algorithm = ALGORITHM if automatic else "manual-component-audited-v1"
+    algorithm = (DEVELOPMENT_ALGORITHM if development_groups is not None else
+                 ALGORITHM if automatic else "manual-component-audited-v1")
     split_digest = digest([data["checksum"], split_version, algorithm, seed, sorted(members)])
-    db.execute("INSERT INTO splits VALUES (?,?,?,?,?,?)",
-               (data["id"], split_version, algorithm, seed, data["checksum"], split_digest))
-    db.executemany("INSERT INTO split_members VALUES (?,?,?,?,?)",
-                   [(data["id"], split_version, *row) for row in members])
+    record = (data["id"], split_version, algorithm, seed, data["checksum"], split_digest)
+    member_records = [(data["id"], split_version, *row) for row in members]
+    if algorithm == DEVELOPMENT_ALGORITHM:
+        _freeze_development_members(db, record, member_records)
+    else:
+        db.execute("INSERT INTO splits VALUES (?,?,?,?,?,?)", record)
+        db.executemany("INSERT INTO split_members VALUES (?,?,?,?,?)", member_records)
     return {"dataset_hash": data["checksum"], "split_hash": split_digest, "version": split_version,
             "algorithm": algorithm, "seed": seed, "counts": {k: dict(v) for k, v in coverage.items()},
             "components": len({row[1] for row in members}), "excluded": data["excluded"]}
 
 
-def require_training_ready(db, family, version, split_version):
-    data = dataset(db, family, version)
-    if family != "SG-Detection" or not data["checksum"] or data["purpose"] != "research":
-        raise ResearchError("Training requires a research SG-Detection import")
+def _freeze_development_members(db, record, members):
+    # Populate the children and seal with the split header in a single transaction.
+    previous = db.execute("PRAGMA defer_foreign_keys").fetchone()[0]
+    db.execute("SAVEPOINT development_freeze")
+    try:
+        db.execute(f"""CREATE TRIGGER IF NOT EXISTS development_split_members_sealed
+            BEFORE INSERT ON split_members
+            WHEN EXISTS (
+                SELECT 1 FROM splits WHERE dataset_id=NEW.dataset_id AND version=NEW.split_version
+                    AND algorithm='{DEVELOPMENT_ALGORITHM}'
+            )
+            BEGIN SELECT RAISE(ABORT, 'development split is sealed'); END""")
+        db.execute("PRAGMA defer_foreign_keys=ON")
+        db.executemany("INSERT INTO split_members VALUES (?,?,?,?,?)", members)
+        db.execute("INSERT INTO splits VALUES (?,?,?,?,?,?)", record)
+    except Exception:
+        db.execute("ROLLBACK TO development_freeze")
+        raise
+    finally:
+        db.execute("RELEASE development_freeze")
+        db.execute(f"PRAGMA defer_foreign_keys={previous}")
+
+
+def verify_frozen_split(db, data, split_version):
     split = db.execute("SELECT * FROM splits WHERE dataset_id=? AND version=?",
                        (data["id"], split_version)).fetchone()
     if split is None or split["dataset_hash"] != data["checksum"]:
-        raise ResearchError("Training requires a frozen split for the current dataset hash")
+        raise ResearchError("A frozen split for the current dataset hash is required")
     members = [tuple(row) for row in db.execute(
         """SELECT sample_id, component, partition FROM split_members
            WHERE dataset_id=? AND split_version=? ORDER BY sample_id""", (data["id"], split_version)
     )]
     if digest([data["checksum"], split_version, split["algorithm"], split["seed"], members]) != split["digest"]:
         raise ResearchError("Frozen membership checksum mismatch")
+    return dict(split)
+
+
+def require_training_ready(db, family, version, split_version):
+    data = dataset(db, family, version)
+    if family != "SG-Detection" or not data["checksum"] or data["purpose"] != "research":
+        raise ResearchError("Training requires a research SG-Detection import")
+    split = verify_frozen_split(db, data, split_version)
+    if split["algorithm"] == DEVELOPMENT_ALGORITHM:
+        raise ResearchError("Development freeze recorded; RE-05 training authorization is pending")
     counted = {(row["partition"], row["label"]) for row in db.execute(
         """SELECT m.partition,a.label FROM split_members m JOIN annotations a
            ON (a.dataset_id,a.sample_id)=(m.dataset_id,m.sample_id)
@@ -137,7 +182,7 @@ def require_training_ready(db, family, version, split_version):
     )}
     if not all((part, label) in counted for part in PARTITIONS for label in COVERAGE[family]):
         raise ResearchError("Missing labeled features in a required partition")
-    return data, dict(split)
+    return data, split
 
 def development_rows(db, family, version, split_version, partition):
     """Return separate features and labels, exclusively for a development partition."""

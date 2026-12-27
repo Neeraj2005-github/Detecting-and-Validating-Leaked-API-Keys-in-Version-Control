@@ -1,0 +1,271 @@
+{
+  "SG-Detection": {
+    "expanded": {
+      "distinct_numeric_vectors": 9983,
+      "exact_record_duplicates": 0,
+      "generation_families": 80,
+      "invalid_features": 0,
+      "labels": {
+        "negative": 7000,
+        "positive": 3000
+      },
+      "missing_features": 0,
+      "missing_labels": 0,
+      "related_recipe_groups": {
+        "groups": 6190,
+        "non_singleton_groups": 3304,
+        "records_beyond_first": 3810,
+        "records_in_shared_groups": 7114
+      },
+      "repeated_numeric_vectors": 17,
+      "repository_groups": 320,
+      "rows": 10000,
+      "unique_candidate_ids": 10000,
+      "unique_credential_ids": 10000
+    },
+    "expanded_version": 2,
+    "pilot": {
+      "distinct_numeric_vectors": 1999,
+      "exact_record_duplicates": 0,
+      "generation_families": 80,
+      "invalid_features": 0,
+      "labels": {
+        "negative": 1400,
+        "positive": 600
+      },
+      "missing_features": 0,
+      "missing_labels": 0,
+      "related_recipe_groups": {
+        "groups": 1400,
+        "non_singleton_groups": 600,
+        "records_beyond_first": 600,
+        "records_in_shared_groups": 1200
+      },
+      "repeated_numeric_vectors": 1,
+      "repository_groups": 320,
+      "rows": 2000,
+      "unique_candidate_ids": 2000,
+      "unique_credential_ids": 2000
+    },
+    "pilot_separate_catalog": true,
+    "pilot_version": 2
+  },
+  "SG-History": {
+    "exclusions": {
+      "binary_out_of_scope": 6,
+      "multiline_out_of_scope": 6,
+      "shallow_boundary": 6
+    },
+    "labeled_public_controls": 100,
+    "planted": {
+      "current_source_credentials": 67,
+      "current_source_occurrences": 79,
+      "occurrences": 124,
+      "reachable_history_only_credentials": 27,
+      "reachable_history_only_occurrences": 39,
+      "reachable_occurrences": 118,
+      "repository_groups": 94,
+      "unique_credentials": 100
+    },
+    "public_controls": {
+      "fixtures_on_authorized_local_workspace": true,
+      "source": "generated synthetic public build identifiers",
+      "third_party_inputs": 0
+    },
+    "repositories_by_scenario": {
+      "binary": 6,
+      "branch": 7,
+      "clean": 6,
+      "current": 7,
+      "deleted": 7,
+      "encoded": 6,
+      "merge": 6,
+      "mixed": 6,
+      "moved": 6,
+      "multiple": 6,
+      "removed": 7,
+      "rename": 6,
+      "repeated": 6,
+      "shallow": 6,
+      "split": 6,
+      "tag": 6
+    },
+    "repository_histories": 100,
+    "supported": {
+      "current_source_credentials": 55,
+      "current_source_occurrences": 67,
+      "occurrences": 106,
+      "reachable_history_only_credentials": 27,
+      "reachable_history_only_occurrences": 39,
+      "reachable_occurrences": 106,
+      "repository_groups": 76,
+      "unique_credentials": 82
+    },
+    "unsupported_occurrences": 18
+  },
+  "SG-Lifecycle": {
+    "issuer_replayed_records": 1000,
+    "old_streams_preserved": true,
+    "v2_catalog_labels": {
+      "active": 108,
+      "blocked": 36,
+      "inactive": 607,
+      "unknown": 249
+    },
+    "v2_checkpoints": 1070,
+    "v2_rehearsal_labels": {
+      "active": 36,
+      "inactive": 106
+    },
+    "v3": {
+      "case_final_states": {
+        "ACTIVE": 128,
+        "BLOCKED": 56,
+        "EXPIRED": 56,
+        "INVALID": 55,
+        "REVOKED": 536,
+        "UNKNOWN": 219,
+        "UNSUPPORTED": 90
+      },
+      "checkpoint_decisions": {
+        "complete": 177,
+        "hold": 926,
+        "not_applicable": 147
+      },
+      "checkpoint_states": {
+        "ACTIVE": 148,
+        "BLOCKED": 56,
+        "EXPIRED": 56,
+        "INVALID": 55,
+        "REVOKED": 606,
+        "UNKNOWN": 239,
+        "UNSUPPORTED": 90
+      },
+      "records": 1140,
+      "scenarios": 35,
+      "unauthorized_completion_labels": 0
+    },
+    "v3_by_partition": {
+      "train": {
+        "case_final_states": {
+          "ACTIVE": 92,
+          "BLOCKED": 20,
+          "EXPIRED": 20,
+          "INVALID": 20,
+          "REVOKED": 501,
+          "UNKNOWN": 199,
+          "UNSUPPORTED": 55
+        },
+        "checkpoint_decisions": {
+          "complete": 142,
+          "hold": 799,
+          "not_applicable": 76
+        },
+        "checkpoint_states": {
+          "ACTIVE": 112,
+          "BLOCKED": 20,
+          "EXPIRED": 20,
+          "INVALID": 20,
+          "REVOKED": 571,
+          "UNKNOWN": 219,
+          "UNSUPPORTED": 55
+        },
+        "records": 907,
+        "scenarios": 28,
+        "unauthorized_completion_labels": 0
+      },
+      "validation": {
+        "case_final_states": {
+          "ACTIVE": 36,
+          "BLOCKED": 36,
+          "EXPIRED": 36,
+          "INVALID": 35,
+          "REVOKED": 35,
+          "UNKNOWN": 20,
+          "UNSUPPORTED": 35
+        },
+        "checkpoint_decisions": {
+          "complete": 35,
+          "hold": 127,
+          "not_applicable": 71
+        },
+        "checkpoint_states": {
+          "ACTIVE": 36,
+          "BLOCKED": 36,
+          "EXPIRED": 36,
+          "INVALID": 35,
+          "REVOKED": 35,
+          "UNKNOWN": 20,
+          "UNSUPPORTED": 35
+        },
+        "records": 233,
+        "scenarios": 7,
+        "unauthorized_completion_labels": 0
+      }
+    },
+    "v3_by_scenario": {
+      "L01 active_exposed": 36,
+      "L02 revoked_exposed": 36,
+      "L03 expired": 36,
+      "L04 deletion_active": 36,
+      "L05 missing_replacement": 36,
+      "L06 active_linked_successor": 36,
+      "L07 active_original": 36,
+      "L08 inactive_successor": 36,
+      "L09 wrong_owner": 36,
+      "L10 wrong_link": 36,
+      "L11 missing_migration": 36,
+      "L12 migration_confirmed": 36,
+      "L13 unavailable": 36,
+      "L14 timeout": 36,
+      "L15 unauthorized": 36,
+      "L16 stale": 36,
+      "L17 contradictory": 36,
+      "L18 duplicate": 36,
+      "L19 out_of_order": 36,
+      "L20 incomplete_audit": 36,
+      "L21 integrity_failure": 35,
+      "L22 interrupted": 35,
+      "L23 recovery": 35,
+      "L24 later_unsupported": 35,
+      "L25 complete": 35,
+      "L26 invalid": 35,
+      "L27 unsupported": 35,
+      "L28 unknown_identity": 35,
+      "L29 owner_policy_denied": 20,
+      "L30 unsupported_representation": 20,
+      "L31 issuer_invalid_format_receipt": 20,
+      "L32 expires_at_boundary": 20,
+      "L33 issuer_observation_absent": 20,
+      "L34 issuer_observation_ambiguous": 20,
+      "L35 authorized_observation_recovers": 20
+    },
+    "v3_distinct_originals": 1140,
+    "v3_streams": 1140
+  },
+  "automated_git_replay": {
+    "detector_predictions_used": 0,
+    "independent_human_reviews": 0,
+    "matched_authored_oracle_rows": 224,
+    "provenance_digest": "3e730eff48df543e61c919eb4040003cc8c66f5477440bf014f1953ce501275f",
+    "repositories_processed": 100,
+    "repository_digest": "1cb36d1e3447103cf25da45aefd4c100345953d39059aac921aafe3ce7ae74c6",
+    "rows_checked": 224,
+    "rows_digest": "62cd7828c90e2cb06cb67a85670ef1a292fed86ecd7f678dbfbd765d2b4d65ec"
+  },
+  "cross_corpus": {
+    "detection_history_exact_value_overlap": 0,
+    "detection_history_generic_assignment_shape_overlap": 1,
+    "detection_history_sample_identity_overlap": 0,
+    "independent_sample_overlap_status": "HOLD; separate custodian corpus absent",
+    "pilot_expanded_exact_value_overlap": 0,
+    "pilot_expanded_normalized_template_overlap": 10,
+    "pilot_expanded_recipe_family_overlap": 80,
+    "pilot_expanded_sample_overlap": 0,
+    "values_or_value_fingerprints_published": false
+  },
+  "development_evidence_path": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv",
+  "git_replay_path": "runtime/experiments/v1/re04-git-oracle-20261227T150132888024Z-scd8geoc/oracle-replay.json",
+  "human_annotations": 0,
+  "pilot_catalog_checksum": "76eeb435a49cdd30405974d27cbae33d17a1257c56423c9471cbdf9e8de1da41"
+}

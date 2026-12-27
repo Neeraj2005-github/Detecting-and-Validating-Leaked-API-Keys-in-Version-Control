@@ -1,0 +1,208 @@
+{
+  "catalog_bytes": 13512704,
+  "catalog_path": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv/development.sqlite3",
+  "created_utc": "2026-12-27T15:07:45.518019+00:00",
+  "families": {
+    "SG-Detection": {
+      "algorithm": "development-component-re04-v1",
+      "approval": "authorized development freeze",
+      "components": 69,
+      "counts": {
+        "train": {
+          "negative": 5776,
+          "positive": 2474
+        },
+        "validation": {
+          "negative": 1224,
+          "positive": 526
+        }
+      },
+      "dataset_hash": "407a3aa81dfc6ac2b8260b88154b1bb509f03b1c765adb5f0d07ed248da808bd",
+      "dataset_version": 2,
+      "excluded": 0,
+      "imported_records": 10000,
+      "membership_digest": "562936e9288ddda362b3799ae23c64181bc902003a57f5bdb47d7a3188e487d1",
+      "partitions": {
+        "train": {
+          "categories": {
+            "database": 604,
+            "generic": 1246,
+            "key_material": 612,
+            "other": 3302,
+            "password": 622,
+            "provider_token": 1864
+          },
+          "credential_ids": 8250,
+          "fixture_families": 66,
+          "labels": {
+            "negative": 5776,
+            "positive": 2474
+          },
+          "records": 8250,
+          "repository_groups": 264
+        },
+        "validation": {
+          "categories": {
+            "database": 136,
+            "generic": 254,
+            "key_material": 128,
+            "other": 698,
+            "password": 138,
+            "provider_token": 396
+          },
+          "credential_ids": 1750,
+          "fixture_families": 14,
+          "labels": {
+            "negative": 1224,
+            "positive": 526
+          },
+          "records": 1750,
+          "repository_groups": 56
+        }
+      },
+      "seed": 13704,
+      "split_hash": "21b475e5c5bb73b2a57e98a5ee8bc10535dcaa989e413c2d40be73e9a9be3d7d",
+      "version": 1
+    },
+    "SG-History": {
+      "algorithm": "development-component-re04-v1",
+      "approval": "authorized development freeze",
+      "components": 16,
+      "counts": {
+        "train": {
+          "clean": 81,
+          "exposed": 81
+        },
+        "validation": {
+          "clean": 19,
+          "exposed": 25
+        }
+      },
+      "dataset_hash": "e880fd02d670883a658aaba2449e159669b9535280898003810f38c31c1efe08",
+      "dataset_version": 2,
+      "excluded": 18,
+      "imported_records": 224,
+      "membership_digest": "67fd2ed83e97bea50bf3564afcdbcf09bb72a40bd87e03083c275fa614994e0d",
+      "partitions": {
+        "train": {
+          "categories": {
+            "database": 16,
+            "generic": 13,
+            "key_material": 13,
+            "other": 81,
+            "password": 13,
+            "provider_token": 26
+          },
+          "credential_ids": 144,
+          "fixture_families": 13,
+          "labels": {
+            "clean": 81,
+            "exposed": 81
+          },
+          "records": 162,
+          "repository_groups": 81
+        },
+        "validation": {
+          "categories": {
+            "database": 5,
+            "generic": 4,
+            "key_material": 4,
+            "other": 19,
+            "password": 4,
+            "provider_token": 8
+          },
+          "credential_ids": 38,
+          "fixture_families": 3,
+          "labels": {
+            "clean": 19,
+            "exposed": 25
+          },
+          "records": 44,
+          "repository_groups": 19
+        }
+      },
+      "seed": 13704,
+      "split_hash": "22da40b52cd07ea15c0e367e4adf4325d737fe3c12ef5281e6cba14932b4d411",
+      "version": 1
+    },
+    "SG-Lifecycle": {
+      "algorithm": "development-component-re04-v1",
+      "approval": "authorized development freeze",
+      "components": 35,
+      "counts": {
+        "train": {
+          "active": 92,
+          "blocked": 20,
+          "inactive": 541,
+          "unknown": 254
+        },
+        "validation": {
+          "active": 36,
+          "blocked": 36,
+          "inactive": 106,
+          "unknown": 55
+        }
+      },
+      "dataset_hash": "5e96c7dd5225b359b853a7d6f4a2373d4bd093776212eb31cd52e57f5ea42edd",
+      "dataset_version": 3,
+      "excluded": 0,
+      "imported_records": 1140,
+      "membership_digest": "a1bd01ecd215b66c886c9ed509534e54b9c7e8d59d7fa3094f58f86ae036f659",
+      "partitions": {
+        "train": {
+          "categories": {
+            "database": 181,
+            "generic": 181,
+            "key_material": 182,
+            "password": 181,
+            "provider_token": 182
+          },
+          "credential_ids": 907,
+          "fixture_families": 28,
+          "labels": {
+            "active": 92,
+            "blocked": 20,
+            "inactive": 541,
+            "unknown": 254
+          },
+          "records": 907,
+          "repository_groups": 140
+        },
+        "validation": {
+          "categories": {
+            "database": 47,
+            "generic": 47,
+            "key_material": 46,
+            "password": 47,
+            "provider_token": 46
+          },
+          "credential_ids": 233,
+          "fixture_families": 7,
+          "labels": {
+            "active": 36,
+            "blocked": 36,
+            "inactive": 106,
+            "unknown": 55
+          },
+          "records": 233,
+          "repository_groups": 35
+        }
+      },
+      "seed": 13704,
+      "split_hash": "b0b804f1147aa87ee50b830925f764283b8c895c50359beb3b2f55bbc7e74003",
+      "version": 1
+    }
+  },
+  "git_commit": "d50e6caf35550d1c18d37826ca140e0c2775d17a",
+  "git_dirty": true,
+  "independent_partitions": 0,
+  "registered_experiment_runs": 0,
+  "repeated_run": "runtime/experiments/v1/re04-development-20261227T151502697634Z-ymz5b2ea",
+  "row_membership_paths": {
+    "sg-detection-development-membership.json": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv/sg-detection-development-membership.json",
+    "sg-history-development-membership.json": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv/sg-history-development-membership.json",
+    "sg-lifecycle-development-membership.json": "runtime/experiments/v1/re04-development-20261227T150726190921Z-d2i6viyv/sg-lifecycle-development-membership.json"
+  },
+  "training_authorized": false,
+  "verification": "independently recomputed against a fresh catalog; no test partition"
+}

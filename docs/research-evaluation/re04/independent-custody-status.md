@@ -1,0 +1,5 @@
+# Independent custody status
+
+**HOLD.** Kanajam Sai Varshith is proposed. The project owner authorized implementation and freezing without administrative delay. No written appointment acceptance, isolated effective-access result, signed witness or externally held workload commitment was provided. The shared RE-03 rehearsal was visible in development and is classified as development evaluation material. The RE-04 catalog has train and validation membership only.
+
+The shared tree holds a strict public-receipt validator and a custodian-side directory preflight. These verify contract shape and resolved location separation. Receipt shape is distinct from identity or signature verification. Windows effective permissions require a separately authenticated negative access probe. The approved next operator reviews only authorization references and aggregate attestation metadata. [Custody protocol](independent-custody-protocol.md) · [Frozen development inventory](frozen-development-partitions.json)
