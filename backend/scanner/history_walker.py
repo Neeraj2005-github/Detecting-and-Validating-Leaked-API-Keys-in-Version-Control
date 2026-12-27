@@ -121,7 +121,7 @@ def _diff_added_lines(repo_path: str, parent: str, commit: str) -> Iterator[tupl
             next_line += 1
 
 
-def _batched_added_lines(repo_path: str) -> Iterator[tuple[str, str, int, str]]:
+def _batched_added_lines(repo_path: str, *, reachable_only: bool = False) -> Iterator[tuple[str, str, int, str]]:
     """Read all reachable added lines with one git log subprocess."""
     try:
         diff = subprocess.run(
@@ -131,7 +131,7 @@ def _batched_added_lines(repo_path: str) -> Iterator[tuple[str, str, int, str]]:
                 "core.quotePath=true",
                 "log",
                 "--all",
-                "--reflog",
+                *(("--diff-merges=first-parent", "--no-renames") if reachable_only else ("--reflog",)),
                 "--unified=0",
                 "--no-ext-diff",
                 "--no-textconv",
@@ -185,7 +185,7 @@ def _batched_added_lines(repo_path: str) -> Iterator[tuple[str, str, int, str]]:
             remaining -= 1
 
 
-def walk_history(repo_path: str | Path) -> Iterator[HistoryLine]:
+def walk_history(repo_path: str | Path, *, reachable_only: bool = False) -> Iterator[HistoryLine]:
     """Yield only added lines from all refs and reflog-visible commits."""
     path = Path(repo_path).resolve()
     try:
@@ -196,8 +196,8 @@ def walk_history(repo_path: str | Path) -> Iterator[HistoryLine]:
         head_hashes = _head_line_hashes(repo)
         head_commits = _reachable_head(repo)
         ref_commits = _ref_commits(repo)
-        reflog_only = _reflog_only_commits(repo)
-    for commit_sha, file_path, line_number, added_line in _batched_added_lines(str(path)):
+        reflog_only = set() if reachable_only else _reflog_only_commits(repo)
+    for commit_sha, file_path, line_number, added_line in _batched_added_lines(str(path), reachable_only=reachable_only):
         normalized = added_line.strip()
         still = hashlib.sha256(normalized.encode("utf-8")).hexdigest() in head_hashes.get(file_path, set())
         if commit_sha in reflog_only:

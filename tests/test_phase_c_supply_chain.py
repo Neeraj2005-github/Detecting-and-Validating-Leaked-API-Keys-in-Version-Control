@@ -71,5 +71,6 @@ def test_public_ip_helper_rejects_reserved_addresses() -> None:
 
 
 def test_offline_model_training_smoke() -> None:
-    train_main()
-    assert Path("backend/ml_filter/model.pkl").is_file()
+    evidence = train_main()
+    assert (evidence / "model.pkl").stat().st_size > 0
+    assert (evidence / "baseline_metrics.json").is_file()

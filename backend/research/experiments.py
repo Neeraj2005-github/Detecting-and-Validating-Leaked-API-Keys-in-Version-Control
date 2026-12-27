@@ -16,9 +16,10 @@ TASKS = {
 }
 
 
-def register_model(db, family, version, value):
+def register_model(db, family, version, value, *, authorized_development=False):
     model = parse(ModelRegistration, value)
-    data, _ = require_training_ready(db, family, version, model.split_version)
+    data, _ = require_training_ready(db, family, version, model.split_version,
+                                    authorized_development=authorized_development)
     try:
         db.execute("INSERT INTO models VALUES (?,?,?,?,?)",
                    (model.id, model.kind, model.artifact_hash, data["id"], model.split_version))

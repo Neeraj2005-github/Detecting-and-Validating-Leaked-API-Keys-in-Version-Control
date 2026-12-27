@@ -12,6 +12,7 @@ import secrets
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,7 @@ from backend.services.coverage import build_coverage
 from backend.services.experiment_outputs import new_run_directory, write_json_once, write_text_once
 from backend.services.repository_ingestion import clone_https_repository
 from backend.scanner.history_walker import walk_history
+from backend.ml.hybrid import scan_lines as scan_development_lines
 
 
 def run_pipeline(repo_path: str, manifest_path: str | None = None) -> list[DedupedFinding]:
@@ -124,6 +126,7 @@ def _build_parser() -> argparse.ArgumentParser:
     scan_parser.add_argument("--fail-on-findings", action="store_true")
     scan_parser.add_argument("--skipped-threshold", type=int, default=None)
     scan_parser.add_argument("--manifest")
+    scan_parser.add_argument("--detector", choices=("legacy", "re05-deterministic"), default="legacy")
     scan_parser.add_argument("--output")
     scan_parser.add_argument("--verbose", action="store_true", help="print per-stage status, count, and duration")
     scan_parser.add_argument("--demo", action="store_true", help="scan the bundled fake-secret demo repository")
@@ -226,17 +229,31 @@ def main(argv: list[str] | None = None) -> int:
             finish_stage("preflight", len(coverage["refs"]["branches"]) + len(coverage["refs"]["tags"]))
             commits_scanned = coverage["commits_reachable"]
             start_stage("scan")
-            raw_findings = run_gitleaks(repo_path)
-            finish_stage("scan", len(raw_findings))
+            development = args.detector == "re05-deterministic"
             if not os.environ.get("SHD_HMAC_KEY"):
                 os.environ["SHD_HMAC_KEY"] = secrets.token_hex(32)
+            if development:
+                history = list(walk_history(repo_path, reachable_only=True))
+                raw_findings = scan_development_lines(history, key=os.environ["SHD_HMAC_KEY"])
+            else:
+                raw_findings = run_gitleaks(repo_path)
+            finish_stage("scan", len(raw_findings))
             start_stage("parse")
-            normalized = normalize(raw_findings)
+            if development:
+                normalized = [
+                    SimpleNamespace(commit_sha=item.commit_sha, file=item.file_path, line=item.line_number,
+                                    rule_id=item.secret_type, matched_string_hash=item.fingerprint,
+                                    masked_preview=item.masked_match, decision=item.decision,
+                                    inference_status=item.inference_status)
+                    for item in raw_findings
+                ]
+            else:
+                normalized = normalize(raw_findings)
             finish_stage("parse", len(normalized))
             start_stage("lifecycle")
             lifecycle_by_commit_file = {
                 (str(item.commit_sha), item.file_path): item
-                for item in walk_history(repo_path)
+                for item in (history if development else walk_history(repo_path))
             }
             finish_stage("lifecycle", len(lifecycle_by_commit_file))
             start_stage("dedupe")
@@ -249,7 +266,7 @@ def main(argv: list[str] | None = None) -> int:
                     else "HISTORY_VALIDITY_UNKNOWN"
                 )
                 deleted_later = lifecycle_status == "DELETED_HISTORY"
-                redacted_findings.append({
+                finding_payload = {
                     "commit": finding.commit_sha,
                     "file": finding.file,
                     "line": finding.line,
@@ -260,7 +277,10 @@ def main(argv: list[str] | None = None) -> int:
                     "deleted_later": deleted_later,
                     "lifecycle_status": lifecycle_status,
                     "recommended_action": "Rotate and revoke if this credential is still valid.",
-                })
+                }
+                if development:
+                    finding_payload.update(decision=finding.decision, inference_status=finding.inference_status)
+                redacted_findings.append(finding_payload)
             finish_stage("dedupe", len(redacted_findings))
             start_stage("mask")
             finish_stage("mask", len(redacted_findings))
@@ -273,7 +293,9 @@ def main(argv: list[str] | None = None) -> int:
                     "No secrets detected." if not redacted_findings
                     else f"{len(redacted_findings)} secret finding{'s' if len(redacted_findings) != 1 else ''} found."
                 ),
-                "rules_applied": ["Gitleaks default rules", "SecretGuard-owned project rules"],
+                "rules_applied": (["RE-05 bounded deterministic candidates and review"] if development else
+                                  ["Gitleaks default rules", "SecretGuard-owned project rules"]),
+                "detection_policy": args.detector,
                 "skipped_files": coverage["skipped"]["items"],
                 "meaning": "This result indicates repository-pattern matches under the current rules. It does not prove every credential is valid or that all possible secret formats exist.",
                 "exit_code_meaning": {

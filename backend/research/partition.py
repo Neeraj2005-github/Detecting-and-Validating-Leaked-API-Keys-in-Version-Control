@@ -167,20 +167,27 @@ def verify_frozen_split(db, data, split_version):
     return dict(split)
 
 
-def require_training_ready(db, family, version, split_version):
+def require_training_ready(db, family, version, split_version, *, authorized_development=False):
     data = dataset(db, family, version)
     if family != "SG-Detection" or not data["checksum"] or data["purpose"] != "research":
         raise ResearchError("Training requires a research SG-Detection import")
     split = verify_frozen_split(db, data, split_version)
-    if split["algorithm"] == DEVELOPMENT_ALGORITHM:
+    is_development = split["algorithm"] == DEVELOPMENT_ALGORITHM
+    if is_development and not authorized_development:
         raise ResearchError("Development freeze recorded; RE-05 training authorization is pending")
+    if is_development and db.execute(
+        "SELECT 1 FROM split_members WHERE dataset_id=? AND split_version=? AND partition='test'",
+        (data["id"], split_version),
+    ).fetchone():
+        raise ResearchError("Development training cannot access a split containing acceptance rows")
     counted = {(row["partition"], row["label"]) for row in db.execute(
         """SELECT m.partition,a.label FROM split_members m JOIN annotations a
            ON (a.dataset_id,a.sample_id)=(m.dataset_id,m.sample_id)
            JOIN feature_vectors f ON (f.dataset_id,f.sample_id)=(m.dataset_id,m.sample_id)
            WHERE m.dataset_id=? AND m.split_version=?""", (data["id"], split_version)
     )}
-    if not all((part, label) in counted for part in PARTITIONS for label in COVERAGE[family]):
+    scope = DEVELOPMENT_PARTITIONS if is_development else PARTITIONS
+    if not all((part, label) in counted for part in scope for label in COVERAGE[family]):
         raise ResearchError("Missing labeled features in a required partition")
     return data, split
 

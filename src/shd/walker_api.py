@@ -4,6 +4,7 @@ import json
 import hashlib
 import logging
 import os
+import secrets
 import urllib.parse
 import tempfile
 import time
@@ -47,6 +48,7 @@ from backend.ml.dataset_kappa import evaluate_kappa
 from backend.ml.xgboost_rigour import run_rigour
 from backend.ml.shap_risk_scorer import score_findings
 from backend.ml.detector import detect_lines, ensure_model
+from backend.ml.hybrid import scan_lines as scan_development_lines
 from backend.detection.gitleaks_runner import run_gitleaks
 from backend.detection.normalizer import normalize
 from backend.scanner.history_walker import walk_history
@@ -141,6 +143,7 @@ class CP1ScanRequest(BaseModel):
     use_ai_filter: bool = True
     fast_scan: bool = False
     public_repo: bool = False
+    detection_policy: Literal["legacy", "re05-deterministic"] = "legacy"
 
 
 class CP1RotateRequest(BaseModel):
@@ -638,6 +641,8 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
         _set_stage_count(job_id, "preflight", 0)
 
         def scan_parallel() -> tuple[list[dict[str, object]], dict[str, object]]:
+            if request.detection_policy == "re05-deterministic":
+                return [], build_coverage(repository)
             scan_started = time.monotonic()
             _set_stage_substep(job_id, "scan", "gitleaks_subprocess", "running")
             _set_stage_substep(job_id, "scan", "coverage_walk", "running", active=False)
@@ -673,7 +678,8 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
 
         def parse() -> list[dict[str, object]]:
             if not os.environ.get("SHD_HMAC_KEY"):
-                os.environ["SHD_HMAC_KEY"] = hashlib.sha256(str(repository).encode("utf-8")).hexdigest()
+                os.environ["SHD_HMAC_KEY"] = (secrets.token_hex(32) if request.detection_policy == "re05-deterministic"
+                                              else hashlib.sha256(str(repository).encode("utf-8")).hexdigest())
             normalized = normalize(raw_findings)
             repo = git.Repo(str(repository))
             exposure_by_location = build_exposure_lifecycle(
@@ -720,7 +726,10 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
         parsed = _run_stage(job_id, "parse", parse, "gitleaks_report_parse")
         _set_stage_count(job_id, "parse", len(parsed))
 
-        if request.fast_scan:
+        if request.detection_policy == "re05-deterministic":
+            candidates = _run_stage(job_id, "filter", lambda: scan_development_lines(
+                walk_history(repository, reachable_only=True), key=os.environ["SHD_HMAC_KEY"]))
+        elif request.fast_scan:
             candidates = parsed
         else:
             def filter_candidates() -> list[DetectionCandidate]:
@@ -749,7 +758,7 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
 
         shap_report = (
             {"findings": [], "ndcg_at_5": 0.0, "ndcg_at_10": 0.0}
-            if request.fast_scan or not candidates
+            if request.fast_scan or not candidates or request.detection_policy == "re05-deterministic"
             else score_findings(candidates)
         )
         shap_by_key = {
@@ -857,7 +866,10 @@ def _run_cp1_scan_job(job_id: str, request: CP1ScanRequest) -> None:
                 "findings": findings,
                 "suppressed_findings": filtered,
                 "resolved_findings": resolved,
-                "rules_applied": ["Gitleaks default rules", "SecretGuard-owned project rules"],
+                "rules_applied": (["RE-05 bounded deterministic candidates and review"]
+                                  if request.detection_policy == "re05-deterministic" else
+                                  ["Gitleaks default rules", "SecretGuard-owned project rules"]),
+                "detection_policy": request.detection_policy,
                 "result_explanation": (
                     "No secrets detected." if not findings
                     else f"{len(findings)} secret finding{'s' if len(findings) != 1 else ''} found."
