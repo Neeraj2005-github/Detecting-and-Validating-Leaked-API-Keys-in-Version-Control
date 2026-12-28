@@ -139,6 +139,10 @@ def _build_parser() -> argparse.ArgumentParser:
     audit_parser = subparsers.add_parser("verify-audit", help="verify a hash-chained audit log")
     audit_parser.add_argument("--audit", required=True)
     audit_parser.add_argument("--expected-tail", help="require an independently recorded final entry hash")
+    workbench_parser = subparsers.add_parser("workbench-scan", help="run the operational P1 scanner on an allowlisted local repository")
+    workbench_parser.add_argument("repository", help="configured repository alias")
+    workbench_parser.add_argument("--current-only", action="store_true")
+    workbench_parser.add_argument("--out", help="write the sanitized result to a new file")
     campaign_parser = subparsers.add_parser("cp2", help="run the isolated rotation acceptance rehearsal")
     campaign_parser.add_argument("--trials", type=int, choices=range(1, 31), default=3, metavar="1-30")
     campaign_parser.add_argument("--out", help="write the redacted evidence JSON to this path")
@@ -150,6 +154,23 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.command == "workbench-scan":
+        from backend.services.workbench import WorkbenchError
+        from backend.services.workbench_scan import ScanRefused, scan_repository
+        from backend.workbench_api import settings
+
+        try:
+            service, _, _ = settings()
+            result = scan_repository(service.repositories[args.repository], key=service.identity_key,
+                                     repository=args.repository, temporary_root=service.data,
+                                     history=not args.current_only)
+            for finding in result["findings"]:
+                finding.pop("credential")
+            _write_json(args.out, result)
+            return 2 if result["status"] == "PARTIAL" else 0
+        except (WorkbenchError, ScanRefused, KeyError, OSError):
+            print("Workbench scan could not complete. Verify the configured repository and output path.", file=sys.stderr)
+            return 4
     if args.command == "research":
         from backend.research.cli import run
 

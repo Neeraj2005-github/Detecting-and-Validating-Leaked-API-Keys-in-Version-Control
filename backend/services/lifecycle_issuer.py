@@ -35,14 +35,17 @@ class ValidityResult:
 class LifecycleIssuer:
     """One isolated SQLite registry. Principals and source keys come from the local operator."""
 
-    def __init__(self, connection, grants, keys, *, budget_ms=50, clock_ns=perf_counter_ns):
-        self.registry = SyntheticCredentialRegistry(connection)
+    def __init__(self, connection, grants, keys, *, budget_ms=50, clock_ns=perf_counter_ns, initialize=True):
         self.db = connection
         self.grants = frozenset(grants)
         self.keys = keys
         self.clock_ns = clock_ns
         self.budget_ms = budget_ms
         self.db.execute(f"PRAGMA busy_timeout={min(max(int(budget_ms), 0), 250)}")
+        self.db.execute("PRAGMA foreign_keys=ON")
+        if not initialize:
+            return
+        self.registry = SyntheticCredentialRegistry(connection)
         self.db.executescript("""
             CREATE TABLE credential_terms (
                 id TEXT PRIMARY KEY REFERENCES credential(id), owner TEXT NOT NULL,

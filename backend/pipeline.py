@@ -1,14 +1,16 @@
 from __future__ import annotations
 
 import json
+import logging
 import shutil
 import tempfile
+import warnings
 from pathlib import Path
 
 import git
 import joblib
 import yaml
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.exceptions import InconsistentVersionWarning
 
 from backend.classification.classifier import classify
 from backend.detection.gitleaks_runner import run_gitleaks
@@ -19,6 +21,7 @@ from backend.ml_filter.features import FEATURE_COLUMNS
 MODEL_PATH = Path(__file__).resolve().parent / "ml_filter" / "model.pkl"
 GROUND_TRUTH = Path(__file__).resolve().parent.parent / "testdata" / "ground_truth.yaml"
 RAW_DEBUG = Path(__file__).resolve().parent.parent / "testdata" / "_raw_debug.yaml"
+LOGGER = logging.getLogger(__name__)
 
 
 def _load_raw_debug() -> list[dict]:
@@ -71,7 +74,12 @@ def run_pipeline(repo_path: str) -> list[dict]:
         findings = normalize(raw_findings)
 
         try:
-            model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", InconsistentVersionWarning)
+                model = joblib.load(MODEL_PATH) if MODEL_PATH.exists() else None
+        except InconsistentVersionWarning:
+            LOGGER.warning("Legacy estimator version is unsupported. Deterministic findings retained.")
+            model = None
         except Exception:
             model = None
         kept: list[dict] = []

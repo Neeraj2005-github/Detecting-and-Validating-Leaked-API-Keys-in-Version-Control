@@ -151,6 +151,11 @@ def _batched_added_lines(repo_path: str, *, reachable_only: bool = False) -> Ite
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         raise RuntimeError("Unable to walk repository history") from exc
 
+    yield from parse_added_lines(diff)
+
+
+def parse_added_lines(diff: str) -> Iterator[tuple[str, str, int, str]]:
+    """Decode the shared P1 patch format."""
     commit_sha = ""
     current_file = ""
     next_line = 0

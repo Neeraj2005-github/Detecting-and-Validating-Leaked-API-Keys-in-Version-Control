@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "chrome_pid_seen": true,
+  "browser_runtime_errors": 0,
+  "non_loopback_page_requests": 0,
+  "screenshots": 10,
+  "synthetic_marker_console_leaks": 0,
+  "workflow": [
+    "authorized connection",
+    "current only scan",
+    "reachable history scan",
+    "history only finding",
+    "active",
+    "issuer rotation",
+    "full remediation",
+    "withdrawal reopening",
+    "registered research"
+  ]
+}
