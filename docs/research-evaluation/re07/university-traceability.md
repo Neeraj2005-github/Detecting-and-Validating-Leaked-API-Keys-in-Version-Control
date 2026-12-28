@@ -21,7 +21,7 @@ Technical statuses describe observed controlled development behavior. Formal acc
 | AC-1 representative operation | HOLD. Controlled current, history-only and lifecycle evidence exists. Broader population coverage requires independent review. |
 | AC-2 failure and boundary operation | PASS for listed local cases. See the negative development tests and the preserved earlier acceptance mapping. |
 | AC-3 independent evidence | HOLD. Developer-visible fixtures do not establish independence. |
-| AC-4 frozen resource envelope | HOLD. Matched local workloads are measured. Review the target and hardware envelope before scoring. |
+| AC-4 frozen resource envelope | HOLD for university scoring. The packed synthetic 100-commit scanner satisfied the provisional five-second target in the paired experiment. The approved representative resource envelope remains pending. [Performance evidence](performance-report.md) |
 | NT-1 through NT-5 | PASS within the documented development checks. No formal NT approval is claimed. |
 | W-1 and W-2 | UNVERIFIED. No approved waiver instruments were supplied. |
 
@@ -35,8 +35,8 @@ The recovery record uses D1 through D7 for university deliverables, while the RE
 
 | Item | Current disposition |
 |---|---|
-| D-001 dependency audit defect / D1 charter | See the dependency audit record. Required guide approval and stakeholder ownership remain HOLD. |
-| D-002 distinct-path performance defect / D2 historical reference | Local controlled measurements include more than 100 distinct current paths. Historical reference and corrected local evidence are available. Resource gates remain HOLD. |
+| D-001 dependency audit defect / D1 charter | All 83 original Python advisories were classified. The isolated release audit has one residual Pillow advisory. Required guide approval and stakeholder ownership remain HOLD. [Dependency audit](dependency-audit.md) |
+| D-002 distinct-path performance defect / D2 historical reference | Local paired workloads preserve exact attribution with more than 100 distinct credential paths. The packed 100-commit case passed the provisional latency target. Formal resource gates remain HOLD. [Performance evidence](performance-report.md) |
 | D-003 / D3 isolated validity | PASS for the developer-visible issuer, explicit authorization and synthetic observations. |
 | D-004 / D4 complete prototype | PASS within the documented local workflow. External deployment is outside the evaluated scope. |
 | D-005 / D5 acceptance harness | HOLD. Development regression and machine-readable evidence exist. Independent custody and resource approvals remain open. |

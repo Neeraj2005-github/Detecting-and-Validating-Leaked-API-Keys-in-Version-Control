@@ -5,7 +5,6 @@ from __future__ import annotations
 import base64
 import binascii
 from dataclasses import asdict, dataclass
-from functools import lru_cache
 import hashlib
 import hmac
 import logging
@@ -31,7 +30,6 @@ PUBLIC_WORD = re.compile(r"(?:^|[_.-])(?:id|identifier|checksum|hash|digest|vers
 REFERENCE = re.compile(r"""\$\{|^\$\w|^%\w+%$|(?i:process\.env\.|system\.getenv|os\.environ)""")
 PLACEHOLDER = re.compile(r"^(?:changeme|replace_me|your[_-]|example(?:[-_]|$)|placeholder|not-set|reference_only)", re.I)
 TEXT_CONFIG = {".env", ".ini", ".conf", ".toml", ".json", ".yaml", ".yml", ".properties", ".cfg", ".txt"}
-REVIEW_KINDS = {"opaque_configuration", "encoded_configuration", "credential_assignment"}
 LINE_LIMIT = 8192
 BLOB_LIMIT = 1024 * 1024
 LOGGER = logging.getLogger(__name__)
@@ -44,26 +42,7 @@ class HybridFinding(detector.DetectionCandidate):
     legacy_rules_keep: bool = True
 
 
-@dataclass(frozen=True, slots=True)
-class P1Occurrence:
-    commit_sha: str
-    file_path: str
-    line_number: int
-    secret_type: str
-    fingerprint: str
-    decision: str
-
-
-def _configuration_path(path):
-    location = Path(path)
-    return location.suffix.lower() in TEXT_CONFIG or location.name == ".env"
-
-
 def assignment_candidate(text, path):
-    return _assignment_candidate(text, _configuration_path(path))
-
-
-def _assignment_candidate(text, configuration):
     match = ASSIGNMENT.match(text)
     if not match:
         return None
@@ -73,7 +52,7 @@ def _assignment_candidate(text, configuration):
         return None
     if SECRET_WORD.search(name) and len(token) >= 8:
         return "credential_assignment", token
-    if configuration and len(token) >= 18:
+    if (Path(path).suffix.lower() in TEXT_CONFIG or Path(path).name == ".env") and len(token) >= 18:
         # A neutral, opaque configuration literal is a review candidate.
         if detector.shannon_entropy(token) >= 3.35:
             return "opaque_configuration", token
@@ -81,13 +60,9 @@ def _assignment_candidate(text, configuration):
 
 
 def candidates(text, path):
-    return _candidates_for_surface(text, _configuration_path(path))
-
-
-def _candidates_for_surface(text, configuration):
     if "\0" in text or len(text) > LINE_LIMIT:
         return []
-    assignment = _assignment_candidate(text, configuration)
+    assignment = assignment_candidate(text, path)
     kinds = {}
     for kind, token, encoded in detector._candidates(text):
         # Canonicalization strips only source delimiters from recognized types.
@@ -167,7 +142,7 @@ def scan_lines(lines, *, policy=None, key=detector.FINGERPRINT_SALT, timings=Non
         stats["inference_seconds"] += perf_counter() - start
     findings = []
     for index, ((commit, path, line, fp), (row, kind, vector, encoded, rule_keep)) in enumerate(observations.items()):
-        review = kind in REVIEW_KINDS
+        review = kind in {"opaque_configuration", "encoded_configuration", "credential_assignment"}
         score = float(probabilities[index]) if probabilities is not None else 0.0
         inference = "deterministic" if probabilities is None else "scored"
         decision = ("review" if review else "retained") if probabilities is None else classify(score, policy[1])
@@ -180,39 +155,6 @@ def scan_lines(lines, *, policy=None, key=detector.FINGERPRINT_SALT, timings=Non
     if timings is not None:
         timings.update(stats)
     return findings
-
-
-def scan_p1_surfaces(surfaces, *, key, limit):
-    """Reuse P1 lexical detection within one scan, without computing research-only features."""
-    key_bytes = key.encode()
-
-    @lru_cache(maxsize=512)
-    def proposals(text, configuration):
-        return tuple((kind, hmac.new(key_bytes, token.encode(), "sha256").hexdigest())
-                     for kind, token, _ in _candidates_for_surface(text, configuration))
-
-    for lines, stats in surfaces:
-        found = {}
-        candidate_seconds = dedupe_seconds = 0.0
-        for row in lines:
-            path = row["file_path"]
-            start = perf_counter()
-            candidates_at_line = proposals(row["added_line"], _configuration_path(path))
-            candidate_seconds += perf_counter() - start
-            if not candidates_at_line:
-                continue
-            start = perf_counter()
-            for kind, fingerprint in candidates_at_line:
-                position = (row["commit_sha"], path, row["line_number"], fingerprint)
-                if position not in found:
-                    found[position] = P1Occurrence(*position[:3], kind, fingerprint,
-                                                   "review" if kind in REVIEW_KINDS else "retained")
-            if len(found) > limit:
-                raise OverflowError("candidate limit exceeded")
-            dedupe_seconds += perf_counter() - start
-        stats.update(candidate_seconds=candidate_seconds, dedupe_seconds=dedupe_seconds, extract_seconds=0.0,
-                     inference_seconds=0.0, cache_hits=proposals.cache_info().hits)
-        yield found.values()
 
 
 def head_lines(repository):

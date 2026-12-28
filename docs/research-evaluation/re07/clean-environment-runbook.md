@@ -4,13 +4,14 @@ The recorded setup uses Python 3.12.7, Node.js 24.8.0, npm 11.6.0, Git for Windo
 
 ```powershell
 py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install pip==26.2
+.venv\Scripts\python.exe -m pip install -r requirements.txt -c docs/research-evaluation/re07/python-workbench-win-py312.lock.txt
 Push-Location frontend
 npm.cmd ci
 Pop-Location
 ```
 
-The requirements file has minor-release ranges. Verify the actual installed versions against the release manifest when reproducing results. Use the retained package inventory and lockfile during review. The recorded isolated lab exercise starts with empty operational and issuer locations. A fresh download and install from public registries requires access to the required distribution artifacts.
+Use the Windows CPython 3.12 constraints for the verified serving environment. The isolated lab exercise starts with empty operational and issuer locations. A fresh install requires access to the locked distribution artifacts. The RE-05 model environment uses the separate [research model constraints](python-research-models-win-py312.lock.txt). The workbench does not use these frozen classifiers for operational decisions.
 
 ## Start the local workbench
 
@@ -37,6 +38,7 @@ Use separate generated workspaces for each demonstration. The `retire` action su
 ```powershell
 & $python -m src.shd.cli workbench-scan synthetic-demo --out <new-output.json>
 & $python -m pytest -q -p no:cacheprovider
+& $python -m scripts.re07_clean_smoke
 & $python -m scripts.re07_measure
 Push-Location frontend
 npm.cmd test
@@ -45,3 +47,7 @@ Pop-Location
 ```
 
 For browser automation invoke `node scripts/re07_browser.mjs <absolute-python.exe> <absolute-chromium.exe> <fresh-evidence-directory>`. It starts its own API, Vite server and browser profile. The verification path stores screenshots and test results under that new evidence directory.
+
+The retained scaling sweep uses 10 warm and 5 cold trials per arm and size. To repeat it, create a fresh versioned run directory. Copy `fixture-10`, `fixture-50`, `fixture-100`, `fixture-500`, `fixture-1000`, `fixture-commits.json`, `baseline_scanner.py` and `baseline_hybrid.py` from the directory containing the [original prepared environment](../../../runtime/experiments/v1/re07-scaling-20261228T060910879256Z-rv324c6i/environment.json). Run `python -m scripts.re07_scale benchmark <fresh-copy-of-prepared-run> --warm 10 --cold 5`. The retained [resume receipt](../../../runtime/experiments/v1/re07-scale-resumed-20261228T114449367611Z-0cifvh7a/resume-configuration.json) documents the provenance checks and the resumed portion of the original measurement.
+
+To check frozen development predictions in the matched environment, run `python -m scripts.re07_verify_models <new-replay.json> --reference`. If the matched interpreter has a different filesystem boundary, `--frozen-inputs <checksum-identical-copy-directory>` accepts copies of the approved development catalog, three model binaries and reference predictions.

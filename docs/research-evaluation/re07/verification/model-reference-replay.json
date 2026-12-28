@@ -1,0 +1,48 @@
+{
+  "models": [
+    {
+      "exactly_equal_probabilities": 1627,
+      "matched_decisions": 1750,
+      "max_absolute_probability_delta": 1.1102230246251565e-16,
+      "model": "M2",
+      "probability_tolerance": 1e-12,
+      "sha256": "55dea77d55607f000748c503910fcef8ee07f5989395d640f36c556e1a8ac466",
+      "status": "PASS"
+    },
+    {
+      "exactly_equal_probabilities": 1750,
+      "matched_decisions": 1750,
+      "max_absolute_probability_delta": 0.0,
+      "model": "M3",
+      "probability_tolerance": 1e-12,
+      "sha256": "cdaeaebe649bcc7552f9dd72d44d799264e6a63d5a6a4bafb714caed34d1ead4",
+      "status": "PASS"
+    },
+    {
+      "exactly_equal_probabilities": 1750,
+      "matched_decisions": 1750,
+      "max_absolute_probability_delta": 0.0,
+      "model": "M4",
+      "probability_tolerance": 1e-12,
+      "sha256": "9c4a2dcb31e1128d77de20485a8c31d727774b9d425915c632dc32449af88285",
+      "status": "PASS"
+    }
+  ],
+  "observed": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.0"
+  },
+  "reference": {
+    "dataset_sha256": "1fe9f7ba0f247aac60725a0f8639800e40fb48a9921e774493314b124618108d",
+    "predictions_sha256": "9f843cb1a0569155ff33ee736b8f642187dd099355a213eea0988b1b9bf01d1e",
+    "rows": 1750
+  },
+  "required_re05": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.0"
+  }
+}

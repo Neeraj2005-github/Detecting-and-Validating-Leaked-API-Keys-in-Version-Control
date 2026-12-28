@@ -13,7 +13,8 @@ from tempfile import TemporaryDirectory, TemporaryFile
 from threading import Timer
 from time import perf_counter
 
-from backend.ml.hybrid import BLOB_LIMIT, LINE_LIMIT, scan_p1_surfaces
+from backend.ml.hybrid import BLOB_LIMIT, LINE_LIMIT
+from backend.ml.workbench_p1 import scan_p1_surfaces
 from backend.scanner.history_walker import parse_added_lines
 
 DETECTOR = "re05-deterministic"

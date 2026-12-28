@@ -1,15 +1,17 @@
 # Dependency security audit
 
-The Windows development environment was audited with pip-audit 2.10.1, pip check, npm 11.6.0 and both npm lockfiles. Git and Gitleaks versions are recorded with the environment. The first registry attempt from the restricted context was blocked. The approved network-capable re-run received advisories from PyPI and npm.
+The installed development environment and the isolated release environment were audited with pip-audit 2.10.1 and `pip check`. npm 11.6.0 audited both lockfiles. The isolated Python install used the declared requirements and targeted version pins. The recorded lock files separate the serving environment from the matched RE-05 research environment.
 
-| Python distribution | Installed version | Advisory records | Distinct IDs | Published fixed version used for follow-up |
-|---|---:|---:|---:|---|
-| certifi | 2026.7.22 | 2 | 1 | 2026.10.19, following the supplier's bundled CA guidance |
-| filelock | 4.2.4 | 30 | 30 | 4.3.0, for development environment tooling |
-| Pillow | 12.3.0 | 43 | 43 | 13.0.0 |
-| pip | 24.2 | 12 | 6 | 26.2 for build tooling |
-| urllib3 | 2.7.0 | 3 | 3 | 2.8.0 |
+| Distribution | Earlier installed | Distinct IDs and severity | Dependency and exposure | Isolated result |
+|---|---:|---|---|---|
+| certifi | 2026.7.22 | 1 critical | Previously transitive via Requests. Bundled TLS trust for HTTPS tools. Now directly pinned to 2026.10.19. | Original ID absent in re-audit. |
+| filelock | 4.2.4 | 25 low, 5 moderate | Transitive development tool via virtualenv and python-discovery. | Absent from the isolated release dependency set. The earlier tooling environment was left intact. |
+| Pillow | 12.3.0 | 14 moderate, 24 high, 5 critical | Previously transitive via plotting and legacy reporting. Now directly pinned to 13.0.0. | Original IDs absent. The new scan reports one additional advisory. |
+| pip | 24.2 | 1 low, 5 moderate | Direct environment bootstrap tool outside application serving. | Isolated version 26.2. Original IDs absent. |
+| urllib3 | 2.7.0 | 1 moderate, 2 high | Previously transitive via Requests for HTTPS tooling. Now directly pinned to 2.8.0. | Original IDs absent. |
 
-The reported total is 90 advisory records with 83 distinct IDs across five installed distributions. The pip-audit output does not supply a normalized severity field. Use the advisory IDs in the raw report for individual severity adjudication. The package manager and the `virtualenv` locking dependency are environment tools. The loopback workbench's credential assessment uses in-process SQLite without provider traffic. Python plotting and legacy features have wider dependency surfaces and need the same release review. The root npm audit reported one high-severity transitive DOMPurify package through jsPDF. [Public DOMPurify advisory](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j)
+The earlier total was 90 advisory records with 83 distinct IDs. The severity crosswalk covers all 83 through OSV and includes dependency parents, installed versions, published fixes and sources. The isolated `pip check` passed. The re-audit returned one finding, Pillow CVE-2026-137940. Pillow rates the affected ImageMath operation low and Red Hat rates it moderate. SecretGuard's authorized repository scanner handles Git text and has no ImageMath processing route. The vendor identifies Pillow 13.1.0 as patched. The configured index did not return an installable Windows CPython 3.12 distribution for that version. Release scope remains the controlled local workbench. Applications that evaluate ImageMath against untrusted images require separate remediation. [83-ID severity crosswalk](verification/python-advisory-inventory.csv) · [Pillow advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) · [Red Hat rating](https://access.redhat.com/security/cve/cve-2026-137940) · [Raw isolated Python audit](../../../runtime/experiments/v1/re07-clean-python-final-20261228T114344134181Z-fgw6mdi_/runtime-audit.json)
+
+The root npm finding on transitive DOMPurify cleared after updating its lock to 3.5.2. The frontend Axios findings cleared with 1.22.0. The verified clean frontend install, five tests, production build, and re-audit all passed. These results remain the frontend evidence for this stabilization step. [DOMPurify advisory](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j) · [Frontend install and audit receipt](../../../runtime/experiments/v1/re07-npm-clean-verified-20261228T061629524201Z-0jg9spv6/result.json)
 
 [Installed package inventory](../../../runtime/experiments/v1/re07-dependencies-20261228T041420345592Z-9lx2rfxv/python-packages.json) · [Approved Python advisory output](../../../runtime/experiments/v1/re07-dependency-online-20261228T043022241916Z-q2hro_vu/pip-audit.log) · [Approved npm output](../../../runtime/experiments/v1/re07-dependency-online-20261228T043022241916Z-q2hro_vu/root-npm-audit.log)

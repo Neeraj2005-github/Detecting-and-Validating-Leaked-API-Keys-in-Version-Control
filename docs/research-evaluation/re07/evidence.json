@@ -1,0 +1,166 @@
+{
+  "backend": {
+    "deselected": 0,
+    "elapsed_seconds": 275.673,
+    "environment": "Isolated Windows CPython 3.12 release lock",
+    "errors": 0,
+    "failures": 0,
+    "junit": "runtime/experiments/v1/re07-backend-final-locked-20261228T140316097289Z-ay55p9pf/backend.xml",
+    "junit_sha256": "330ef3c88ea80a1e014b1098bf60474ae020c01da30a4a5607ac52f3075aada1",
+    "log": "runtime/experiments/v1/re07-backend-final-locked-20261228T140316097289Z-ay55p9pf/backend.log",
+    "log_sha256": "db4b0f06a62bc3b6ae7a319cc4a0d4a53da17e63a90402eb06db63ffc7b896c6",
+    "native_threads": 1,
+    "passed": 268,
+    "skipped": 0,
+    "status": "PASS",
+    "total": 268,
+    "warnings": 923
+  },
+  "browser": {
+    "browser_runtime_errors": 0,
+    "chrome_pid_seen": true,
+    "non_loopback_page_requests": 0,
+    "screenshots": 10,
+    "status": "PASS",
+    "synthetic_marker_console_leaks": 0,
+    "workflow": [
+      "authorized connection",
+      "current only scan",
+      "reachable history scan",
+      "history only finding",
+      "active",
+      "issuer rotation",
+      "full remediation",
+      "withdrawal reopening",
+      "registered research"
+    ]
+  },
+  "clean_startup_and_restart": {
+    "audit_rows_after_restart": 4,
+    "credential_scope": "synthetic local issuer",
+    "history_commits": 2,
+    "reopened_after_withdrawal": true,
+    "scan_found": 8,
+    "status": "PASS",
+    "synthetic_marker_leaks": 0,
+    "verified_after_migration": true
+  },
+  "formal_university_acceptance": "PENDING",
+  "front_end": {
+    "clean_install": "PASS",
+    "failures": 0,
+    "npm_audit": "PASS",
+    "production_build": "PASS",
+    "source": "runtime/experiments/v1/re07-npm-clean-verified-20261228T061629524201Z-0jg9spv6/result.json",
+    "tests_passed": 5
+  },
+  "independent_evaluation": "PENDING",
+  "integrity_check": {
+    "path": "runtime/experiments/v1/re07-final-frozen-preservation-20261228T135101497061Z-l3rpiqqy/final-integrity.json",
+    "sha256": "4f1f4071090df09216128c7fa0d98a00d854b06e1986d8086a754e5631dfde98"
+  },
+  "limitations": [
+    "Controlled synthetic issuer and local repositories",
+    "Performance qualified on the measured packed workloads",
+    "Remaining Pillow advisory in plotting dependency",
+    "Small P95 timing samples",
+    "Independent custody and scoring pending"
+  ],
+  "milestone": "RE-07",
+  "model_reference_replay": {
+    "models": [
+      {
+        "exactly_equal_probabilities": 1627,
+        "matched_decisions": 1750,
+        "max_absolute_probability_delta": 1.1102230246251565e-16,
+        "model": "M2",
+        "probability_tolerance": 1e-12,
+        "sha256": "55dea77d55607f000748c503910fcef8ee07f5989395d640f36c556e1a8ac466",
+        "status": "PASS"
+      },
+      {
+        "exactly_equal_probabilities": 1750,
+        "matched_decisions": 1750,
+        "max_absolute_probability_delta": 0.0,
+        "model": "M3",
+        "probability_tolerance": 1e-12,
+        "sha256": "cdaeaebe649bcc7552f9dd72d44d799264e6a63d5a6a4bafb714caed34d1ead4",
+        "status": "PASS"
+      },
+      {
+        "exactly_equal_probabilities": 1750,
+        "matched_decisions": 1750,
+        "max_absolute_probability_delta": 0.0,
+        "model": "M4",
+        "probability_tolerance": 1e-12,
+        "sha256": "9c4a2dcb31e1128d77de20485a8c31d727774b9d425915c632dc32449af88285",
+        "status": "PASS"
+      }
+    ],
+    "observed": {
+      "joblib": "1.5.3",
+      "numpy": "2.4.2",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.0"
+    },
+    "reference": {
+      "dataset_sha256": "1fe9f7ba0f247aac60725a0f8639800e40fb48a9921e774493314b124618108d",
+      "predictions_sha256": "9f843cb1a0569155ff33ee736b8f642187dd099355a213eea0988b1b9bf01d1e",
+      "rows": 1750
+    },
+    "required_re05": {
+      "joblib": "1.5.3",
+      "numpy": "2.4.2",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.0"
+    }
+  },
+  "performance": {
+    "attribution_equivalence": true,
+    "configuration": {
+      "path": "runtime/experiments/v1/re07-scale-resumed-20261228T114449367611Z-0cifvh7a/resume-configuration.json",
+      "sha256": "9981c862e3c7211eae0fe896c6895f681186da204180e1fcfcb6ed21e9bd605e"
+    },
+    "new_trials": 13,
+    "packed_100_commit_provisional_target": "PASS",
+    "raw_samples": {
+      "path": "runtime/experiments/v1/re07-scale-resumed-20261228T114449367611Z-0cifvh7a/paired-samples.jsonl",
+      "sha256": "20adaca872dcf85bd8f8a2507c63aab2b02b8673b4c550cf18409ad9672de95b"
+    },
+    "recovered_trials": 137,
+    "summary": {
+      "path": "runtime/experiments/v1/re07-scale-resumed-20261228T114449367611Z-0cifvh7a/paired-summary.json",
+      "sha256": "33d4bc3680585b2d2abbb090fb9db9198ad759ae37cfa252c5edfa7d15299567"
+    }
+  },
+  "preservation": {
+    "changes": [],
+    "re06_inventory_files": 374,
+    "total_files": 389
+  },
+  "security": {
+    "frontend_npm_residual": 0,
+    "initial_advisories_remaining_in_release_reaudit": 0,
+    "initial_severity": {
+      "critical": 6,
+      "high": 26,
+      "low": 26,
+      "moderate": 25
+    },
+    "python_audit_raw": "runtime/experiments/v1/re07-clean-python-final-20261228T114344134181Z-fgw6mdi_/runtime-audit.json",
+    "python_initial_advisory_records": 90,
+    "python_initial_distinct_advisories": 83,
+    "residual": [
+      {
+        "distribution": "Pillow",
+        "id": "CVE-2026-137940",
+        "installed": "13.0.0",
+        "release_disposition": "No compatible wheel available from the configured index; workbench has no untrusted ImageMath input path.",
+        "vendor_fixed_version": "13.1.0",
+        "vendor_severity": "low"
+      }
+    ],
+    "root_npm_residual": 0
+  },
+  "status": "LOCAL_RELEASE_CANDIDATE_READY_FOR_MANUAL_REVIEW"
+}

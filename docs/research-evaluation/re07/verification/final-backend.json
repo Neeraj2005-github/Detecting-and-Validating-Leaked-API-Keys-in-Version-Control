@@ -1,0 +1,17 @@
+﻿{
+    "status":  "PASS",
+    "total":  268,
+    "passed":  268,
+    "failures":  0,
+    "errors":  0,
+    "skipped":  0,
+    "deselected":  0,
+    "warnings":  923,
+    "elapsed_seconds":  275.673,
+    "environment":  "Isolated Windows CPython 3.12 release lock",
+    "native_threads":  1,
+    "log":  "runtime/experiments/v1/re07-backend-final-locked-20261228T140316097289Z-ay55p9pf/backend.log",
+    "junit":  "runtime/experiments/v1/re07-backend-final-locked-20261228T140316097289Z-ay55p9pf/backend.xml",
+    "log_sha256":  "db4b0f06a62bc3b6ae7a319cc4a0d4a53da17e63a90402eb06db63ffc7b896c6",
+    "junit_sha256":  "330ef3c88ea80a1e014b1098bf60474ae020c01da30a4a5607ac52f3075aada1"
+}

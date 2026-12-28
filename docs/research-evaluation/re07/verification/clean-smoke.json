@@ -1,0 +1,10 @@
+{
+  "audit_rows_after_restart": 4,
+  "credential_scope": "synthetic local issuer",
+  "history_commits": 2,
+  "reopened_after_withdrawal": true,
+  "scan_found": 8,
+  "status": "PASS",
+  "synthetic_marker_leaks": 0,
+  "verified_after_migration": true
+}
