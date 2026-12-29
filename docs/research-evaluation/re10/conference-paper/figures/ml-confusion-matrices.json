@@ -1,0 +1,98 @@
+[
+  {
+    "arm": "M1",
+    "count": 815,
+    "decision": "Alert",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M1",
+    "count": 81,
+    "decision": "Suppress",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M1",
+    "count": 921,
+    "decision": "Alert",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M1",
+    "count": 423,
+    "decision": "Suppress",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M2",
+    "count": 850,
+    "decision": "Alert",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M2",
+    "count": 46,
+    "decision": "Suppress",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M2",
+    "count": 1268,
+    "decision": "Alert",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M2",
+    "count": 76,
+    "decision": "Suppress",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M3",
+    "count": 787,
+    "decision": "Alert",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M3",
+    "count": 109,
+    "decision": "Suppress",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M3",
+    "count": 885,
+    "decision": "Alert",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M3",
+    "count": 459,
+    "decision": "Suppress",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M4",
+    "count": 731,
+    "decision": "Alert",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M4",
+    "count": 165,
+    "decision": "Suppress",
+    "expected": "Positive"
+  },
+  {
+    "arm": "M4",
+    "count": 855,
+    "decision": "Alert",
+    "expected": "Negative"
+  },
+  {
+    "arm": "M4",
+    "count": 489,
+    "decision": "Suppress",
+    "expected": "Negative"
+  }
+]

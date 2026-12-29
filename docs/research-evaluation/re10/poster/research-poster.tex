@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,xcolor,booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4mm}
+\graphicspath{{../conference-paper/figures/}}
+\definecolor{ink}{HTML}{14263B}
+\definecolor{accent}{HTML}{006C70}
+\definecolor{muted}{HTML}{425671}
+\newcommand{\head}[1]{\par\vspace{6mm}{\color{accent}\bfseries\fontsize{34}{39}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\captionline}[1]{{\color{muted}\fontsize{17}{22}\selectfont #1\par}}
+\begin{document}
+\color{ink}\sffamily\fontsize{28}{37}\selectfont
+{\color{accent}\bfseries\fontsize{30}{34}\selectfont SecretGuard\par}
+\vspace{5mm}
+{\bfseries\fontsize{62}{66}\selectfont Evidence-Gated Credential Lifecycle\par Reconciliation for Leaked API Keys\par}
+\vspace{6mm}
+{\fontsize{27}{33}\selectfont A controlled empirical study in version control\par}
+{\color{muted}\fontsize{21}{27}\selectfont Team B99 \quad CYBER-137 \quad KL University\par}
+\vspace{9mm}
+{\color{accent}\rule{\textwidth}{2.3pt}}
+\vspace{7mm}
+
+\begin{minipage}[t]{.477\textwidth}
+\head{Problem}
+Git records where an exposed credential was observed. Closure requires evidence about issuer status, successor identity, ownership and consumer migration. A file removal can leave the original credential active.
+
+\head{Method}
+EGLR resolves scoped, authenticated observations by source, revision and freshness. It requires declared history, an inactive original, a linked active successor with matching owner, migration and a bound receipt for rotation closure. A new evaluation that loses eligibility records a reopening.
+\begin{center}
+\includegraphics[width=.98\linewidth,height=140mm,keepaspectratio]{eglr-workflow.pdf}
+\end{center}
+\captionline{Work proceeds from scoped evidence to a local journal decision. The isolated issuer supplies synthetic assertions.}
+
+\head{Controlled design}
+The sealed same-team evaluation paired policies on shared delivered evidence prefixes. It used 320 original credentials across 16 families and 380 nested checkpoints. The initial closure outcomes use 220 incomplete, 60 complete and 40 inapplicable cases. The comparator, L3, is a minimal internal inactive-original and linked-active-successor policy.
+
+\head{Independent evaluation}
+The study uses authored cases and an isolated issuer. It does not establish provider-side consumer migration, externally anchored audit persistence, or independent production performance.
+
+\head{Evidence trail}
+\captionline{RE-08 sealed results, RE-09 raw-data replay and the corrected claims register accompany the academic submission package. Product overlap includes GitGuardian closure and reopening, GitHub issuer checks, and AWS/Vault credential management. See the conference manuscript for publisher references.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.477\textwidth}
+\head{Initial lifecycle outcomes}
+{\color{accent}\bfseries\fontsize{45}{48}\selectfont 0/220 vs. 106/220\par}
+EGLR versus L3 unsafe initial closures. Both accepted 60/60 complete cases. The difference was $-48.18$ percentage points, exploratory family-resampled 95\% interval $[-75.45,-20.91]$ across 11 incomplete-case families.
+
+\begin{center}
+\includegraphics[width=.98\linewidth,height=143mm,keepaspectratio]{lifecycle-unsafe.pdf}
+\end{center}
+\captionline{Closure rate among 220 applicable incomplete initial cases. The L4 bar is zero. L1 through L3 are internal policy references.}
+
+EGLR reopened 20/20 evaluated withdrawals from one authored family. That result is specific to the tested trigger and reevaluation.
+
+\head{Detection and learned suppression}
+P1 matched 56/56 historical coordinates versus Gitleaks 49/56. The seven extras were rename destinations. Both found the same 42 identities and all 21 history-only placements. P1 flagged 63/70 clean controls versus 7/70.\par
+Frozen RF reached 87.83\% recall against a 98\% floor and $F_1$ of 0.613 versus 0.619 for rules. More unissued lookalikes were flagged (505/581 vs. 472/581). The combined suppression hypothesis failed.
+
+\head{What the study supports}
+An explicit closure predicate can change decisions on controlled evidence. The post-hoc gate removals identify faults under designed cases. Zero observed unsafe closures is a finite count, while broader safety and review burden require independent evaluation.
+\end{minipage}
+
+\vspace{10mm}
+{\color{accent}\rule{\textwidth}{2pt}}
+\vspace{3mm}
+\captionline{Reproducibility \quad\
+The saved observations, decisions and journal produce the same headline counts on read-only replay. The supplementary package records checksums, configuration, resource conditions and how to repeat the analysis using authorized inputs.}
+\end{document}

@@ -1,0 +1,20 @@
+# Claims verification and author contribution
+
+The committed RE-09 correction register is the authority for manuscript claims. Verification compared tables, slides, poster and viva statements against that register, the original outputs, and the final reviewer calculation. No revised model, scanner experiment, or tuning was performed in RE-10. [Committed claims](../../re09/final-review/corrected-research-claims.md) · [Prior preservation and replay](../../re09/final-review/preservation-receipt.json)
+
+| Claim set | Values and scope checked against the evidence | Interpretation retained |
+|---|---|---|
+| F01–F06, lifecycle | 0/220 vs 106/220 unsafe initial closures, 60/60 correct per policy, 40 inapplicable. −48.18 pp with exploratory [−75.45, −20.91]. 20/20 withdrawal reopenings from one family. 380 nested checkpoints and V2 320/320 initial oracle matches, 200 decisive. | Same-team synthetic, 11 incomplete-case families, minimal internal L3. No zero-risk, noninferiority, live provider validity or generalized reopening conclusion. |
+| F07–F08, historical detection | P1 56/56, CP1 48/56 and Gitleaks 49/56. Seven P1-only locations are rename destinations relative to Gitleaks. Same 42 identities and all 21 history-only locations. Clean controls P1 63/70 versus Gitleaks 7/70. | Configured location attribution and finite control alarms. No additional unique credentials, commercial superiority or measured analyst burden. |
+| F09–F11, ML | RF 787/896 (87.83%) versus a 98% floor, RF F1 .613 vs rules .619. RF 505/581 lookalikes flagged vs 472/581. | Combined suppression hypothesis failed. P1 remained deterministic with review; M1 candidate rules and the P1 scanner have different roles. |
+| F12, components | Separate 112-subject, 128-checkpoint and 12-arm diagnostic. A0 0/88 unsafe and 40/40 complete. A8 suppresses a recorded transition flag only. | Post hoc. Gate effects can overlap; repetitions are not additional independent failures. |
+| F13, resources | Eight RE-08 history repositories and nested repeats. P1 first median .687 s and repeat .528 s. RE-07 packed 100-commit 0.831 s/1.204 s, earlier distinct paths 19.50 s. | Distinct local workloads, no provider or field SLA. |
+| F14–F18, excluded and pending | Recorded detector, classification and acceptance limitations appear in the paper, assessment report and oral materials. | No online submission, university acceptance, independent generalization or production readiness is asserted. |
+
+The mathematical closure and transition expressions were checked against the shipped collector, `_decide` branch conditions and journal update logic. L3 is compared on the same delivered prefix but omits key obligations and handling. Diagrams and captions represent audited evidence boundaries and distinguish an evaluated reopening from background notification. [EGLR implementation model](../../re09/final-review/final-contribution-statement.md) · [Lifecycle decision code](../../../../backend/services/lifecycle_evidence.py) · [Journal logic](../../../../backend/services/lifecycle_journal.py)
+
+## Author contribution statement for manual author approval
+
+The SecretGuard project team (Team B99, CYBER-137, KL University) is the verified project attribution. The work presented comprises project design, implementation and verification of the detection and lifecycle systems, controlled dataset construction and experiment execution, frozen analysis and preservation, and preparation of the academic artifacts for review. The project record does not verify named authors or assign these roles to individual members. The team must confirm its byline, affiliations, ordering, individual contributions and corresponding author before publication. No named author or contribution role has been inferred from repository accounts or a proposed independent custodian.
+
+OpenAI Codex provided AI-assisted drafting, evidence organization, layout and verification support. That assistance is expressly disclosed in both academic documents. It does not assign authorship or replace the team’s responsibility for final verification.

@@ -1,0 +1,412 @@
+{
+  "analysis_environment": {
+    "git": "git version 2.50.1.windows.1",
+    "logical_cpus": 12,
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+    "python": "3.12.7",
+    "ram_bytes": 16831815680,
+    "scikit-learn": "1.5.2"
+  },
+  "authoritative_claims": {
+    "path": "docs/research-evaluation/re09/final-review/corrected-research-claims.md",
+    "sha256": "e9336ef75cc825ee8bbf267ce1539b4b88745ddd19e38c02f460d4da1c60a124"
+  },
+  "authoritative_claims_revision": "d618cf05f9b327f994b06da775b95481484a2075",
+  "datasets_and_predictions": {
+    "development_partition_manifest": {
+      "path": "docs/research-evaluation/re04/frozen-development-partitions.json",
+      "sha256": "f869b3173e81a8391ce93daf6a9015af943af3cde8a415ed791cc6aa6ceaf88b"
+    },
+    "re08_raw_sha256": {
+      "candidate-adjudicated.json": "052dbdc2fd7cab9ca099ffa96af9b70779dc10044b2bfae26adc197090ada7ce",
+      "candidate-curves.json": "d0cad43787589305a2e6ff9d121a27a0c85594c2f4828d99257fa0cca7968d3e",
+      "candidate-inputs.json": "91f7326c291030fbb7a8aa97d370b1552a15c0786793b0438c34e0d4aeff9614",
+      "candidate-oracle.json": "06b883f6729b501d089b098489f9e0ba843a2d243fedf3c00e61a89fb2e924fa",
+      "configuration.json": "790e50be160f992b0681bc0d2cb03e8bc0abab70279599ce814761591daaf930",
+      "dataset-audit.json": "260983dee480a37ec8f5448f216b410c9db2c98df9b4b07bc866a1ef65f534ce",
+      "history-adjudicated.json": "d78403e0055aa795c698eb825cec64e463ea14c54eca01567ec5f9bca643c046",
+      "history-oracle.json": "c13311735860a217f862b2250bcc51c336c27297467fa88eb1b092c289e8b275",
+      "history-predictions.jsonl": "96723a796c3834532dc666e8e88dd1bc60c89dd109151ddba1477341a41cc49e",
+      "input-seal.json": "a9c482de9cd87f2b3fa3f13fc9f8a66c6817081845aa7224a5ac8cd215f8b430",
+      "isolated-issuer-timing.json": "7e0d750dd0d7f6e9f86e9aa42a8376188cdc2bb4704fc62dbaf7c19c6e269833",
+      "lifecycle-adjudicated.json": "8e9818947c15113d866c7858c764c6ff63c3d526900d2540c8ad2fa5e4c03f79",
+      "lifecycle-inputs.json": "f670a543dcd279fca55ae6617e1e12714e60dff0cf75bfa5326c92b4e2e7c1bf",
+      "lifecycle-journal-primary.sqlite3": "b48deedc6ac01e6825182cee7e978881d248f44a5ee3cc8a7d8d7bea2a8d6aea",
+      "lifecycle-journal-repeat.sqlite3": "cb4f10b239f059c3b7ced9536edcb37a7e9eeb68db00e6912a08cfcf153b3100",
+      "lifecycle-oracle.json": "760fabf49e0d890c526d1c50c93f3881f7e271d05f7ec83fbbc603a4e35ca09c",
+      "lifecycle-predictions-primary.json": "7dd491b231325e0524491ee9e7ff0f7bfb7b1a9a624fa5b50acf08120f10a83d",
+      "lifecycle-predictions-repeat.json": "85a915f25a65ef273de7d8103bbb7089a251f04171c8ac88208c487e5a7cb3b4",
+      "model-inference-config.json": "534e976b2a6e40901e66f63c217ca98f70e2a7f358d850ae734179b810631d93",
+      "model-predictions-repeat.json": "ffdc2d000fb0e655050d25e59ebb63a203309b768736a6e664c8e76a163a7fec",
+      "model-predictions.json": "c67adef3cb718e44fc8fa36c579a6be76494c562ae32b3eafcec0fd3845846b0",
+      "predict.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "predict.stdout": "27d5705af9bd91cf1dd7e1f6a20e914d11bbbfa7ebbac047d01f3f7e7819f34d",
+      "prediction-pid.txt": "b3feb9cfc428ec6a4223ce7fe711e5932a38914c891a92f33f0c32841919616f",
+      "prepare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prepare.stdout": "d6616bfb927539e80846a3874f3dde4e347298a0f1ce46284b72d2dba43f1f7b",
+      "repository-inputs.json": "8c0851a592106fd08b7ba45e186d167a9c20d9cecba2fc84765691a59cf8d9f9",
+      "results.json": "81b388397ee736730d3d47025473317219c639ce50a41e839e517e1582adf91e",
+      "scanner-timing-paired.json": "52d84ac5562f6beb5c287f706ec2a8ab30dce0745d62f535b65571cc87dd5c89",
+      "sealed-catalog.sqlite3": "9b4c476762912927cb128b32d20afe10ad27f4c0449b4e78650faa8cc370542e"
+    },
+    "re08_seal_sha256": {
+      "candidate-inputs.json": "91f7326c291030fbb7a8aa97d370b1552a15c0786793b0438c34e0d4aeff9614",
+      "candidate-oracle.json": "06b883f6729b501d089b098489f9e0ba843a2d243fedf3c00e61a89fb2e924fa",
+      "configuration.json": "790e50be160f992b0681bc0d2cb03e8bc0abab70279599ce814761591daaf930",
+      "dataset-audit.json": "260983dee480a37ec8f5448f216b410c9db2c98df9b4b07bc866a1ef65f534ce",
+      "history-oracle.json": "c13311735860a217f862b2250bcc51c336c27297467fa88eb1b092c289e8b275",
+      "lifecycle-inputs.json": "f670a543dcd279fca55ae6617e1e12714e60dff0cf75bfa5326c92b4e2e7c1bf",
+      "lifecycle-oracle.json": "760fabf49e0d890c526d1c50c93f3881f7e271d05f7ec83fbbc603a4e35ca09c",
+      "repository-inputs.json": "8c0851a592106fd08b7ba45e186d167a9c20d9cecba2fc84765691a59cf8d9f9",
+      "sealed-catalog.sqlite3": "9b4c476762912927cb128b32d20afe10ad27f4c0449b4e78650faa8cc370542e"
+    },
+    "re08_sealed_run": "runtime/experiments/v1/re08-holdout-20261228T195440563",
+    "re09_derived_run": "runtime/experiments/v1/re09-validation-20261229T040756236662Z-9rofzlyo",
+    "re09_derived_sha256": {
+      "ablation-configuration.json": "143c7be6975fb54793538cd2e609cef46af4ab60ce5fc31950a6a7d672c836f7",
+      "ablation-fixtures.json": "423865c24626dadd82d8e4076c3aa1bb9841414934cbd2b867363afaea4cf3d0",
+      "ablation-journal.sqlite3": "9f9ea3652a41988fde54249a5a43818c957c52ccebc1975f19e447e1b9f5b80a",
+      "ablation-predictions.json": "62bb06c4b09725bd7815588516931fb47302a6efb23d4610b00410202249e242",
+      "analysis-configuration.json": "24344feaa7189368d0fc5536730da2aa1835041b0d37e4fa5f2582b01abb0dd3",
+      "legacy-miss-diagnostics.json": "00e042e1eb72561a71e33944ecd929bad022b90128c8aa21e4d4c443cf61158a",
+      "preflight.json": "4dfb4f2a2034d2f4fd18b2a6ab19337f579c9e0d943136b3a6f5e7de2f41524e",
+      "recalculation/results.json": "81b388397ee736730d3d47025473317219c639ce50a41e839e517e1582adf91e",
+      "regressions.log": "1b66001052a9a76a838c594ae1872a1d0108809602d12d5d39fcb0d5aeb23fd4",
+      "regressions.xml": "a62d988b58902f4b4f68b7f238fc8d0b27168bf49abb59eddae27fe98df9572d",
+      "statistical-results.json": "83e3bac8bd6bb17cb0f9236a533fb8433fa465cd836d519e6ca14fb5fb638b96"
+    }
+  },
+  "dependency_locks": {
+    "python-research-models-win-py312.lock.txt": {
+      "path": "docs/research-evaluation/re07/python-research-models-win-py312.lock.txt",
+      "sha256": "134e8691b22d5bee17464e1ea07321ce884a0aa03abca4614ac490fe62ff0030"
+    },
+    "python-workbench-win-py312.lock.txt": {
+      "path": "docs/research-evaluation/re07/python-workbench-win-py312.lock.txt",
+      "sha256": "90131ba72a6babbedf74e3d09f15141f7957f177b79d92c0c42ee02052d92fb3"
+    }
+  },
+  "evaluation_configuration": {
+    "arm_scope": {
+      "path": "docs/research-evaluation/re08/baseline-configurations.md",
+      "sha256": "d552ff7c1e9adbd53c21cf7e7a1bce3cc5e2910bf9b918720d18cefc9f207875"
+    },
+    "dataset_versions": {
+      "SG-Detection": 4,
+      "SG-History": 4,
+      "SG-Lifecycle": 5
+    },
+    "eglr_policy": {
+      "clock_uncertainty_seconds": 0,
+      "freshness_seconds": 300,
+      "require_history": true,
+      "version": "eglr-v1"
+    },
+    "eglr_policy_sha256": "a0fa27bd4a3967ec5bf1d4bec13859d302f3d71da68e27ae8d823b18880f070e",
+    "generation_seed": 13708,
+    "paired_bootstrap_draws": 2000,
+    "paired_bootstrap_seed": 13704,
+    "pinned_tools": {
+      "B2": {
+        "available": true,
+        "sha256": "b3ef977b1b8b3f6921e16759e7cfbd91cf738c4f6aa13e676d8e0ed264103912",
+        "tool": "gitleaks",
+        "version": "8.18.4"
+      },
+      "B3": {
+        "available": true,
+        "sha256": "1315c0c536f1c94f12478991c9d54f225c432b45f69ef629c4ccf377993e21e4",
+        "tool": "detect-secrets",
+        "version": "1.5.0"
+      },
+      "B4": {
+        "available": false,
+        "reason": "No qualified offline executable and egress attestation",
+        "tool": "trufflehog"
+      }
+    },
+    "protocol": {
+      "path": "docs/research-evaluation/re08/evaluation-protocol.md",
+      "sha256": "8980113b872be49bff22d617d709e4723458787f5c1e60f5435f66f714f5482e"
+    }
+  },
+  "experiment_source_revisions": {
+    "re07_release": "35f6e45c9b4b0e5493088f86aa6b535d90897d9c",
+    "re08": "d553d67",
+    "re09": "f52b0fb"
+  },
+  "frozen_inference_environment": {
+    "joblib": "1.5.3",
+    "numpy": "2.4.2",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.4.0"
+  },
+  "limitations": {
+    "independent_evaluation": "pending",
+    "production_generalization": "unestablished",
+    "raw_values_in_publication_package": false,
+    "sensitive_external_benchmark_derivatives_in_package": false,
+    "university_acceptance": "hold"
+  },
+  "local_release_versions": {
+    "git": "git version 2.50.1.windows.1",
+    "gitleaks_baseline": "8.18.4",
+    "manifest_generator_python_environment": {
+      "CacheControl": "0.15.0",
+      "GitPython": "3.2.1",
+      "PyMySQL": "1.2.0",
+      "PyYAML": "6.0.3",
+      "Pygments": "2.21.0",
+      "SQLAlchemy": "2.0.53",
+      "annotated-doc": "0.0.5",
+      "annotated-types": "0.8.0",
+      "anyio": "4.15.1",
+      "boolean.py": "5.0",
+      "certifi": "2026.7.22",
+      "cffi": "2.1.1",
+      "cfgv": "3.5.0",
+      "charset-normalizer": "3.5.1",
+      "click": "8.5.0",
+      "cloudpickle": "3.1.2",
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "coverage": "7.16.1",
+      "cryptography": "50.0.1",
+      "cycler": "0.12.1",
+      "cyclonedx-python-lib": "11.12.0",
+      "defusedxml": "0.7.1",
+      "detect-secrets": "1.5.0",
+      "distlib": "0.4.4",
+      "fastapi": "0.135.1",
+      "filelock": "4.2.4",
+      "fonttools": "4.68.0",
+      "gitdb": "4.0.12",
+      "greenlet": "3.5.6",
+      "h11": "0.16.0",
+      "httpcore2": "2.13.0",
+      "httptools": "0.8.0",
+      "httpx2": "2.13.0",
+      "identify": "2.6.20",
+      "idna": "3.19",
+      "iniconfig": "2.3.0",
+      "joblib": "1.4.2",
+      "kiwisolver": "1.5.1",
+      "license-expression": "30.4.4",
+      "llvmlite": "0.50.0",
+      "markdown-it-py": "4.3.0",
+      "matplotlib": "3.9.4",
+      "mdurl": "0.1.2",
+      "msgpack": "1.2.4",
+      "nodeenv": "1.11.0",
+      "numba": "0.68.1",
+      "numpy": "1.26.4",
+      "packageurl-python": "0.17.6",
+      "packaging": "26.3",
+      "pandas": "2.2.3",
+      "pillow": "12.3.0",
+      "pip": "24.2",
+      "pip-requirements-parser": "32.0.1",
+      "pip_api": "0.0.35",
+      "pip_audit": "2.10.1",
+      "platformdirs": "4.14.0",
+      "pluggy": "1.6.0",
+      "pre-commit": "3.8.0",
+      "psutil": "6.1.1",
+      "py-serializable": "2.2.0",
+      "pycparser": "3.0",
+      "pydantic": "2.7.4",
+      "pydantic_core": "2.18.4",
+      "pyparsing": "3.3.3",
+      "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
+      "python-dateutil": "2.9.0.post0",
+      "python-discovery": "1.6.7",
+      "python-dotenv": "1.2.4",
+      "pytz": "2026.3.post1",
+      "reportlab": "5.0.1",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "shap": "0.46.0",
+      "six": "1.17.0",
+      "slicer": "0.0.8",
+      "smmap": "5.0.3",
+      "sortedcontainers": "2.4.0",
+      "starlette": "1.6.0",
+      "threadpoolctl": "3.7.0",
+      "tomli": "2.5.0",
+      "tomli_w": "1.2.0",
+      "tqdm": "4.70.1",
+      "truststore": "0.10.4",
+      "typing-inspection": "0.4.4",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.4",
+      "urllib3": "2.7.0",
+      "uvicorn": "0.53.0",
+      "virtualenv": "21.15.1",
+      "watchfiles": "1.2.0",
+      "websockets": "17.1",
+      "xgboost": "2.1.4"
+    },
+    "node": "v24.8.0",
+    "python": "3.12.7",
+    "sqlite": "3.45.3"
+  },
+  "models": {
+    "inference_input_manifest": {
+      "path": "runtime/experiments/v1/re08-holdout-20261228T195440563/model-inference-config.json",
+      "sha256": "534e976b2a6e40901e66f63c217ca98f70e2a7f358d850ae734179b810631d93"
+    },
+    "model_files": {
+      "M2": {
+        "frozen_threshold": 0.22147061809988655,
+        "path": "runtime/experiments/v1/re05-training-20261227T153034261361Z-peu99ib_/M2.joblib",
+        "sha256": "55dea77d55607f000748c503910fcef8ee07f5989395d640f36c556e1a8ac466"
+      },
+      "M3": {
+        "frozen_threshold": 0.20671121730573977,
+        "path": "runtime/experiments/v1/re05-training-20261227T153034261361Z-peu99ib_/M3.joblib",
+        "sha256": "cdaeaebe649bcc7552f9dd72d44d799264e6a63d5a6a4bafb714caed34d1ead4"
+      },
+      "M4": {
+        "frozen_threshold": 0.3407779037952423,
+        "path": "runtime/experiments/v1/re05-training-20261227T153034261361Z-peu99ib_/M4.joblib",
+        "sha256": "9c4a2dcb31e1128d77de20485a8c31d727774b9d425915c632dc32449af88285"
+      }
+    }
+  },
+  "phase": "RE-10",
+  "reproduction_commands": {
+    "re08": [
+      "python -m backend.research.re08 prepare <new-run-directory>",
+      "python -m backend.research.re08 predict <sealed-run>",
+      "<matched-model-python> -m scripts.re08_predict_models <sealed-run>/candidate-inputs.json <sealed-run>/model-inference-config.json <pinned-model-directory> <sealed-run>/model-predictions.json",
+      "Repeat matched inference to <sealed-run>/model-predictions-repeat.json",
+      "python -m backend.research.re08 summarize <sealed-run>",
+      "python -m scripts.re08_paper <sealed-run> <new-report-directory>"
+    ],
+    "re09": {
+      "legacy_cp1_miss_diagnostic": "python -m scripts.re09_probe_cp1 <fresh-re09-run-directory>",
+      "recalculate_and_ablate": "python -m backend.research.re09",
+      "regression": "python -m pytest -q -p no:cacheprovider tests/test_re09_analysis.py tests/test_re08_evaluation.py tests/test_re06_eglr.py --junitxml=<fresh-re09-run-directory>/regressions.xml",
+      "release_check": "python -m scripts.re07_release verify --commit 35f6e45c9b4b0e5493088f86aa6b535d90897d9c",
+      "render_vector_figures_and_tables": "python -m scripts.re09_publish <fresh-re09-run-directory> <new-publication-directory>"
+    }
+  },
+  "saved_data_verification": {
+    "changed_output_fields": [
+      "revision"
+    ],
+    "headline_metrics": {
+      "candidate": {
+        "m1_f1": 0.6193009118541033,
+        "m1_unissued_lookalikes_flagged": 472,
+        "rf_f1": 0.6129283489096573,
+        "rf_recall": 0.8783482142857143,
+        "rf_recall_floor": 0.98,
+        "rf_unissued_lookalikes_flagged": 505,
+        "unissued_lookalike_denominator": 581
+      },
+      "history": {
+        "clean_control_denominator": 70,
+        "cp1_tp": 48,
+        "extra_p1_rename_destinations": 7,
+        "gitleaks_clean_controls_flagged": 7,
+        "gitleaks_tp": 49,
+        "p1_and_gitleaks_history_only_hits_each": 21,
+        "p1_and_gitleaks_identity_hits_each": 42,
+        "p1_clean_controls_flagged": 63,
+        "p1_tp": 56,
+        "positive_denominator": 56
+      },
+      "lifecycle": {
+        "exploratory_family_resampled_95_percent_interval": [
+          -0.7545454545454545,
+          -0.20909090909090908
+        ],
+        "incomplete_case_families": 11,
+        "initial": {
+          "L3/complete": 60,
+          "L3/hold": 106,
+          "L3/not_applicable": 0,
+          "L4/complete": 60,
+          "L4/hold": 0,
+          "L4/not_applicable": 0,
+          "V1/exact": 280,
+          "V2/exact": 320,
+          "complete": 60,
+          "hold": 220,
+          "not_applicable": 40
+        },
+        "nested": {
+          "L3/complete": 100,
+          "L3/hold": 126,
+          "L3/not_applicable": 0,
+          "L4/complete": 100,
+          "L4/hold": 0,
+          "L4/not_applicable": 0,
+          "V1/exact": 320,
+          "V2/exact": 380,
+          "complete": 100,
+          "hold": 240,
+          "not_applicable": 40
+        },
+        "paired_bootstrap_draws": 2000,
+        "paired_bootstrap_seed": 13704,
+        "paired_effect": -0.4818181818181818,
+        "required_withdrawal_reopenings": 20,
+        "withdrawal_families": 1,
+        "withdrawal_reopenings": 20
+      }
+    },
+    "metric_and_integrity_fields_match": true,
+    "original": {
+      "path": "runtime/experiments/v1/re09-critical-review-20261229T043625419992Z-kjcgjeg2/review-crosscheck.json",
+      "sha256": "7a4e18d407fb97721eb4a6ab084e5c6d16e26922ea763be325be385c161d0b19"
+    },
+    "replay": {
+      "path": "runtime/experiments/v1/re10-readonly-replay-20261229/review-crosscheck.json",
+      "sha256": "af1405d44510279348f3f71e2eef5574a762391f68f3db6557ad36f829454dbc"
+    }
+  },
+  "schema_version": 1,
+  "scope": "Controlled same-team synthetic evaluation and previously frozen development references; no external data gathered or experiments repeated in RE-10.",
+  "scoring_and_figure_code_sha256": {
+    "backend/research/re08.py": "fa998ae74cb3a753d3304852af45822cf1cefd76d352fe9d07edd0e1bf1422f1",
+    "backend/research/re08_results.py": "acbc8d9ee501732c655191d0a3876e3a0e2c83bccca1416467fff6083831f483",
+    "backend/research/re09.py": "34058c7e8ac34a99493a954e00ff156a29e7a8a0d9109639f3307c0cde5284ef",
+    "backend/research/re09_ablation.py": "b1c190854173f8683a14d42f4b64edfe0ab3da8b955b03e0d8dbad20b96ea6c3",
+    "backend/services/lifecycle_evidence.py": "b8147063a4a0080504c1e7fd1c3a71d94461dad7302b0ea7e0ec78963a49f047",
+    "backend/services/lifecycle_journal.py": "d89af4b3b57447accd84fb1cfa889636f347d2b8a57cc6c7d987b38e23a2a4ff",
+    "scripts/re07_measure.py": "64209cd692f2812b2027ef0a33dbc1baf3f355999c9c41253db961bd2cb354fd",
+    "scripts/re07_release.py": "f9adf34918a21826240f3186d29ec5500f79dc0d252188dc4eb6eb55e0dd76cb",
+    "scripts/re08_predict_models.py": "0795f81acd18504f4e750c6a215c5d42eb9417fde12a356489d836e6c03dc44b",
+    "scripts/re09_publish.py": "d5943e54d704382ace916ce9be9a71e2cf4fa669c833d20bfc964389b6943176"
+  },
+  "source_manifests": {
+    "final_correction_preservation": {
+      "path": "docs/research-evaluation/re09/final-review/preservation-receipt.json",
+      "sha256": "9ba1793abc73f4b32014f2f161e950a356037888743234bd5abc615de80f62db"
+    },
+    "re07": {
+      "path": "docs/research-evaluation/re07/experimental-freeze-manifest.json",
+      "sha256": "177a60d592ed7ef2f32094f24a3dad1a041d2d5675ee87785ad6af8e68b52701"
+    },
+    "re08": {
+      "path": "docs/research-evaluation/re08/reproducibility-manifest.json",
+      "sha256": "7e5fc78936162cb021166504240cfe05b095f9879e3cff3629df5b6b42d6eed2"
+    },
+    "re09": {
+      "path": "docs/research-evaluation/re09/reproducibility-manifest.json",
+      "sha256": "9d82ee8184c122e901ca26904c838a92a48451db7294a55244c4bd4c59b8bb8f"
+    }
+  },
+  "verified_upstream_inventory": {
+    "changes": [],
+    "re06_inventory_files": 374,
+    "total_files": 389
+  }
+}

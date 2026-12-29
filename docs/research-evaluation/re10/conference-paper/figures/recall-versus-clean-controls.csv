@@ -1,0 +1,4 @@
+label,detected,positive,flagged_clean,clean,recall,alarm,annotation
+B1,48,56,7,70,0.8571428571428571,0.1,48/56
+B2,49,56,7,70,0.875,0.1,49/56
+P1,56,56,63,70,1.0,0.9,56/56

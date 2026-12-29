@@ -1,0 +1,32 @@
+[
+  {
+    "from": "No decision",
+    "meaning": "initial (false)",
+    "to": "Ineligible"
+  },
+  {
+    "from": "No decision",
+    "meaning": "initial (true)",
+    "to": "Eligible"
+  },
+  {
+    "from": "Ineligible",
+    "meaning": "recovered",
+    "to": "Eligible"
+  },
+  {
+    "from": "Eligible",
+    "meaning": "reopened",
+    "to": "Ineligible"
+  },
+  {
+    "from": "Ineligible",
+    "meaning": "output",
+    "to": "HOLD / BLOCKED /\nissuer verified"
+  },
+  {
+    "from": "Eligible",
+    "meaning": "output",
+    "to": "Remediation\nverified"
+  }
+]

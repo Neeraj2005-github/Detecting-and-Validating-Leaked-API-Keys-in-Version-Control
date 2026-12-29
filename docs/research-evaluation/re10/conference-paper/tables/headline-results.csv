@@ -1,0 +1,24 @@
+cohort,metric,arm,numerator,denominator,values_are_counts
+SG-History v4,occurrences,P1,56,56,yes
+SG-History v4,credential_identities,P1,42,42,yes
+SG-History v4,history_only_placements,P1,21,21,yes
+SG-History v4,clean_control_alarms,P1,63,70,yes
+SG-History v4,occurrences,B1,48,56,yes
+SG-History v4,credential_identities,B1,41,42,yes
+SG-History v4,history_only_placements,B1,20,21,yes
+SG-History v4,clean_control_alarms,B1,7,70,yes
+SG-History v4,occurrences,B2,49,56,yes
+SG-History v4,credential_identities,B2,42,42,yes
+SG-History v4,history_only_placements,B2,21,21,yes
+SG-History v4,clean_control_alarms,B2,7,70,yes
+SG-Detection v4,recall,M1,815,896,yes
+SG-Detection v4,unissued_lookalike_alarms,M1,472,581,yes
+SG-Detection v4,f1,M1,0.6193009118541033,,no
+SG-Detection v4,recall,M3,787,896,yes
+SG-Detection v4,unissued_lookalike_alarms,M3,505,581,yes
+SG-Detection v4,f1,M3,0.6129283489096573,,no
+SG-Lifecycle v5 initial,unsafe_closure,L3,106,220,yes
+SG-Lifecycle v5 initial,correct_acceptance,L3,60,60,yes
+SG-Lifecycle v5 initial,unsafe_closure,L4,0,220,yes
+SG-Lifecycle v5 initial,correct_acceptance,L4,60,60,yes
+SG-Lifecycle v5 withdrawal,required_reopenings,L4,20,20,yes

@@ -1,0 +1,270 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{times}
+\usepackage[hyphens]{url}
+\usepackage{graphicx,booktabs,array,hyperref}
+\hypersetup{hidelinks,pdftitle={SecretGuard Consolidated Capstone Report}}
+\graphicspath{{../conference-paper/figures/}}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\makeatletter
+\def\@makechapterhead#1{\vspace*{16pt}{\parindent\z@\raggedright\normalfont
+  \huge\bfseries \@chapapp\space\thechapter\par\vskip 9pt
+  \Huge #1\par\nobreak\vskip 25pt}}
+\def\@makeschapterhead#1{\vspace*{16pt}{\parindent\z@\raggedright\normalfont
+  \Huge\bfseries #1\par\nobreak\vskip 25pt}}
+\makeatother
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\chapterstar}[1]{\chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{19mm}
+{\Large KL University\par}
+\vspace{7mm}
+{\large CYBER-137 \quad Team B99\par}
+\vspace{27mm}
+{\Huge\bfseries SecretGuard\par}
+\vspace{5mm}
+{\LARGE Detecting and Validating Leaked API Keys in Version Control\par}
+\vspace{16mm}
+{\Large Consolidated CP1 and CP2 Capstone Report\par}
+\vspace{7mm}
+{\large University assessment draft for manual review\par}
+\vfill
+\begin{tabular}{@{}ll@{}}
+Student names and identifiers & \rule{73mm}{0.4pt} \\[6mm]
+Project guide & \rule{73mm}{0.4pt} \\[6mm]
+Programme and submission date & \rule{73mm}{0.4pt}
+\end{tabular}
+\vspace{16mm}
+\end{titlepage}
+
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\chapterstar{Certificate and declaration fields}
+The department's approved certificate and declaration text, verified roster and signatures must be entered before institutional submission. These fields are provided for manual completion.
+
+\vspace{15mm}
+\begin{tabular}{@{}ll@{}}
+Project guide signature & \rule{84mm}{0.4pt} \\[15mm]
+Student declaration and signatures & \rule{84mm}{0.4pt} \\[15mm]
+Date and institutional approval & \rule{84mm}{0.4pt}
+\end{tabular}
+
+\chapterstar{Acknowledgements}
+This report draws on the SecretGuard project records, the retained synthetic datasets, and the team’s review and corrections. The academic and product references acknowledge earlier work on exposure discovery, credential validity, rotation and remediation.
+
+OpenAI Codex assisted with drafting, editing, figure selection and organizing the report and presentation materials from frozen project records. The team must verify the final text and confirm individual contribution and institutional acknowledgements before submission.
+
+\chapterstar{Abstract}
+SecretGuard examines two parts of handling leaked API keys in Git. CP1 detects exposure in current tracked files and reachable version history, recording masked occurrence and credential identity evidence. CP2 evaluates an evidence-gated credential lifecycle reconciliation policy (EGLR) using an authorized isolated issuer and a persistent reconciliation journal. The sealed same-team synthetic lifecycle study compared EGLR with a minimal internal inactive-original and linked-active-successor policy. EGLR accepted 0/220 incomplete initial cases versus 106/220 for the comparator. Both accepted 60/60 complete initial cases. All 20 recorded required reopenings followed evaluated authorization withdrawals from one scenario family. The P1 scanner matched 56/56 historical occurrences versus 49/56 for Gitleaks. The additional seven coordinates came from rename destinations, and both configurations found the same 42 credential identities. P1 flagged 63/70 clean history controls versus 7/70 for Gitleaks. Frozen random forest suppression missed its prespecified recall floor. This report records the implementations, successful and missed provisional targets, applicable evidence, and remaining university acceptance conditions.
+
+\setcounter{tocdepth}{0}
+\tableofcontents
+\setcounter{tocdepth}{1}
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction and motivation}
+\section{Problem context}
+An API key that appears in a tracked source file may remain in reachable Git history after that file changes. Repository studies document the prevalence of stored credentials \cite{meli2019,yun2026}. Removing an exposed file can reduce visibility while leaving the corresponding credential active. An issuer may confirm that an original credential is inactive before the intended successor, owner, consumer migration or audit receipt has been verified. Disclosure research also separates file removal and revocation as evidence about remediation \cite{yadmani2025}.
+
+The capstone addresses detection and closure as different questions. CP1 asks where authored credentials are observable and which configured scanners report them. CP2 asks whether a credential incident satisfies a declared remediation policy at the time of evaluation. The local prototype explains these distinctions with separate exposure, validity and eligibility outputs.
+
+\section{Literature survey}
+SecretBench curates candidate examples and labels from repositories \cite{secretbench}. The ESEM detector survey shows that generic patterns and entropy choices make false alerts a meaningful comparison point \cite{reporting}. Meli and colleagues and the Secret Reviewer study address real repository exposure and history at different scales \cite{meli2019,yun2026}. Learned classifiers can improve ranking in particular feature and dataset settings \cite{soltaniani}. Their efficacy still depends on the deployment threshold, transfer conditions and candidate mixture.
+
+GitHub documents issuer-backed validity checks for supported secrets \cite{githubvalidity}. AWS documents staged version creation, setting, testing and promotion \cite{awsrotation}. Vault uses lease information for expiry and revocation \cite{vault}. GitGuardian documents automated incident closure following valid-to-invalid rechecks and regression reopening after new occurrences \cite{ggplaybooks,ggregression}. The capstone contribution is the specific combined closure condition and journaled reevaluation, evaluated against an internal comparator on shared evidence. Product documentation provides context for the design and does not benchmark those products against this workload.
+
+\section{Objectives and original scope}
+The engineering charter defines the Git history and protected-output problem and the CP2 requirements extend it to authorized isolated validity and remediation. Table~\ref{tab:obj} gives the consolidated objective scope. The fuller objective, KPI, acceptance and defect mapping is in the supplementary traceability matrix.
+
+\begin{table}[htbp]
+\centering
+\caption{Consolidated CP1 and CP2 objectives}
+\label{tab:obj}
+\begin{tabular}{@{}lp{.79\textwidth}@{}}
+\toprule Objective & Requirement and evaluation role \\ \midrule
+O1 (CP1) & Define eligible exposure and protect reported values while separating tracked HEAD from history. \\
+O2 (CP1) & Reproduce a historical baseline and detect reachable exposures within declared Git scope. \\
+O3 (CP2) & Assess scoped credential state through an isolated authorized issuer. \\
+O4 (CP2) & Verify applicable rotation or permanent remediation obligations and persist reevaluation of invalidated evidence. \\
+O5 & Retain versioned deliverables, reproduce evaluation evidence, and demonstrate the approval boundary for independent acceptance. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Requirements and design}
+\section{Functional requirements}
+\begin{enumerate}
+\item Report tracked HEAD and bounded reachable history as distinct scan surfaces, including eligible history-only placements and explicit coverage outcomes.
+\item Emit masked findings, safe identity metadata and versioned exports. Exclude unsupported surfaces and unauthorized input paths from claims about coverage.
+\item Expose issuer validity and keep nondecisive states distinct from confirmed inactivity. The states are ACTIVE, REVOKED, EXPIRED, INVALID, UNKNOWN, UNSUPPORTED and BLOCKED.
+\item Gate rotation on scoped evidence about original inactivity, linked and active successor, owner, migration, and a bound receipt with required history. Represent issuer-only verification separately from closure.
+\item Persist decisions and reevaluate cases with current evidence. Provide a trace that can explain rejection and reopening without exposing protected credential material.
+\end{enumerate}
+
+\section{Nonfunctional requirements}
+Bound repository scanning to supported refs, blobs and resource policies. Use explicit local authorization, fail closed on incomplete evidence or issuer loss, and protect secrets in the API, UI, logs and analysis. Preserve versions and inputs across evaluation stages. CP1's provisional evaluation targets are at least 0.90 historical occurrence recall, at least 0.80 precision and F1, and a clean-control rate at most 0.10. A provisional 100-commit target is below 5 s and 512 MiB. Provider-side effectiveness, field budgets and formal CP2 rubric interpretations require their own approval.
+
+\section{System architecture}
+The workbench connects approved local repository aliases to P1 and the EGLR evaluator. The scanner produces masked occurrence locations. It distinguishes positive coordinate matches from identity coverage and leaves unadjudicated results unresolved in research scoring. The API maintains the caller's operator or assessor privilege. Only allowed assessment paths obtain local issuer observations. Repository findings, research samples and decisions have different storage roles.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.84\textwidth]{system-architecture.pdf}
+\caption{Local detection, assessor workbench, issuer, journal and offline research scoring boundaries}
+\label{fig:arch}
+\end{figure}
+
+\section{Database design}
+Three data roles separate operational work from experimentation. The workbench's operations database keeps scan receipts, masked findings, case bindings and audit decisions. The lab issuer database models issuer observations and allows specific authorized local test actions. The separate research catalog retains dataset registration, partition membership, oracle records, scoring configurations and preserved prediction metadata. Research adjudication combines expected outcomes and saved predictions outside the workbench’s closure path.
+
+\begin{table}[htbp]
+\centering
+\caption{Data ownership and persistence}
+\begin{tabular}{@{}p{.25\textwidth}p{.71\textwidth}@{}}
+\toprule Storage & Data and boundary \\ \midrule
+Operational SQLite & Scan receipt and coverage summaries, masked findings, opaque identifiers, incident bindings and local evidence/decision journal. \\
+Isolated issuer SQLite & Test credential state, successor and ownership records, consumer observations and receipt facts under local authorization. \\
+Research catalog and sealed artifacts & Versions, grouped partitions, observations and separate adjudication labels, raw predictions, registered configurations and integrity manifests. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The journal uses a stable finding/incident identity, retains new scoped observations, and verifies request identity, previous state and predecessor digest before appending a new decision. Duplicate requests may return their previous decision. The root trust for the current journal tail is local. A separately controlled anchor would be needed to claim detection of privileged alteration across that boundary.
+
+\chapter{Implementation}
+\section{CP1 detection}
+Current scanning reads tracked HEAD. Historical scanning analyzes added lines from the supported reachable history under configured limits. Provider patterns and assignment or entropy cues produce review candidates. Data separation keeps commit, path and line occurrence evidence distinct from repository-scoped credential identity. P1 was retained as a deterministic scanner with review. The ML classifier was evaluated only as a frozen research comparison.
+
+\section{CP2 issuer and remediation}
+The authorized isolated issuer supplies original and successor observations. A subject consists of finding, original credential, owner scope, optional successor and mode. The collector validates source, kind, subject, policy, authenticity, revisions and effective/observed/received time. It evaluates observation freshness after selecting revisions. Contradictions or invalid evidence can veto closure. Git source removal is recorded as exposure evidence. It does not assert an issuer state.
+
+To close rotation, require an inactive original and a distinct linked active successor in the same incident scope, matching owner, confirmed migration and a bound audit receipt. When required, history must have been searched. Permanent revocation instead requires confirmed revocation and a no-migration-required declaration plus the bound receipt. It does not require an active successor. The workbench may report issuer rotation verification before consumer migration and receipt obligations are met. A case read or assessment can invoke reevaluation. Loss of eligibility on a new evaluation records a reopening.
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.72\textwidth]{eglr-workflow.pdf}
+\caption{EGLR observation resolution, decision and journaling workflow}
+\end{figure}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.72\textwidth]{eglr-state.pdf}
+\caption{Journal behavior at evaluated state changes. A valid duplicate request returns its earlier decision.}
+\end{figure}
+
+\section{Security and ethics}
+The verified workbench binds to loopback and restricts approved repository aliases. Use assessor capability only for authorized issuer observations. The isolated issuer, repositories and credential specimens are synthetic. Masked exports omit credentials, issuer proofs, source lines and provider tokens. Public references and restricted candidate benchmark descriptions do not authorize testing external secrets. Keep lab token and key files private and exclude them from presentations. The frozen dependency audit reports a scoped residual Pillow advisory and deployability needs separate qualification.
+
+\chapter{Experimental methodology}
+\section{Development and oracle separation}
+The RE-01 withdrawal records exclude earlier invalidated metrics. RE-04 to RE-07 development supported grouped partitions, frozen selection and controlled release verification. RE-08 sealed its same-team synthetic holdout before scoring. Exact overlap checks tested token, observation, feature-vector, normalized-template and normalized-shape cases against replayed development inputs. Ground-truth location coordinates, candidate labels and observable issuer expectations were stored separately from prediction inputs. Both arms of a comparison see the same eligible records. RE-09's ablations are post-hoc diagnostics on separately versioned examples.
+
+\begin{table}[htbp]
+\centering
+\caption{Datasets and analysis units}
+\begin{tabular}{@{}p{.25\textwidth}p{.71\textwidth}@{}}
+\toprule Population & Unit, scope and count \\ \midrule
+SG-History v4 & 56 repositories in eight topologies. 56 historical positive occurrences, 70 historical clean controls and a separate tracked HEAD surface. \\
+SG-Detection v4 & 2,240 candidate rows in 112 authored context and representation cells. 896 positives, 581 unissued lookalikes and 763 public identifiers. \\
+SG-Lifecycle v5 & 320 original credentials from 16 authored families and 380 total checkpoints. Pair policies on delivered evidence prefixes. \\
+RE-09 diagnostics & 112 separate synthetic subjects, 128 checkpoints and 12 ablation arms. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Comparators and metrics}
+Detection compares P1, frozen original CP1 and Gitleaks 8.18.4 \cite{gitleaks} using the pinned scopes. History for detect-secrets and both surfaces for TruffleHog are unsupported in the chosen harness. Report occurrence matches, repository-scoped identities and history-only coordinates separately. A clean-control rate divides flagged predeclared negatives by all eligible controls. Unmatched alerts outside the oracle are unresolved.
+
+Candidate M1 is a rules arm and M3 is frozen random forest. Precision divides true candidates by alerts. Recall divides detected positives by known positives. FDR divides false discoveries by all alerts, and $F_1$ balances precision and recall. The criterion requires lower FDR, at least 98\% recall and retention within two points of M1 recall.
+
+L3 is an internal minimal latest-delivered original-inactive and linked-active-successor policy. L4 is EGLR. An unsafe accept admits an incomplete case. Correct acceptance uses only complete cases. Inapplicable cases remain in exact validity but are excluded from both closure denominators. The primary analysis pairs original credential cases at initial checkpoints. Nested checkpoints and repeated timings are secondary. Whole-family pairing is retained in 2,000 bootstrap draws from 11 incomplete-case families and seed 13704. The 95\% percentile interval is exploratory.
+
+\chapter{Results and discussion}
+\section{CP1 evaluation}
+\begin{table}[htbp]
+\centering
+\caption{Historical scanner comparison on eligible labeled locations}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Measure & P1 & Frozen CP1 & Gitleaks \\ \midrule
+Matched historical occurrences & 56/56 & 48/56 & 49/56 \\
+Credential identities & 42/42 & 41/42 & 42/42 \\
+History-only placements & 21/21 & 20/21 & 21/21 \\
+Flagged clean controls & 63/70 & 7/70 & 7/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The seven extra P1 matches versus Gitleaks are rename destination coordinates. Both found every distinct scoped credential identity and every history-only placement. With the entire rename family removed both found 42/42 eligible occurrences. The headline recall exceeds the provisional 0.90 threshold on authored positives. Precision 56/119 (47.06\%), F1 of 0.640, and a 63/70 control alarm rate miss the provisional precision, F1 and FPR criteria. On current source all supported arms matched 28/28 authored positive placements. An analyst time estimate was not measured.
+
+\section{Candidate suppression}
+\begin{table}[htbp]
+\centering
+\caption{Frozen candidate classification at preserved operating points}
+\begin{tabular}{@{}lrr@{}}
+\toprule Measure & RF M3 & Rules M1 \\ \midrule
+Recall & 787/896 (87.83\%) & 815/896 (90.96\%) \\
+$F_1$ & 0.613 & 0.619 \\
+Lookalikes flagged & 505/581 & 472/581 \\
+Public identifiers flagged & 380/763 & 449/763 \\
+FDR & 885/1,672 & 921/1,736 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Random forest misses the 98\% floor and the paired 88.96\% boundary. Its smaller aggregate false-alert count arises from public identifiers while it flags more unissued lookalikes. There are 28 additional misses in total on positives. A $-0.12$ point FDR change with an exploratory interval spanning zero is insufficient to satisfy the combined condition. In development, suppression did not establish repository-level control FDR improvement. Deterministic P1 with review remained selected.
+
+\section{CP2 evaluation}
+Among 320 initial cases, 220 were incomplete, 60 complete and 40 inapplicable. EGLR accepted 0/220 incomplete cases and minimal L3 accepted 106/220. The paired difference is $-48.18$ percentage points with exploratory 95\% family-resampled interval $[-75.45,-20.91]$. The pair table has 106 L3-only acceptances, 114 joint holds and no EGLR-only acceptances among incomplete cases. Both policies accepted 60/60 complete cases. The earlier development comparator tied EGLR at 0/127 incomplete acceptances and 35/35 complete acceptances, under a different authored case mix.
+
+EGLR recorded 20/20 required reopenings in a single withdrawal family. It recorded 0/20 false reopenings in the neutral-update family and 20/20 migration recoveries. At 380 nested checkpoints there were 0/240 and 126/240 unsafe acceptances for EGLR and L3, and 100/100 complete acceptances for both. That later count uses repeated credential cases. In initial exact validity, V2 matched 320/320 authored states and V1 280/320. V2 had 200 decisive and 120 nondecisive outcomes.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.70\textwidth]{paired-effect-sizes.pdf}
+\caption{Exploratory paired effects. The primary unsafe endpoint resamples 11 authored incomplete-case families. Each contrast retains its own analysis unit.}
+\end{figure}
+
+\section{Ablation and measured resources}
+The diagnostic ablation shows that the intact A0 policy rejected all 88 incomplete and accepted all 40 complete checkpoints. Removing original inactivity or bound receipt produced 16 unsafe acceptances per removed gate in distinct designed patterns. Changing active-successor, linkage, ownership, migration, freshness, contradiction, authentication or searched-history gates each exposed specific sets of eight unsafe outcomes. Several changes affect related obligations. A8 suppresses the diagnostic transition flag with no change to eligibility. These are post-hoc diagnostics, with 112 subjects, 128 checkpoints and repeat timings across 12 arms.
+
+RE-07's packed 100-commit synthetic fixture had P1 medians of 0.831 s and 1.204 s in the cold-designated and warm conditions and sampled maxima of 88.0 and 99.8 MiB. This meets the provisional fixture resource targets. A different earlier 100-commit distinct-path run had a 19.50 s median and missed the latency target. The RE-08 history timing set used eight repositories, with 16 repeat observations per arm and uncontrolled OS cache. P1, frozen CP1 and Gitleaks measured first medians of 0.687 s, 0.976 s and 0.310 s. P1’s repeat median was 0.528 s. Across 380 lifecycle checkpoints the local median was 0.633 ms for reconciliation and 1.824 ms for journaled reconciliation.
+
+\chapter{KPI reconciliation and project outcomes}
+\begin{table}[htbp]
+\centering
+\caption{Controlled outcomes and remaining KPI gates}
+\begin{tabular}{@{}p{.17\textwidth}p{.39\textwidth}p{.38\textwidth}@{}}
+\toprule Item & Measured evidence & Remaining qualification \\ \midrule
+KPI-1 & P1 56/56 historical occurrences versus original CP1 48/56. & Occurrence target met under fixture scope. Approved historical rubric and independent coverage pending. \\
+KPI-2 & V2 320/320 authored exact validity states initially, 200 decisive. & Approved scoring and external state observation pending. \\
+KPI-3 & L4 60/60 complete initial cases and zero incorrect blocking. & Formal rotation rubric and real consumer workflow evidence pending. \\
+KPI-4 & L4 0/220 unsafe initial closures, compared with L3 106/220. & Controlled cohort met zero target. Independent unsafe-case mix and review pending. \\
+KPI-5 & Controlled boundary failures and scenario diagnostics exercised. & A comparable attack-path prevention rate is not verified. \\
+KPI-6 & P1 63/70 controls versus 7/70 for frozen CP1 and Gitleaks. & Provisional finite-control target missed. The official population and rubric remain open. \\
+\bottomrule
+\end{tabular}
+\end{table}
+Project outcomes include an implemented local scanner, masked evidence handling, synthetic issuer, closure predicate and SQLite journal with local authorization. They also include a preserved data and verification packet and the scientific report of unfavorable comparator results. Passing a local fixture and implementing a feature are distinct from meeting a research target or obtaining formal university acceptance. No weighted KPI score was estimated without an approved rubric. AC-1 through AC-4, NT-1 through NT-5, D-001 through D-007 and W-1/W-2 remain mapped with separate statuses in the supplementary matrix.
+
+\chapter{Threats to validity, conclusion and future scope}
+\section{Threats to validity}
+Internal validity depends on controlled fixture labels, manifests and frozen comparisons. Same-team generators still share scenario concepts and lexical cues. P1’s coverage difference is partly a configured diff behavior. The minimal L3 comparator bundles temporal normalization differences with missing substantive obligations.
+
+External validity is limited by synthetic inputs, one broad historical credential type, a local isolated issuer, restricted tool configurations and lack of independently held benchmark evidence. The 20 reopening observations are variants in one authorization-withdrawal family. Construct validity separates clean finite controls from operational FPR and local validity concordance from real provider diagnosis. Migration is an attested condition in the isolated environment. Conclusion validity requires keeping authored families and nested checkpoints visible. Equal observed acceptance does not establish noninferiority, and the observed zero unsafe decisions does not bound risk on future inputs.
+
+\section{Conclusion and future scope}
+The primary contribution is EGLR, an auditable multi-evidence closure predicate coupled with reevaluation. The controlled paired comparison observed fewer unsafe closure decisions than minimal L3 while retaining complete acceptance on the tested cases. CP1 showed additional rename attribution with a substantial clean-control alarm penalty. Frozen ML suppression failed. Future work should obtain an independently curated approved workload, use a common evidence front end across broader comparator policies, evaluate other invalidation families and authorized provider/consumer evidence, and directly measure review effort and detection precision.
+
+\appendix
+\chapter{Reproducibility instructions}
+Use the Windows Python 3.12 and Node environments recorded in RE-07, matching Git and the pinned Gitleaks baseline for experimental replay. The separate RE-05 model environment is required to rerun any inference. Load the saved scorer and dataset checksums in the companion experiment manifest. Follow the repository’s RE-07 clean-environment runbook to start the authorized loopback demo. RE-08 raw inputs and RE-09 outputs are versioned and should remain read-only. Use a new directory for scratch scoring and revalidate frozen hashes. The supplementary guide gives explicit commands, expected counts and record identifiers.
+
+\chapter{Demonstration and evidence handling}
+Open the authorized synthetic alias and select a history-only finding. Assess the active original, rotate the original with the local lab command, and show issuer rotation verification while migration and receipt are outstanding. Advance the lab migration step and reassess to show verified remediation. Withdraw authorization and reassess to demonstrate an evaluated reopening. Keep the credential specimens, auth capability tokens and config outside the recording. The assessment packet cites preserved source and evaluation results and requires verified student names and signatures before official submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../conference-paper/references}
+\end{document}

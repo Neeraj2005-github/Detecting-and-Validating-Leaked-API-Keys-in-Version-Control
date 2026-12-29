@@ -1,0 +1,243 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,graphicx,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\graphicspath{{figures/}}
+\newcommand{\EGLR}{\textsc{EGLR}}
+\newcommand{\Pone}{\textsc{P1}}
+\newcommand{\Lthree}{\textsc{L3}}
+\newcommand{\Lfour}{\textsc{L4}}
+\DeclareMathOperator{\Fact}{Fact}
+\DeclareMathOperator{\Valid}{Valid}
+\title{Evidence-Gated Credential Lifecycle Reconciliation for Leaked API Keys in Version Control: A Controlled Empirical Study}
+\author{\IEEEauthorblockN{SecretGuard project team (Team B99)}
+\IEEEauthorblockA{KL University, CYBER-137\\
+Conference-target-neutral draft for author review}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A repository scanner can identify a leaked credential and its historical locations, while remediation requires evidence about issuer status, replacement and dependent consumers. We present evidence-gated credential lifecycle reconciliation (EGLR), a closure policy that combines scoped observations and journals changes in eligibility at reevaluation. We compare EGLR with a minimal internal inactive-original and linked-active-successor policy on shared evidence prefixes from a sealed, same-team synthetic evaluation. Among 220 incomplete initial cases the policies accepted 0 and 106 respectively, a difference of $-48.18$ percentage points with an exploratory family-resampled 95\% interval of $[-75.45,-20.91]$. Both accepted 60 of 60 complete initial cases. EGLR reopened 20 of 20 evaluated withdrawals from one authored family. Secondary results expose higher scanner control alarm rates and a failed learned-suppression condition. The evidence supports a scoped, auditable closure decision on the controlled workloads and identifies which claims require independent evaluation.
+\end{abstract}
+\begin{IEEEkeywords}
+credential leaks, Git history, remediation verification, evidence reconciliation, synthetic evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Source code and configuration can expose credentials in current files and in reachable version history. Public-repository studies document this exposure \cite{meli2019,yun2026}. Removing a file or changing repository visibility can alter exposure without establishing that the issuer disabled the credential. Studies of disclosure outcomes also distinguish removal and revocation \cite{yadmani2025}. An inactive original credential can still leave open questions about which successor replaced it, whether the successor has the expected owner, and whether consumer migration was attested.
+
+We study closure as a decision over explicitly declared obligations. SecretGuard separates repository exposure from local issuer validity and from eligibility to close an incident. A new observation, an authorization withdrawal, or a later evaluation time can change the applicability of evidence. The system retains these decisions so a loss of eligibility can be recorded during reevaluation. EGLR contributes the implemented predicate, its journal behavior, and a reproducible controlled comparison evaluated on shared prefixes. We also report detector trade-offs, a negative result for learned suppression, and post-hoc gate removals that target distinct faults.
+
+The project protocol defines four questions. \emph{RQ1} asks how the pinned scanners trade historical occurrence coverage against finite negative-control alarms. \emph{RQ2} asks whether frozen random forest suppression lowers false discovery while satisfying the recall floor and the paired rules margin. \emph{RQ3}, the primary question, asks how EGLR changes unsafe initial closure, complete-case acceptance and evaluated transitions relative to a minimal lifecycle policy. \emph{RQ4} asks what the selected configurations cost to execute under the measured local conditions.
+
+\section{Related Work}
+Longitudinal Git studies document exposed credentials \cite{meli2019}. SecretBench provides tool-derived repository candidates with adjudicated labels \cite{secretbench}. Comparative reports demonstrate that rule and entropy choices produce different errors \cite{reporting}. The Secret Reviewer study connects present and historical exposure with observed provider validity in Hugging Face Spaces \cite{yun2026}. In our controlled Git experiment, Gitleaks is pinned to version 8.18.4 \cite{gitleaks}. Different Git diff semantics matter when a pure rename changes the path associated with an existing identity.
+
+Learned candidate classification has been evaluated with contextual and non-contextual features. Published results demonstrate differing effectiveness across feature sets and evaluation distributions \cite{soltaniani}. That work concerns classification. The EGLR policy consumes observations on remediation obligations after detection. Our negative candidate-suppression result is specific to the frozen classifiers, thresholds and authored candidates.
+
+Credential verification and automated remediation have established precedents. Table~\ref{tab:related} summarizes what the cited sources document. Product documentation establishes relevant capabilities but gives no performance measurements for our workload. The specific research question here is how a combined predicate and its journaled reevaluation behave against an internal policy on identical observed prefixes.
+
+\begin{table}[t]
+\caption{Documented capabilities relevant to closure}
+\label{tab:related}
+\centering\footnotesize
+\begin{tabular}{@{}p{.25\columnwidth}p{.70\columnwidth}@{}}
+\toprule Evidence & Documented capability or endpoint \\ \midrule
+GitHub \cite{githubvalidity} & Supported types can receive periodic issuer-backed validity checks. \\
+AWS \cite{awsrotation} & Managed rotation creates, sets, tests and promotes a pending version. \\
+Vault \cite{vault} & Lease-based expiration and revocation for covered credentials. \\
+GitGuardian \cite{ggplaybooks,ggregression} & Configured closure following valid-to-invalid rechecks and reopening on newly detected occurrences. \\
+Cloud disclosure \cite{yadmani2025} & Empirical observation of secret exposure and responsible-disclosure outcomes. \\
+EGLR & Explicit multi-evidence closure eligibility and journaled reevaluation on authored credential timelines. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Problem Formulation}
+An exposure $x=(r,u,h,p,\ell)$ identifies a repository $r$, scan surface $u$, commit $h$, path locator $p$ and line $\ell$. A credential identity is repository-scoped in the evaluation oracle and can occur at several exposure coordinates. Commit and path attribution identify where an occurrence was observed. A history-only placement has an identity absent from tracked HEAD in the oracle.
+
+A remediation incident is $i=(f,c,o,s,m)$, where $f$ identifies the finding, $c$ the original credential, $o$ the owner scope, $s$ the optional proposed successor and $m$ the mode. Observations carry a kind, value, source, event identity, revision, effective, observed and received times, policy digest and authenticator. A link fact asserts the original-successor relation. Ownership and migration facts are scoped assertions about the replacement and its owner or consumers. A receipt asserts a bound remediation record from an approved source. The verifier checks those assertions and their identities under the declared trust model.
+
+Validity has seven observed states: ACTIVE, REVOKED, EXPIRED, INVALID, UNKNOWN, UNSUPPORTED and BLOCKED. The last three are nondecisive. Denial of scope yields BLOCKED, while unsupported or withdrawn scope yields UNSUPPORTED. Otherwise interpreted validity $V$ is the resolved original observation or UNKNOWN if absent. Closure eligibility is a Boolean computed at a particular evaluation. Reopening is the recorded transition when a new evaluation finds a previously eligible case ineligible.
+
+\section{SecretGuard Method}
+\subsection{Scanner and issuer}
+Fig.~\ref{fig:architecture} shows the operational path and the separate research scoring path. The deterministic \Pone{} scanner reads tracked HEAD and reachable added lines under bounded Git traversal. Provider patterns and contextual assignment or entropy cues propose findings for review. It records masked locations and deterministic identity evidence, keeping raw credential material out of user-facing output. The learned arms score the same candidate vectors in the research harness. The selected operational policy remains deterministic with review. The authorized, isolated SQLite issuer and adapters supply validity and lifecycle evidence without contacting provider services.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.78\textwidth]{system-architecture.pdf}
+\caption{System architecture. The workbench links masked scanner findings to authorized local evidence and the reconciliation journal. Sealed research scoring is separate.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Resolution and decision}
+The collector de-duplicates exact events, verifies allowed source-kind-value combinations, checks subject, policy and authenticator, and requires effective $\le$ observed $\le$ received $\le$ evaluation time $t$. It resolves by highest revision within a kind and source before testing observation age. Equal-revision and cross-source disagreements can veto a decision. A subject mismatch on an otherwise recognized event is discarded under the unrelated-subject rule. Other rejected evidence can set a veto. Freshness requires $t-t_{obs}+\delta\le F$, with $F=300$ seconds and $\delta=0$ in the default policy. Resolved denials, withdrawals and unsupported scope facts persist beyond ordinary freshness until superseded.
+
+Let $G$ require no invalid-evidence or conflict veto and $H$ require searched history when the policy requires it. Let $\Fact(k,v,s)$ hold when the resolved observation of kind $k$ has value $v$ and replacement identity $s$. Write $O_s$ for the replacement owner in the resolved ownership fact. Rotation eligibility $E_r$ is
+\begin{align}
+E_r={}&G\land H\land V\in\{\mathrm{REVOKED,EXPIRED,INVALID}\}\notag\\
+ &\land(s\ne\emptyset\land s\ne c) \land(O_s=o)\notag\\
+ &\land\Fact(\mathrm{lineage,linked},s)\notag\\
+ &\land\Fact(\mathrm{ownership,match},s)\notag\\
+ &\land\Fact(\mathrm{replacementState,ACTIVE},s)\notag\\
+ &\land\Fact(\mathrm{migration,confirmed},s)\notag\\
+ &\land\Fact(\mathrm{receipt,bound},s).
+\end{align}
+The issuer-rotation verification tier ends before the migration and receipt terms. For permanent revocation the engine requires $G$, $H$, $V=\mathrm{REVOKED}$, a resolved no-migration-required fact, and a bound receipt matching $s$ as declared. The latter mode has no successor-activity term. The main RE-08 comparison used rotation cases. Current exposure is reported separately from these conditions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{eglr-workflow.pdf}
+\caption{Reconciliation workflow. The policy resolves a scoped evidence prefix and evaluates the applicable obligations before comparing eligibility.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Persistent journal}
+Figs.~\ref{fig:workflow} and~\ref{fig:state} show the workflow and journal states. The journal deduplicates observations and requests. Case reads or assessments can invoke workbench reevaluation. The trigger is an evaluated loss of eligibility. Wall-clock passage alone does not emit a reopening. The lab adapter reads one authorized issuer boundary and signs logical issuer, owner, consumer and audit assertions. Observation age can differ from the age of the underlying action. The workbench retains its chain tail locally, and independent anchoring would require separate retention.
+
+\begin{table}[t]
+\caption{Journal operation for a scoped evaluation}
+\label{tab:algo}
+\centering\footnotesize
+\begin{tabular}{@{}rp{.89\columnwidth}@{}}
+\toprule Step & Operation \\ \midrule
+1 & Begin savepoint. Verify prior chain and supplied tail. Check stable incident identity and nondecreasing time. \\
+2 & Add unique observations. Check retained observation digests. Derive request identity from scope, policy, clock and evidence. \\
+3 & Return the stored result for an admissible duplicate. Otherwise resolve the full prefix and apply closure eligibility. \\
+4 & Compare previous and current eligibility. Record initial, reopened, recovered or reevaluated status with predecessor digest. Release the savepoint, or roll back on failure. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{eglr-state.pdf}
+\caption{Eligibility state transitions. Loss of eligibility on reevaluation can append REOPENED. A repeated admissible identical request returns its earlier decision.}
+\label{fig:state}
+\end{figure}
+
+\section{Experimental Design}
+Data, predictions and scoring remain versioned and separate from operational storage. Development partitions group linked credentials or templates to limit leakage during selection. RE-08 is a sealed same-team synthetic holdout generated after development selection and before scoring. Overlap checks cover exact tokens, observations, feature vectors and documented normalization keys. Shared generators or concepts may still induce semantic overlap. Oracles are retained separately from observed candidate features, coordinates and issuer records. Independent real-world evaluation remains unavailable.
+
+\begin{table}[t]
+\caption{Sealed same-team synthetic evaluation units}
+\label{tab:cohorts}
+\centering\footnotesize
+\begin{tabular}{@{}p{.24\columnwidth}p{.71\columnwidth}@{}}
+\toprule Cohort & Cases, labels and pairing \\ \midrule
+SG-History & 56 repositories, eight topologies. History has 56 positive coordinate opportunities and 70 clean controls. Each supported scanner uses the same snapshot. \\
+SG-Detection & 2,240 candidates in 112 authored cells. There are 896 positives, 581 unissued lookalikes and 763 public identifiers. Each frozen arm receives the same candidates. \\
+SG-Lifecycle & 320 initial credentials across 16 authored families, with 380 total nested checkpoints. Each policy receives the same delivered event prefix. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only authored eligible coordinates form the history denominator. Repeated locations for the same identity count as separate occurrences. The control alarm rate uses predeclared negative coordinates rather than all Git lines. Unmatched alerts outside the oracle are unresolved. Native detect-secrets history is unsupported, and TruffleHog lacks an offline-qualified configuration in this harness. The ledger records 488 complete and 168 unsupported execution cells, including repeat timings.
+
+Candidate recall divides true positives by 896. False-positive rate divides false positives by 1,344 eligible negatives. False discovery rate (FDR) uses the arm-specific number of alerts, and $F_1$ is the harmonic mean of precision and recall. The prespecified RF criterion couples lower FDR with the 98\% recall floor and an M1-minus-two-point margin. Models and thresholds were frozen on development data.
+
+For lifecycle, applicable incomplete cases supply the unsafe-closure denominator, and complete cases supply the correct-acceptance denominator. Inapplicable cases stay in validity scoring. The minimal internal comparator \Lthree{} reads the latest delivered original status and requires an inactive original and a linked active successor. It omits EGLR's scope and temporal reconciliation and the ownership, migration and receipt obligations. Validity compares V1, the latest observation, and V2, EGLR's interpreted state. First checkpoints represent original credential cases, and later checkpoints are nested.
+
+For the primary difference we keep both arms together and bootstrap 11 whole incomplete-case families, 2,000 draws with seed 13704. We report the 2.5th and 97.5th percentiles as an exploratory family-resampled interval. It describes sensitivity to the weighting of authored families. Raw oracles and predictions, checksums, runtime ledgers and source versions are preserved. The companion package gives replay instructions for the saved-data calculation.
+
+\section{Results}
+\subsection{Lifecycle reconciliation (RQ3)}
+The 320 initial cases include 220 incomplete, 60 complete and 40 inapplicable to closure. Table~\ref{tab:safety} gives the paired incomplete-case decisions. The difference $(0-106)/220$ is $-48.18$ percentage points, with exploratory 95\% interval $[-75.45,-20.91]$ points (Fig.~\ref{fig:effects}). Leaving one family out gives $-53.00$ to $-43.00$ points. The 106 \Lthree{} closures include 20 each in owner mismatch, missing consumer, missing receipt, stale evidence and initial migration-recovery cases, and six cases with conflicting observations. The remaining five incomplete families contributed no unsafe acceptances. Both policies accepted 60/60 complete cases in three families. In the earlier, separate RE-06 development validation, they tied at 0/127 unsafe and 35/35 complete; the result therefore depends on which faults were exercised.
+
+\begin{table}[t]
+\caption{Paired initial decisions among 220 incomplete cases}
+\label{tab:safety}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule & EGLR accepts & EGLR holds \\ \midrule
+L3 accepts & 0 & 106 \\
+L3 holds & 0 & 114 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+EGLR journaled 20/20 reopenings on evaluated authorization withdrawals within one authored family. It recorded 0/20 false reopenings in a separate neutral-update family and 20/20 recoveries in the migration-recovery family. These are trigger-specific observations. Across all 380 nested checkpoints, EGLR and L3 accepted 0/240 and 126/240 incomplete decisions respectively, and both accepted 100/100 complete. For validity V2 matched 320/320 initial states and V1 matched 280/320. V2 yielded 200 decisive and 120 nondecisive initial outcomes. These are matches to the authored observational oracle.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{paired-effect-sizes.pdf}
+\caption{Paired diagnostic effects in percentage points. History (8 topologies), candidates (112 cells) and initial unsafe closure (11 incomplete-case families) use different units and exploratory intervals.}
+\label{fig:effects}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.47\textwidth]{lifecycle-unsafe.pdf}\hfill
+\includegraphics[width=.47\textwidth]{lifecycle-acceptance.pdf}
+\caption{Initial closure outcomes by internal policy. Left, unsafe acceptances among 220 incomplete cases. Right, correct acceptances among 60 complete cases. L4 is EGLR. L1 uses exposure removal, L2 uses apparent inactivity, and L3 requires an inactive original and linked active successor.}
+\label{fig:lifecycle}
+\end{figure*}
+
+\subsection{Historical detection (RQ1)}
+Table~\ref{tab:detection} gives the frozen comparisons. The seven additional P1 matches over Gitleaks were destinations of pure renames. Both found the same 42 identities and 21/21 history-only placements. Removing the rename family leaves 42/42 matched coordinates for both and 41/42 for frozen CP1, which missed one tag coordinate after filtering. P1's annotated-history precision was 56/119 (47.06\%) with $F_1=0.640$. The difference in clean-control alarm rates was 80 percentage points. These values show a coverage-attribution and review trade-off in this configuration.
+
+\begin{table}[t]
+\caption{Historical detection on authored opportunities}
+\label{tab:detection}
+\centering\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule Unit & P1 & B1 CP1 & B2 Gitleaks \\ \midrule
+Occurrences & 56/56 & 48/56 & 49/56 \\
+Credential identities & 42/42 & 41/42 & 42/42 \\
+History-only placements & 21/21 & 20/21 & 21/21 \\
+Flagged clean controls & 63/70 & 7/70 & 7/70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Frozen suppression (RQ2)}
+Table~\ref{tab:models} shows the RF recall of 87.83\% against the prespecified 98\% floor and the 88.96\% paired margin. Its FDR difference from deterministic M1 was $-0.12$ points with exploratory interval $[-2.47,2.34]$ points. Despite fewer false alerts in total, RF flagged more unissued lookalikes and missed 28 additional positives in aggregate. The lower aggregate number came from public identifiers. The combined hypothesis failed. Development had already retained deterministic P1 with review after no demonstrated finite-control false-discovery improvement at repository level from RF suppression. The holdout supplied no basis for promoting suppression.
+
+\begin{table}[t]
+\caption{Candidate results at frozen operating points}
+\label{tab:models}
+\centering\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule Metric & M3 RF & M1 rules \\ \midrule
+Positive hits & 787/896 & 815/896 \\
+$F_1$ & 0.613 & 0.619 \\
+Flagged lookalikes & 505/581 & 472/581 \\
+Flagged public identifiers & 380/763 & 449/763 \\
+False discoveries / alerts & 885/1,672 & 921/1,736 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Post-hoc ablation}
+The separate ablation uses 112 subjects, 128 checkpoints (88 incomplete and 40 complete) and 12 arms. A0 accepts 0/88 incomplete and 40/40 complete and agrees with the persistent journal across the diagnostic checkpoints. Removing original inactivity produced 16 unsafe decisions (eight active-original and eight withdrawal cases). Removing the receipt guard produced 16 (eight missing, eight stale). Turning off the freshness or conflict check separately exposed eight unsafe decisions in the corresponding constructed family. Removing successor activity, linkage, ownership, migration, authentication or searched-history checks each exposed eight cases under their fixtures. A8 suppresses the diagnostic reopening flag while retaining eligibility decisions. Effects overlap and illustrate gate behavior under constructed conditions.
+
+\subsection{Computational cost (RQ4)}
+RE-08 history timings used eight repositories, with one first observation and two repeats per repository and arm. P1 median wall time was 0.687 s first and 0.528 s repeated, versus 0.976 and 0.968 for CP1 and 0.310 and 0.282 for Gitleaks. Maximum sampled first-observation RSS was 288.8, 323.6 and 293.3 MiB respectively. The Gitleaks process was launched separately while the Python arms ran in-process. Cache state was uncontrolled. Across 380 checkpoints, median local reconciliation was 0.633 ms and journaled reconciliation 1.824 ms.
+
+RE-07 uses different development workloads. On the packed 100-commit synthetic fixture P1 median wall times were 0.831 s under the cold-designated condition and 1.204 s warm, with sampled maxima of 88.0 and 99.8 MiB. It met the provisional 5 s and 512 MiB targets there. The earlier distinct-path 100-commit workload measured a 19.50 s median and missed the time target. These workloads describe local resource behavior. Neither provides provider/network latency or an operator remediation SLA.
+
+\section{Discussion}
+Closure obligations help explain why an incident remains open even when a Git occurrence is removed or issuer-side rotation is verified. An engineering team could review which attested obligation is absent, stale or contradictory, subject to integrations that supply trustworthy observations. The measured L3 contrast bundles substantive obligations with temporal reconciliation, so it cannot isolate each contribution. The post-hoc ablation demonstrates some of these interactions. A follow-up could hold a common evidence front end fixed while varying closure policies.
+
+The seven rename destinations can matter for path-level reporting or remediation tracking. They add no recovered identity over Gitleaks in this cohort. P1's high finite control alarm rate could create review burden, but no analyst-time estimate was collected. Likewise, RF's ranking strength among learned models did not satisfy the fixed operating constraints. A different negative-role prevalence may change aggregate rates. These findings support keeping candidate review and lifecycle adjudication as separate decisions.
+
+\section{Threats to Validity}
+\emph{Internal.} Controlled fixtures, sealed inputs and replayable outputs improve traceability. Case construction also supplies the expected outcomes. Different diff semantics can explain coordinate-level gains, and L3 combines baseline policy and evidence-handling differences. Authored templates and token-role cues can remain despite exact overlap checks.
+
+\emph{External.} The holdout is same-team synthetic. The local isolated issuer does not observe production providers, rotating consumers or remediation response times. No independent benchmark was accessed. Reopening is measured in one withdrawal family, and unsupported history configurations limit scanner comparisons.
+
+\emph{Construct.} An authored clean coordinate is a negative control. It does not represent the entire corpus of non-secret lines. Concordance with authored validity is not live provider accuracy. Matching a scoped attestation establishes evidence consistency within the trust model. It does not establish actual fleet-wide migration or a separately anchored journal.
+
+\emph{Conclusion.} The initial effect conditions on 11 deliberately selected incomplete families, while complete-case results come from three. Checkpoints and timing repeats remain nested. The interval is exploratory and noninferiority was untested. Zero observed unsafe closures establishes the measured count. The study does not bound the underlying risk for new families or deployments.
+
+\section{Ethics and Security}
+The experiments use authorized synthetic credentials and repositories. No unauthorized third-party credential is authenticated. Reports use masked findings, opaque identities and data digests. Reproduction uses restricted local evidence where appropriate and the publications are cited without copying credential contents or restricted benchmark derivatives. The isolated issuer, workbench and research catalog maintain separate data roles. The archived earlier ineligible results remain excluded from manuscript claims.
+
+\section{Conclusion and Future Work}
+EGLR makes closure eligibility explicit and records eligibility changes at reevaluation. On the controlled synthetic data it prevented the 106 unsafe initial closures observed under minimal L3 while both policies accepted all 60 complete initial cases. Scientific follow-up needs independent custody and case design, matched observation handling across broader policies, additional reopening triggers, and authorized production-like consumer evidence. Detection precision, review costs and learned generalization require separate measurement before practical claims.
+
+\section*{Acknowledgment}
+OpenAI Codex assisted with drafting and organizing the manuscript text, figures and artifact documentation from the frozen project evidence. The project author team must verify the final text, named byline and contribution roles before external submission. This draft uses the documented institutional team designation.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
