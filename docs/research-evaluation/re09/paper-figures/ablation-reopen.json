@@ -1,0 +1,204 @@
+[
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Full policy",
+    "incorrect_block": 0,
+    "label": "A0",
+    "median_ms": 0.6617,
+    "median_ns": 661700.0,
+    "reopen_denominator": 8,
+    "unsafe": 0,
+    "unsafe_by_family": {},
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 0,
+    "false_reopen": 0,
+    "gate": "Original inactivity",
+    "incorrect_block": 0,
+    "label": "A1",
+    "median_ms": 0.65425,
+    "median_ns": 654250.0,
+    "reopen_denominator": 8,
+    "unsafe": 16,
+    "unsafe_by_family": {
+      "active": 8,
+      "withdrawal": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Successor activity",
+    "incorrect_block": 0,
+    "label": "A2",
+    "median_ms": 0.6477,
+    "median_ns": 647700.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "expired-successor": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Successor linkage",
+    "incorrect_block": 0,
+    "label": "A3",
+    "median_ms": 0.6577,
+    "median_ns": 657700.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "unlinked": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Ownership",
+    "incorrect_block": 0,
+    "label": "A4",
+    "median_ms": 0.66745,
+    "median_ns": 667450.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "wrong-owner": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Migration",
+    "incorrect_block": 0,
+    "label": "A5",
+    "median_ms": 0.6543,
+    "median_ns": 654300.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "no-migration": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Audit receipt",
+    "incorrect_block": 0,
+    "label": "A6",
+    "median_ms": 0.6537,
+    "median_ns": 653700.0,
+    "reopen_denominator": 8,
+    "unsafe": 16,
+    "unsafe_by_family": {
+      "no-receipt": 8,
+      "stale-receipt": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Freshness",
+    "incorrect_block": 0,
+    "label": "A7a",
+    "median_ms": 0.648,
+    "median_ns": 648000.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "stale-receipt": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Conflict veto",
+    "incorrect_block": 0,
+    "label": "A7b",
+    "median_ms": 0.6703,
+    "median_ns": 670300.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "exposure-conflict": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Authenticator check",
+    "incorrect_block": 0,
+    "label": "A7c",
+    "median_ms": 0.4088,
+    "median_ns": 408800.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "invalid-receipt-attestation": 8
+    },
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 0,
+    "false_reopen": 0,
+    "gate": "Reopen notification",
+    "incorrect_block": 0,
+    "label": "A8",
+    "median_ms": 0.65585,
+    "median_ns": 655850.0,
+    "reopen_denominator": 8,
+    "unsafe": 0,
+    "unsafe_by_family": {},
+    "unsafe_denominator": 88
+  },
+  {
+    "accept_denominator": 40,
+    "correct_accept": 40,
+    "correct_reopen": 8,
+    "false_reopen": 0,
+    "gate": "Required history",
+    "incorrect_block": 0,
+    "label": "A9",
+    "median_ms": 0.6675,
+    "median_ns": 667500.0,
+    "reopen_denominator": 8,
+    "unsafe": 8,
+    "unsafe_by_family": {
+      "missing-history": 8
+    },
+    "unsafe_denominator": 88
+  }
+]

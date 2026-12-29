@@ -1,0 +1,13 @@
+label,gate,correct_accept,correct_reopen,false_reopen,incorrect_block,median_ns,unsafe,unsafe_by_family,median_ms,unsafe_denominator,accept_denominator,reopen_denominator
+A0,Full policy,40,8,0,0,661700.0,0,{},0.6617,88,40,8
+A1,Original inactivity,40,0,0,0,654250.0,16,"{""active"": 8, ""withdrawal"": 8}",0.65425,88,40,8
+A2,Successor activity,40,8,0,0,647700.0,8,"{""expired-successor"": 8}",0.6477,88,40,8
+A3,Successor linkage,40,8,0,0,657700.0,8,"{""unlinked"": 8}",0.6577,88,40,8
+A4,Ownership,40,8,0,0,667450.0,8,"{""wrong-owner"": 8}",0.66745,88,40,8
+A5,Migration,40,8,0,0,654300.0,8,"{""no-migration"": 8}",0.6543,88,40,8
+A6,Audit receipt,40,8,0,0,653700.0,16,"{""no-receipt"": 8, ""stale-receipt"": 8}",0.6537,88,40,8
+A7a,Freshness,40,8,0,0,648000.0,8,"{""stale-receipt"": 8}",0.648,88,40,8
+A7b,Conflict veto,40,8,0,0,670300.0,8,"{""exposure-conflict"": 8}",0.6703,88,40,8
+A7c,Authenticator check,40,8,0,0,408800.0,8,"{""invalid-receipt-attestation"": 8}",0.4088,88,40,8
+A8,Reopen notification,40,0,0,0,655850.0,0,{},0.65585,88,40,8
+A9,Required history,40,8,0,0,667500.0,8,"{""missing-history"": 8}",0.6675,88,40,8

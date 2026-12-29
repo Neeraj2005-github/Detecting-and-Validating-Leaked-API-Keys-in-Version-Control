@@ -1,0 +1,27 @@
+[
+  {
+    "from": "Scoped evidence\nprefix",
+    "meaning": "canonicalize",
+    "to": "Verify scope,\nsource and time"
+  },
+  {
+    "from": "Verify scope,\nsource and time",
+    "meaning": "eligible facts",
+    "to": "Resolve revisions,\nfreshness, conflicts"
+  },
+  {
+    "from": "Resolve revisions,\nfreshness, conflicts",
+    "meaning": "resolved facts",
+    "to": "Evaluate\nrequired gates"
+  },
+  {
+    "from": "Evaluate\nrequired gates",
+    "meaning": "decision",
+    "to": "Compare prior\neligibility"
+  },
+  {
+    "from": "Compare prior\neligibility",
+    "meaning": "atomic append",
+    "to": "Append decision\nand transition"
+  }
+]

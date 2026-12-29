@@ -1,0 +1,392 @@
+[
+  {
+    "first": "entropy",
+    "second": "normalized_entropy",
+    "spearman": -0.32055553020260097
+  },
+  {
+    "first": "entropy",
+    "second": "token_length",
+    "spearman": 0.7792465602112695
+  },
+  {
+    "first": "entropy",
+    "second": "digit_ratio",
+    "spearman": -0.036487930569680076
+  },
+  {
+    "first": "entropy",
+    "second": "uppercase_ratio",
+    "spearman": -0.18619577511507976
+  },
+  {
+    "first": "entropy",
+    "second": "lowercase_ratio",
+    "spearman": 0.18962558657834738
+  },
+  {
+    "first": "entropy",
+    "second": "symbol_ratio",
+    "spearman": -0.1181007197299871
+  },
+  {
+    "first": "entropy",
+    "second": "transition_frequency",
+    "spearman": -0.10392591620330069
+  },
+  {
+    "first": "entropy",
+    "second": "positive_keyword_proximity",
+    "spearman": 0.009253309848954035
+  },
+  {
+    "first": "entropy",
+    "second": "file_path_risk_score",
+    "spearman": 0.0012982878356525406
+  },
+  {
+    "first": "entropy",
+    "second": "is_base64_encoded",
+    "spearman": -0.04010511362202522
+  },
+  {
+    "first": "entropy",
+    "second": "assignment_operator_present",
+    "spearman": 0.0918438186061538
+  },
+  {
+    "first": "entropy",
+    "second": "line_length",
+    "spearman": 0.7346049542348964
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "token_length",
+    "spearman": -0.7689954039773714
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "digit_ratio",
+    "spearman": 0.2755175443967916
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "uppercase_ratio",
+    "spearman": 0.1268465725484593
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "lowercase_ratio",
+    "spearman": -0.14377393238146316
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "symbol_ratio",
+    "spearman": 0.094385028173898
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "transition_frequency",
+    "spearman": 0.15913834877029434
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "positive_keyword_proximity",
+    "spearman": 0.016985862483354663
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "file_path_risk_score",
+    "spearman": 0.006466148613895106
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "is_base64_encoded",
+    "spearman": -0.479651843159455
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "assignment_operator_present",
+    "spearman": -0.14220082916611762
+  },
+  {
+    "first": "normalized_entropy",
+    "second": "line_length",
+    "spearman": -0.7561769713138348
+  },
+  {
+    "first": "token_length",
+    "second": "digit_ratio",
+    "spearman": -0.210182743272458
+  },
+  {
+    "first": "token_length",
+    "second": "uppercase_ratio",
+    "spearman": -0.16379002797139444
+  },
+  {
+    "first": "token_length",
+    "second": "lowercase_ratio",
+    "spearman": 0.1704569939444051
+  },
+  {
+    "first": "token_length",
+    "second": "symbol_ratio",
+    "spearman": -0.1705860690268967
+  },
+  {
+    "first": "token_length",
+    "second": "transition_frequency",
+    "spearman": -0.1371711710837261
+  },
+  {
+    "first": "token_length",
+    "second": "positive_keyword_proximity",
+    "spearman": -0.00017050769357223057
+  },
+  {
+    "first": "token_length",
+    "second": "file_path_risk_score",
+    "spearman": 0.0023135717260096516
+  },
+  {
+    "first": "token_length",
+    "second": "is_base64_encoded",
+    "spearman": 0.36731881939899513
+  },
+  {
+    "first": "token_length",
+    "second": "assignment_operator_present",
+    "spearman": 0.15230149761986808
+  },
+  {
+    "first": "token_length",
+    "second": "line_length",
+    "spearman": 0.9493858028135999
+  },
+  {
+    "first": "digit_ratio",
+    "second": "uppercase_ratio",
+    "spearman": -0.06888686247594403
+  },
+  {
+    "first": "digit_ratio",
+    "second": "lowercase_ratio",
+    "spearman": -0.3401906436493061
+  },
+  {
+    "first": "digit_ratio",
+    "second": "symbol_ratio",
+    "spearman": -0.10007262676925242
+  },
+  {
+    "first": "digit_ratio",
+    "second": "transition_frequency",
+    "spearman": 0.0338589393162606
+  },
+  {
+    "first": "digit_ratio",
+    "second": "positive_keyword_proximity",
+    "spearman": 0.013426677189948385
+  },
+  {
+    "first": "digit_ratio",
+    "second": "file_path_risk_score",
+    "spearman": -0.019806669328185283
+  },
+  {
+    "first": "digit_ratio",
+    "second": "is_base64_encoded",
+    "spearman": -0.19497049374960881
+  },
+  {
+    "first": "digit_ratio",
+    "second": "assignment_operator_present",
+    "spearman": -0.09737609108928384
+  },
+  {
+    "first": "digit_ratio",
+    "second": "line_length",
+    "spearman": -0.20975876348648487
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "lowercase_ratio",
+    "spearman": -0.8677320278541375
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "symbol_ratio",
+    "spearman": -0.5935191118342629
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "transition_frequency",
+    "spearman": 0.14034946301639636
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "positive_keyword_proximity",
+    "spearman": 0.024404339548648846
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "file_path_risk_score",
+    "spearman": 0.005335785229055453
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "is_base64_encoded",
+    "spearman": 0.4787548955903367
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "assignment_operator_present",
+    "spearman": -0.09652402030389222
+  },
+  {
+    "first": "uppercase_ratio",
+    "second": "line_length",
+    "spearman": -0.15843529084167224
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "symbol_ratio",
+    "spearman": 0.513944134538118
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "transition_frequency",
+    "spearman": -0.14250847319959065
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "positive_keyword_proximity",
+    "spearman": -0.016310475727898135
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "file_path_risk_score",
+    "spearman": 0.001776397786319829
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "is_base64_encoded",
+    "spearman": -0.46552753466067653
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "assignment_operator_present",
+    "spearman": 0.09609404801517381
+  },
+  {
+    "first": "lowercase_ratio",
+    "second": "line_length",
+    "spearman": 0.16237488292685265
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "transition_frequency",
+    "spearman": -0.1440595585497484
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "positive_keyword_proximity",
+    "spearman": -0.024531658202515537
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "file_path_risk_score",
+    "spearman": -0.0020519048099327678
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "is_base64_encoded",
+    "spearman": -0.48443160865022056
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "assignment_operator_present",
+    "spearman": 0.12303136867485724
+  },
+  {
+    "first": "symbol_ratio",
+    "second": "line_length",
+    "spearman": -0.1278571505023846
+  },
+  {
+    "first": "transition_frequency",
+    "second": "positive_keyword_proximity",
+    "spearman": 0.025976740750204105
+  },
+  {
+    "first": "transition_frequency",
+    "second": "file_path_risk_score",
+    "spearman": -0.0013876366403919214
+  },
+  {
+    "first": "transition_frequency",
+    "second": "is_base64_encoded",
+    "spearman": 0.117176736284606
+  },
+  {
+    "first": "transition_frequency",
+    "second": "assignment_operator_present",
+    "spearman": -0.03054593372091709
+  },
+  {
+    "first": "transition_frequency",
+    "second": "line_length",
+    "spearman": -0.14608492308278342
+  },
+  {
+    "first": "positive_keyword_proximity",
+    "second": "file_path_risk_score",
+    "spearman": 0.0031324599995620223
+  },
+  {
+    "first": "positive_keyword_proximity",
+    "second": "is_base64_encoded",
+    "spearman": -0.016558436167787214
+  },
+  {
+    "first": "positive_keyword_proximity",
+    "second": "assignment_operator_present",
+    "spearman": 0.00026796865758661395
+  },
+  {
+    "first": "positive_keyword_proximity",
+    "second": "line_length",
+    "spearman": -0.03308112079540385
+  },
+  {
+    "first": "file_path_risk_score",
+    "second": "is_base64_encoded",
+    "spearman": 0.0052768113233607914
+  },
+  {
+    "first": "file_path_risk_score",
+    "second": "assignment_operator_present",
+    "spearman": 0.40514589502213644
+  },
+  {
+    "first": "file_path_risk_score",
+    "second": "line_length",
+    "spearman": -0.037662737098406285
+  },
+  {
+    "first": "is_base64_encoded",
+    "second": "assignment_operator_present",
+    "spearman": 0.0495089252792491
+  },
+  {
+    "first": "is_base64_encoded",
+    "second": "line_length",
+    "spearman": 0.3696808164347824
+  },
+  {
+    "first": "assignment_operator_present",
+    "second": "line_length",
+    "spearman": 0.12036604771287761
+  }
+]

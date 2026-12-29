@@ -1,0 +1,9 @@
+from,to,meaning
+No decision,Ineligible,initial (false)
+No decision,Eligible,initial (true)
+Ineligible,Eligible,recovered
+Eligible,Ineligible,reopened
+Ineligible,"HOLD / BLOCKED /
+issuer verified",output
+Eligible,"Remediation
+verified",output

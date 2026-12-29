@@ -1,0 +1,23 @@
+[
+  {
+    "label": "baseline_ns",
+    "median_ms": 0.0067,
+    "n": 380,
+    "p95_ms": 0.0174,
+    "scope": "baseline_ns"
+  },
+  {
+    "label": "eglr_ns",
+    "median_ms": 0.6328,
+    "n": 380,
+    "p95_ms": 1.4665500000000002,
+    "scope": "eglr_ns"
+  },
+  {
+    "label": "journal_ns",
+    "median_ms": 1.8235,
+    "n": 380,
+    "p95_ms": 4.2542,
+    "scope": "journal_ns"
+  }
+]

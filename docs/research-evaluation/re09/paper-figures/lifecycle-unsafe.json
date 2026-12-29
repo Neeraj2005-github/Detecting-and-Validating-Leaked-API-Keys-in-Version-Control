@@ -1,0 +1,30 @@
+[
+  {
+    "annotation": "220/220",
+    "count": 220,
+    "denominator": 220,
+    "label": "L1",
+    "rate": 1.0
+  },
+  {
+    "annotation": "146/220",
+    "count": 146,
+    "denominator": 220,
+    "label": "L2",
+    "rate": 0.6636363636363637
+  },
+  {
+    "annotation": "106/220",
+    "count": 106,
+    "denominator": 220,
+    "label": "L3",
+    "rate": 0.4818181818181818
+  },
+  {
+    "annotation": "0/220",
+    "count": 0,
+    "denominator": 220,
+    "label": "L4",
+    "rate": 0.0
+  }
+]

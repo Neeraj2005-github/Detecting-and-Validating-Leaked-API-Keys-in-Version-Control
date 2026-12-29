@@ -1,0 +1,33 @@
+# RE-09 scientific validation
+
+Technical analysis is complete. Independent validation and university acceptance remain on HOLD. RE-08 is committed at `d553d6794e5d12d4268eb36eba4dab902c7d88d8`. The sealed scoring regenerated every reported aggregate and the full results object matched exactly. The preservation check covered 389 upstream artifacts, the 246-file RE-07 freeze, and the RE-08 raw evidence, seal, sources, and paper assets. Earlier withdrawn CP1 ML evidence remains excluded. [Reproducibility manifest](reproducibility-manifest.json) · [CP1 withdrawal](../re01/ml-withdrawal.md)
+
+## Research questions
+
+| Question and frozen hypothesis | Unit, sample and reference | Principal and secondary results | Supported scope and limitation |
+|---|---|---|---|
+| RQ1. P1 increases reachable-history occurrence recall compared with original CP1. | 56 repositories across 8 authored topologies. 56 positive occurrences, 70 clean history controls. B1 archived CP1 is primary and B2 is Gitleaks 8.18.4. | P1 56/56, B1 48/56, B2 49/56. P1 minus B1 +14.29 percentage points (pp), exploratory 95% interval [0.00, 33.33]. P1 flags 63/70 history controls, both references 7/70. P1 and B2 each match 21/21 history-only locations. | The direction holds on these fixtures. Seven of eight CP1 misses are rename coordinates. This comparison does not establish a general recall advantage or a favorable operational review burden. |
+| RQ2. At frozen thresholds RF lowers false discovery while meeting the 98% recall floor and the paired M1 minus 2 pp margin. | 2,240 candidates, 896 positive, 112 context × representation cells. M1 rules-only is the primary reference. | M3 RF FDR 52.93% versus 53.05% (−0.12 pp, exploratory interval [−2.47, 2.34]). Recall 87.83% versus 90.96% (−3.125 pp). F1 .613 versus .619. All learned arms miss the 98% floor. | The combined hypothesis failed. RF showed some ranking signal, and the evidence does not support promotion to operational suppression. |
+| RQ3. EGLR reduces unsafe acceptance while preserving complete-case acceptance. | 320 original credentials and 380 nested checkpoints, 16 authored families, 11 contributing to initial unsafe comparison. L3 original-inactive and linked active successor is the closure reference. V1 latest status is the separate validity reference. | Initial unsafe L4 0/220 versus L3 106/220 (−48.18 pp, exploratory interval [−75.45, −20.91]). Both accept 60/60 complete initial cases. L4 reopens 20/20 required cases versus 0/20 for L3. V2 matches 320/320 validity labels versus 280/320 for V1. | EGLR reduced unsafe closure and preserved observed complete-case acceptance for these signed prefixes. A population non-inferiority margin, zero underlying risk, and provider-side validity are unestablished. |
+| RQ4. Stage and workload affect execution cost. The protocol specifies measurement without a production SLA. | Eight matched repositories, one first and two repeated observations per supported arm and surface. L3 and the unpersisted EGLR engine are timing references for 380 nested checkpoints. | First history scan medians are P1 .687 s, B1 .976 s, B2 .310 s. Here paired median P1−B1 was −.405 s [−.568, −.209] and P1−B2 was +.351 s [.227, .484]. Median pure EGLR .633 ms, local journal 1.824 ms, simple reference .0067 ms. | P1 was faster than frozen CP1 and slower than native Gitleaks on this subset. The controlled RE-07 scaling series is separate. Mixed cache state and sampled RSS limit deployment inference. |
+
+The primary research contribution is the implementation and controlled evaluation of evidence-gated remediation closure and reevaluation on a shared observable credential timeline. The protocol separates exposure, issuer status, issuer-side rotation, migration, and closure. The exploratory component removals help localize which gates prevent the specific unsafe acceptances constructed in the diagnostic workload. [Formal model](eglr-formal-model.md) · [Novelty assessment](novelty-assessment.md) · [Ablation study](ablation-study.md)
+
+## Resources and scaling
+
+First history scans had P95 latencies of .764 s for P1, 1.258 s for B1, and .372 s for B2. P1 observed 2.93 commits/s, .813 median sampled CPU seconds and 288.8 MiB maximum sampled process-tree RSS. B1 observed 2.05 commits/s, 1.164 CPU seconds and 323.6 MiB. B2 observed 6.49 commits/s, .406 CPU seconds and 293.3 MiB. The repeats are nested within the same eight repositories. Native Gitleaks launches separately from the Python hosts for the application arms. The difference between the reported journal and pure medians is 1.191 ms. It describes this local persistence path, which includes reconciliation. P95s are 4.254 and 1.467 ms respectively. Initial journal storage was 3,428,352 bytes for the measured workload and the sealed catalog was 2,752,512 bytes. [Performance evidence](../re08/performance-analysis.md) · [Paired runtime data](paper-tables/paired-runtime.csv)
+
+In the separate packed 100-commit RE-07 development workload, the optimized scanner measured medians of .831 s cold and 1.204 s warm, with P95s of 1.384 s and 3.456 s. This satisfies the provisional five-second target for the measured template. The linked figure shows the warm scaling series across 10, 50, 100, 500 and 1,000 commits. [RE-07 performance report](../re07/performance-report.md) · [Scaling figure](paper-figures/development-scaling.pdf)
+
+## Verification and readiness
+
+The focused analysis, RE-08 and EGLR regression run passed all 30 tests with zero failures, errors or skips. The production detector, lifecycle code and models were preserved. The independent custody record had no authorized unseen release to score. No external provider or third-party credential was queried. [Tests and commands](reproducibility-manifest.json) · [Custody record](../re04/independent-custody-status.md)
+
+Ready for manual technical review and, afterward, drafting an evidence-bounded RE-10 manuscript. Claims about operator burden, independent performance, production lifecycle safety and any university score remain open. [Claim register](research-claims-register.md) · [University reconciliation](university-kpi-reconciliation.md) · [Threats to validity](threats-to-validity.md)
+
+## Package
+
+- [Statistical methodology](statistical-methodology.md) and [machine-readable results](statistical-results.json)
+- [Detection error analysis](detection-error-analysis.md) and [ML generalization analysis](ml-generalization-analysis.md)
+- [Related-work comparison](related-work-comparison.md)
+- [Publication figure index](paper-figures/README.md) and [machine-readable tables](paper-tables/)

@@ -1,0 +1,100 @@
+[
+  {
+    "development_mean": 4.588602457137195,
+    "feature": "entropy",
+    "holdout_mean": 4.836637779423303,
+    "standardized_shift": 0.6292757862605358,
+    "univariate_holdout_auc": 0.5718848818824405
+  },
+  {
+    "development_mean": 0.9661169207800971,
+    "feature": "normalized_entropy",
+    "holdout_mean": 0.9659904078435574,
+    "standardized_shift": -0.007759710455254484,
+    "univariate_holdout_auc": 0.43632040218431123
+  },
+  {
+    "development_mean": 47.83314285714286,
+    "feature": "token_length",
+    "holdout_mean": 53.807589285714286,
+    "standardized_shift": 0.26959819559094556,
+    "univariate_holdout_auc": 0.5840395972842262
+  },
+  {
+    "development_mean": 0.15161836254424513,
+    "feature": "digit_ratio",
+    "holdout_mean": 0.12835213943902837,
+    "standardized_shift": -0.19876295233977354,
+    "univariate_holdout_auc": 0.4617841032897534
+  },
+  {
+    "development_mean": 0.31944537558067687,
+    "feature": "uppercase_ratio",
+    "holdout_mean": 0.3464427947703964,
+    "standardized_shift": 0.16471610768164974,
+    "univariate_holdout_auc": 0.4672178930165816
+  },
+  {
+    "development_mean": 0.476517399771587,
+    "feature": "lowercase_ratio",
+    "holdout_mean": 0.4822840689333338,
+    "standardized_shift": 0.04027933636531515,
+    "univariate_holdout_auc": 0.5163499481823979
+  },
+  {
+    "development_mean": 0.052418862103490935,
+    "feature": "symbol_ratio",
+    "holdout_mean": 0.042920996857241454,
+    "standardized_shift": -0.23813492943202114,
+    "univariate_holdout_auc": 0.6035965900031888
+  },
+  {
+    "development_mean": 0.9786928193796768,
+    "feature": "transition_frequency",
+    "holdout_mean": 0.9866408035834369,
+    "standardized_shift": 0.37069842791304825,
+    "univariate_holdout_auc": 0.49685316020939624
+  },
+  {
+    "development_mean": 0.4017142857142857,
+    "feature": "positive_keyword_proximity",
+    "holdout_mean": 0.2017857142857143,
+    "standardized_shift": -0.42556870405109937,
+    "univariate_holdout_auc": 0.500186011904762
+  },
+  {
+    "development_mean": 0.13257142857142856,
+    "feature": "negative_keyword_proximity",
+    "holdout_mean": 0.0,
+    "standardized_shift": -0.5501431402648024,
+    "univariate_holdout_auc": 0.5
+  },
+  {
+    "development_mean": 0.5678571428571428,
+    "feature": "file_path_risk_score",
+    "holdout_mean": 0.5821428571428572,
+    "standardized_shift": 0.05240074750199493,
+    "univariate_holdout_auc": 0.5
+  },
+  {
+    "development_mean": 0.17485714285714285,
+    "feature": "is_base64_encoded",
+    "holdout_mean": 0.084375,
+    "standardized_shift": -0.2718652990001156,
+    "univariate_holdout_auc": 0.5338541666666666
+  },
+  {
+    "development_mean": 1.0,
+    "feature": "assignment_operator_present",
+    "holdout_mean": 0.8272321428571429,
+    "standardized_shift": -0.6462979385424914,
+    "univariate_holdout_auc": 0.5258556547619048
+  },
+  {
+    "development_mean": 62.288,
+    "feature": "line_length",
+    "holdout_mean": 85.67901785714285,
+    "standardized_shift": 1.0347886044112868,
+    "univariate_holdout_auc": 0.5918836528752125
+  }
+]

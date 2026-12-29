@@ -1,0 +1,32 @@
+[
+  {
+    "from": "Tracked Git",
+    "meaning": "source / refs",
+    "to": "P1 scanner"
+  },
+  {
+    "from": "P1 scanner",
+    "meaning": "masked findings",
+    "to": "Operator API\nand workbench"
+  },
+  {
+    "from": "Isolated local\nissuer",
+    "meaning": "issuer facts",
+    "to": "EGLR\nreconciliation"
+  },
+  {
+    "from": "EGLR\nreconciliation",
+    "meaning": "atomic decision",
+    "to": "Operational\nSQLite journal"
+  },
+  {
+    "from": "Operational\nSQLite journal",
+    "meaning": "audit",
+    "to": "Operator API\nand workbench"
+  },
+  {
+    "from": "Frozen research\ncatalog",
+    "meaning": "sealed inputs",
+    "to": "Offline scoring\nand analysis"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "annotation": "60/60",
+    "count": 60,
+    "denominator": 60,
+    "label": "L1",
+    "rate": 1.0
+  },
+  {
+    "annotation": "60/60",
+    "count": 60,
+    "denominator": 60,
+    "label": "L2",
+    "rate": 1.0
+  },
+  {
+    "annotation": "60/60",
+    "count": 60,
+    "denominator": 60,
+    "label": "L3",
+    "rate": 1.0
+  },
+  {
+    "annotation": "60/60",
+    "count": 60,
+    "denominator": 60,
+    "label": "L4",
+    "rate": 1.0
+  }
+]

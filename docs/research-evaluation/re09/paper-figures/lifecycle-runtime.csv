@@ -1,0 +1,4 @@
+label,scope,median_ms,n,p95_ms
+baseline_ns,baseline_ns,0.0067,380,0.0174
+eglr_ns,eglr_ns,0.6328,380,1.4665500000000002
+journal_ns,journal_ns,1.8235,380,4.2542

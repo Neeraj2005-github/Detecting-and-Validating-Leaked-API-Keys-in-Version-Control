@@ -1,0 +1,4454 @@
+[
+  {
+    "coordinate": [
+      "history",
+      "e1976ec4f61352d03661e37eda53f6958dad1e61",
+      "03234772e982ad8d0f34e82a4c48e72dda3f099ab206a7aa7ab2d1c5099a66a3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_ea49f33d10f0098c03fd68eb816e9d84",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "c86294a5da1ae9dd9d96598956ac7e0f90d77b26",
+      "40f57ee75d8f47bcd4c1b5677142b4300d8eb84f9cbeba772f9d38338a29a0ea",
+      1
+    ],
+    "credential": "id_b0cdef3c9be6ce1875231a234e9e1f5c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_ea49f33d10f0098c03fd68eb816e9d84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "c86294a5da1ae9dd9d96598956ac7e0f90d77b26",
+      "03234772e982ad8d0f34e82a4c48e72dda3f099ab206a7aa7ab2d1c5099a66a3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_ea49f33d10f0098c03fd68eb816e9d84",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "c86294a5da1ae9dd9d96598956ac7e0f90d77b26",
+      "40f57ee75d8f47bcd4c1b5677142b4300d8eb84f9cbeba772f9d38338a29a0ea",
+      1
+    ],
+    "credential": "id_b0cdef3c9be6ce1875231a234e9e1f5c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_ea49f33d10f0098c03fd68eb816e9d84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "d8cdbbc2be2b4d2ea9062178bd253005e6d5f200",
+      "98e23dbfb792a489dd05ca78c39472a9d4ca5d7045de62b56e2e9a3cd1e8daa4",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_406424bdcbf93c87eb56446936b86cee",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "d05209bb958905d61a40433c55340fe6cf86145c",
+      "395f41b16313ea8d4135bb2d3edaa22d6bb46acc33df1f4a93e82c47bf168dd3",
+      1
+    ],
+    "credential": "id_d9af7419a2f04fc1106dbd1f493ca888",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_406424bdcbf93c87eb56446936b86cee",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "d05209bb958905d61a40433c55340fe6cf86145c",
+      "98e23dbfb792a489dd05ca78c39472a9d4ca5d7045de62b56e2e9a3cd1e8daa4",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_406424bdcbf93c87eb56446936b86cee",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "d05209bb958905d61a40433c55340fe6cf86145c",
+      "395f41b16313ea8d4135bb2d3edaa22d6bb46acc33df1f4a93e82c47bf168dd3",
+      1
+    ],
+    "credential": "id_d9af7419a2f04fc1106dbd1f493ca888",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_406424bdcbf93c87eb56446936b86cee",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "be9c20dd7bf4511f778ff5a6d0f34976319ed054",
+      "3dc19da05f3fa0eb8f51622b133140eb6036ff8c310d813151f2b92b580da35c",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_a4e7e4cfc70a44b6193021d768daba9e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "fd4783b7b44ca7529c2ca78a942f4efc14ec13a7",
+      "4972601eac322ba2ebe7a7aa854fc55abe1b2e66a25b6ed8ea6feb3e3945f04b",
+      1
+    ],
+    "credential": "id_715d5dfc945017411a0cbaab393b4ad7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_a4e7e4cfc70a44b6193021d768daba9e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "fd4783b7b44ca7529c2ca78a942f4efc14ec13a7",
+      "3dc19da05f3fa0eb8f51622b133140eb6036ff8c310d813151f2b92b580da35c",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_a4e7e4cfc70a44b6193021d768daba9e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "fd4783b7b44ca7529c2ca78a942f4efc14ec13a7",
+      "4972601eac322ba2ebe7a7aa854fc55abe1b2e66a25b6ed8ea6feb3e3945f04b",
+      1
+    ],
+    "credential": "id_715d5dfc945017411a0cbaab393b4ad7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_a4e7e4cfc70a44b6193021d768daba9e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "c8d6d29ab533c100d737d24f468e4b1f8b75467e",
+      "e1be41de0e22b1b7cccae44afa222b39babc08db979bacf4393ef3cde9c598cd",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_43f503c3e4f09bfe41e6009861e6acc4",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "944a281851b2e1b9840e9c0b52d02d421eb87873",
+      "a272bbcce6056256ebec631d8d7ab792f4c6b24ccf97f30ebfe6e919726ef1c5",
+      1
+    ],
+    "credential": "id_ff77b140ae5121cb1c8344f8aeb186d3",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_43f503c3e4f09bfe41e6009861e6acc4",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "944a281851b2e1b9840e9c0b52d02d421eb87873",
+      "e1be41de0e22b1b7cccae44afa222b39babc08db979bacf4393ef3cde9c598cd",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_43f503c3e4f09bfe41e6009861e6acc4",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "944a281851b2e1b9840e9c0b52d02d421eb87873",
+      "a272bbcce6056256ebec631d8d7ab792f4c6b24ccf97f30ebfe6e919726ef1c5",
+      1
+    ],
+    "credential": "id_ff77b140ae5121cb1c8344f8aeb186d3",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_43f503c3e4f09bfe41e6009861e6acc4",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "cf909ca51fdd0bea6f37f5778b1699ee3b500605",
+      "5efec4f1dce3bda6178058b94b4fca4487307376773afa9beed59807cd465347",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_f42c23b56c68a2f1d7724a3499230689",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "e3d5ceca864e7315a11e6e1072be30d4f00bb80f",
+      "6fe5c6a828621d05a085c696ee3e3676887e8eff5075057b04f73b913d609ab4",
+      1
+    ],
+    "credential": "id_0b3a16b5a5a7cb4a06875dc40debad7a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_f42c23b56c68a2f1d7724a3499230689",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "e3d5ceca864e7315a11e6e1072be30d4f00bb80f",
+      "5efec4f1dce3bda6178058b94b4fca4487307376773afa9beed59807cd465347",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_f42c23b56c68a2f1d7724a3499230689",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "e3d5ceca864e7315a11e6e1072be30d4f00bb80f",
+      "6fe5c6a828621d05a085c696ee3e3676887e8eff5075057b04f73b913d609ab4",
+      1
+    ],
+    "credential": "id_0b3a16b5a5a7cb4a06875dc40debad7a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_f42c23b56c68a2f1d7724a3499230689",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "1c71146cb5d869b45c44930f13c3f03f2d76ff62",
+      "1f88ab50dc82a0172377f78caf55896759331b716fdfb9fb4f4ae2fc08825f02",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_c4c1c9aea543bb6b915af7dd336411b0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "bac875dc450f537ac3f3c50e131346a71d0756ff",
+      "d1a6dc69210a313ee1b8c9ffa1f134a84eec757aa28e07730929acca7cb72627",
+      1
+    ],
+    "credential": "id_3252a7f57047e5c9a3622c8c674422d5",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_c4c1c9aea543bb6b915af7dd336411b0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "bac875dc450f537ac3f3c50e131346a71d0756ff",
+      "1f88ab50dc82a0172377f78caf55896759331b716fdfb9fb4f4ae2fc08825f02",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_c4c1c9aea543bb6b915af7dd336411b0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "bac875dc450f537ac3f3c50e131346a71d0756ff",
+      "d1a6dc69210a313ee1b8c9ffa1f134a84eec757aa28e07730929acca7cb72627",
+      1
+    ],
+    "credential": "id_3252a7f57047e5c9a3622c8c674422d5",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_c4c1c9aea543bb6b915af7dd336411b0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "8105f28b00651723e65c94f7f5e7762eceb31267",
+      "c355f43d644cfee0f80723c76ffa094f6ba47911b04d3682fd3ae538fa8c48b3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_189a8bfad3dffcee0a6587fe4f52a926",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "23e4720db92882ab770e6443622c1be274333b52",
+      "5cd954d094d62c65aabac26731e0f55c7605094a37436563a2a8eae887deae3b",
+      1
+    ],
+    "credential": "id_6f300d629d2a4c35e9508fdaa373444b",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_189a8bfad3dffcee0a6587fe4f52a926",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "23e4720db92882ab770e6443622c1be274333b52",
+      "c355f43d644cfee0f80723c76ffa094f6ba47911b04d3682fd3ae538fa8c48b3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_189a8bfad3dffcee0a6587fe4f52a926",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "23e4720db92882ab770e6443622c1be274333b52",
+      "5cd954d094d62c65aabac26731e0f55c7605094a37436563a2a8eae887deae3b",
+      1
+    ],
+    "credential": "id_6f300d629d2a4c35e9508fdaa373444b",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "current",
+    "fixture": "id_189a8bfad3dffcee0a6587fe4f52a926",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "dca37e8a4fa8bb8a27ea027e367c225bc840370e",
+      "d22ee7bb5fcb870d6fc61fa75c9a62b32d03047b12e7282ce5c6062b55bbf9fc",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d6b3f3517874e0080e7eaaef2685cfe7",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "dca37e8a4fa8bb8a27ea027e367c225bc840370e",
+      "3eacdc2f488f7a6227f6349a3d667885c384b15a8e1ea22814d6a5818f7b3255",
+      1
+    ],
+    "credential": "id_31214c884001c3c063a9fcd155a6ed80",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d6b3f3517874e0080e7eaaef2685cfe7",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "fc1ad37980b4f6959d1effd8bb70400c929d5ec0",
+      "d22ee7bb5fcb870d6fc61fa75c9a62b32d03047b12e7282ce5c6062b55bbf9fc",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d6b3f3517874e0080e7eaaef2685cfe7",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "77b8acc6af9b8c24c596f8fcbb77a52fb93db7a1",
+      "aa6e6a1e625eaa22aa8a285c7bfc590bb2ab3b29ff3380bf285cd471c7077432",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_cde08647ec55e4333eb0717841c7a86a",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "77b8acc6af9b8c24c596f8fcbb77a52fb93db7a1",
+      "54b6c7e8557a12c6b5d531d3d1f9f5a79739b66d0c9c2e03a6c039e7c31e05e1",
+      1
+    ],
+    "credential": "id_38f7fe0c3724f285bad8138851070ed3",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_cde08647ec55e4333eb0717841c7a86a",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "d03ac60312ccff767525ec465dd5a70684a0f34c",
+      "aa6e6a1e625eaa22aa8a285c7bfc590bb2ab3b29ff3380bf285cd471c7077432",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_cde08647ec55e4333eb0717841c7a86a",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "616a097fe52a77c23124e8e9a60ca78e3a0701a7",
+      "a861d3b601c74bf1841e82d17d19efc935e150ad2fe13c7b12282d46ff1a15d9",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_293588a36ff9661356ae82b881aea780",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "616a097fe52a77c23124e8e9a60ca78e3a0701a7",
+      "5c64a0ace41f90aa70831f74dd726281a3b9e5bc0a5be3711f092ddd89974c15",
+      1
+    ],
+    "credential": "id_1f89576d0872edaa0fe1d6bd059587b2",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_293588a36ff9661356ae82b881aea780",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "4ec9752b97ecfb9a0e4ef09c1890fabfbed22446",
+      "a861d3b601c74bf1841e82d17d19efc935e150ad2fe13c7b12282d46ff1a15d9",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_293588a36ff9661356ae82b881aea780",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "5d0bf99e2095f81229ebcbb118aa44df8d79f81f",
+      "155f04dffc1554c3550ac4760cfe0da8fb858d15da6e811e3aa1e0b607d323d6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_9b34db8875b601e917c637e349fd9e6b",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "5d0bf99e2095f81229ebcbb118aa44df8d79f81f",
+      "6e45c46a1f3e265c4521327e97d912c76f93571397dd85c50fe8f9e8e08c6704",
+      1
+    ],
+    "credential": "id_9280959f1d26af8b5cbc7d4cbbe64c79",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_9b34db8875b601e917c637e349fd9e6b",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "a1515ef3aabee99c29ea05d986d08ecccc9e8c1c",
+      "155f04dffc1554c3550ac4760cfe0da8fb858d15da6e811e3aa1e0b607d323d6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_9b34db8875b601e917c637e349fd9e6b",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "03e1dee9273814e4c4d8bf0b32a21cbce409a58d",
+      "145f332eb5c2c032f907ba7e54fd57f28547f36012c55b54018e86574d543952",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d84802234fc4bfceb5bba18eb02b8f4c",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "03e1dee9273814e4c4d8bf0b32a21cbce409a58d",
+      "f8f8f60d9383c1d53610bcd9838c810a9b366e516f4b1567ebf183ba81ab20fd",
+      1
+    ],
+    "credential": "id_8efad8c284653a186f4bf731ff82f3e0",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d84802234fc4bfceb5bba18eb02b8f4c",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "47d3d7d68e4594c27297f48b51fe45fbacd649f5",
+      "145f332eb5c2c032f907ba7e54fd57f28547f36012c55b54018e86574d543952",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_d84802234fc4bfceb5bba18eb02b8f4c",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b4c7d54421b6b44deb32247214848793049b6c06",
+      "24c9aafa03e221c88c0a0246f370e79ea0d42550d61f785de604f7790390efa9",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_4fdaedd8d3957b83a194bdec5b3c1712",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b4c7d54421b6b44deb32247214848793049b6c06",
+      "07e0b01f5530a2060f3d1a77668e3cf7c3914abd1e058c8758f860426826b1e6",
+      1
+    ],
+    "credential": "id_db1ae655fadeef6e82a086048150ca31",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_4fdaedd8d3957b83a194bdec5b3c1712",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "d5aba5b0a00f772a9025ff1765b2b7d8428101ec",
+      "24c9aafa03e221c88c0a0246f370e79ea0d42550d61f785de604f7790390efa9",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_4fdaedd8d3957b83a194bdec5b3c1712",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "fb5de2449343b05debe28e3505f3d890f348a1c7",
+      "1b6d93035667daaaf61c9d8a9d608f085cc66c5a54764ed832949f3f4381a536",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_89ba5d51bd9e895416cddc03786383a4",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "fb5de2449343b05debe28e3505f3d890f348a1c7",
+      "0faeacf140a4a3535ca87d933a2747fb01dc654df7de3398f1389d380b2f3242",
+      1
+    ],
+    "credential": "id_b5b8bd165110140b059d8603c06bc779",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_89ba5d51bd9e895416cddc03786383a4",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "8039b2648c1ba4c6066840d07ec57dbd0d8d4dcd",
+      "1b6d93035667daaaf61c9d8a9d608f085cc66c5a54764ed832949f3f4381a536",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "removed",
+    "fixture": "id_89ba5d51bd9e895416cddc03786383a4",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "2e48bb0eab63443a2fe495b36ad9a81a49ff11a3",
+      "3b23036ef93e83033e9a0e79a99f9d167efbfc1472e86955bb0f7a5622065a8d",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_6b707dec396ee2a6683fc6aa2d27bb6d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "cb96c6bd18aed9c9272c27a81c0f6778fb783abd",
+      "0059be6aeefc4fb108c5fd68f06f3a7aa3419871a623bfd1c296b285c8a6d3ce",
+      1
+    ],
+    "credential": "id_3521af87fd1a580dcf7bfb003efb08dc",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_6b707dec396ee2a6683fc6aa2d27bb6d",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "2e48bb0eab63443a2fe495b36ad9a81a49ff11a3",
+      "3b23036ef93e83033e9a0e79a99f9d167efbfc1472e86955bb0f7a5622065a8d",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_6b707dec396ee2a6683fc6aa2d27bb6d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "8565ff3dac580133bbade360c9f2a992da3f9b06",
+      "b3f3094f156ac44342d37dc29d2a7b116de898f3b4847e436235cd27d027d7d7",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_75d76e68dc112d227f3a4e611a1d19fb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "5725c0792f98f1abf884c2a0ed96c0d674f5b116",
+      "8c1a4205e2a0e9e6695413f24a7dae36bf40c913ee31f4cc8ec5d8c4de36d940",
+      1
+    ],
+    "credential": "id_8344e9b12541a7725e123760f30f8f6a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_75d76e68dc112d227f3a4e611a1d19fb",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "8565ff3dac580133bbade360c9f2a992da3f9b06",
+      "b3f3094f156ac44342d37dc29d2a7b116de898f3b4847e436235cd27d027d7d7",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_75d76e68dc112d227f3a4e611a1d19fb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "47e827fc71d3860aa6e4d4614137de8bca7f7104",
+      "d7dcd741498638345078625bf3d2b79d2b464ae616817107ab4c4f6e4c0624bf",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_aa06cf3002fdd099ecab56cad68e660f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b43218a2cf47824bbe5c828ab10f380b2759ee98",
+      "b85b66f2446cd2ad0197877ea5ae90b2a44439cd0a668e975a35541fbcd3b424",
+      1
+    ],
+    "credential": "id_c08af64cd7f6e61f8ed0b57784b0feb9",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_aa06cf3002fdd099ecab56cad68e660f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "47e827fc71d3860aa6e4d4614137de8bca7f7104",
+      "d7dcd741498638345078625bf3d2b79d2b464ae616817107ab4c4f6e4c0624bf",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_aa06cf3002fdd099ecab56cad68e660f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "2310ae369c21ded27da39911f59fd8c24254a67a",
+      "235ad9335f16168dcef8dc35fa8cf1f6f3d66d31f35089eec73a4ebef147fe33",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_972d6d69455b39b2c710818049f47583",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "4c89d13f93cb06706d5ee7a2b569abc7347514f0",
+      "b0de0746370cfa9568ea6069afa763bb0c53baf15d7173051e4d0b42d0efa4f5",
+      1
+    ],
+    "credential": "id_71a3968db7fbc1b4b5b5fe70f8608520",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_972d6d69455b39b2c710818049f47583",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "2310ae369c21ded27da39911f59fd8c24254a67a",
+      "235ad9335f16168dcef8dc35fa8cf1f6f3d66d31f35089eec73a4ebef147fe33",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_972d6d69455b39b2c710818049f47583",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "10425b5cbf8363edfc5d7e682dda2fc16a6328cc",
+      "c73d0fbf8d250fccfaba40f87ee5c1e786ce42dd9e810bce4ea572e68ccac809",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_72a9494b71fb88b44e5a3ab159acc15e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "2a4b209c42641deab76b013c5726cf2814484683",
+      "c62a5b59e0199c8b26ae72a8d3eb795ea3c93b966c60bf0d3e228506d3bdee86",
+      1
+    ],
+    "credential": "id_d656c2ac68d9eabc50303a3f3f00098f",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_72a9494b71fb88b44e5a3ab159acc15e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "10425b5cbf8363edfc5d7e682dda2fc16a6328cc",
+      "c73d0fbf8d250fccfaba40f87ee5c1e786ce42dd9e810bce4ea572e68ccac809",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_72a9494b71fb88b44e5a3ab159acc15e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ce29012becd9388cded493fc604b2267cb33edb3",
+      "a3ba8a25cf8db2e9cbe25ae1a8ca9bf07a53cd867e855267ce8933ed65e72d36",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_56b339b41b55ced4baded4dfa87cb31d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "a4d59a6e18d70daca3c80b44ae3316adbef7a427",
+      "7eb761937d1ef3e306f894e81fa342c681426f2fddf24e667fa9d7089f18e279",
+      1
+    ],
+    "credential": "id_63336c0862f648b4bace9c8daa56c3f8",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_56b339b41b55ced4baded4dfa87cb31d",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "ce29012becd9388cded493fc604b2267cb33edb3",
+      "a3ba8a25cf8db2e9cbe25ae1a8ca9bf07a53cd867e855267ce8933ed65e72d36",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_56b339b41b55ced4baded4dfa87cb31d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ccfcc37b6ae90f65613695e14b69eebbb64b8e4d",
+      "7402fb3989ffe8ea4298c24dc7d7af9bc13937cb13583b2d98e81b89a931ecc3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_411db40e953f5f137b930fe8d0a3ba5f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ef931bf97fc976f2b05d7708c8a4de71d154bcb1",
+      "5d57f3f4e98788d31e51cb5c2678670dbda4c51c4e0ab662841e92303dc5b977",
+      1
+    ],
+    "credential": "id_4f3f31bcc4d0dd8d1588be99b9c75a7a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_411db40e953f5f137b930fe8d0a3ba5f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "ccfcc37b6ae90f65613695e14b69eebbb64b8e4d",
+      "7402fb3989ffe8ea4298c24dc7d7af9bc13937cb13583b2d98e81b89a931ecc3",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "branch",
+    "fixture": "id_411db40e953f5f137b930fe8d0a3ba5f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "86a0e17cc5c1250bf5e4163e4eebd8474a3a355b",
+      "241aec881c787283d4db871adb13cd1551a58c46c52125a58bfff40fabc3d57a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_320e12a34064dc1ad22653a077f120a0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "275609649f27f0a12f7a37ee437fb74a75c8b6e0",
+      "2de15db6fcd10802327538e8438a49f5cce3c2c58bf4cc7e02450f74fe1cf981",
+      1
+    ],
+    "credential": "id_f49b2d7e25c7ee353c3ef3a39b034413",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_320e12a34064dc1ad22653a077f120a0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "86a0e17cc5c1250bf5e4163e4eebd8474a3a355b",
+      "241aec881c787283d4db871adb13cd1551a58c46c52125a58bfff40fabc3d57a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_320e12a34064dc1ad22653a077f120a0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "90792541a9e723d777b5ec2277928a9c839dd51f",
+      "39105d0854e997fc0beabe7f7bfcfe746746f6eca93ed6392ac7b93b13e9d645",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_2ef29ca1e5d539c9f80ca8b55d33d1a5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "14d8932f6983c8454fd626c95a53be151403f95c",
+      "0046513b88d67edc765078e21dae2e66f60cefa525c50ab7b7d45a8a55467e47",
+      1
+    ],
+    "credential": "id_2a4908439ef4ad9c905095b349f4e41c",
+    "decision": {
+      "B1": false,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_2ef29ca1e5d539c9f80ca8b55d33d1a5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "90792541a9e723d777b5ec2277928a9c839dd51f",
+      "39105d0854e997fc0beabe7f7bfcfe746746f6eca93ed6392ac7b93b13e9d645",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_2ef29ca1e5d539c9f80ca8b55d33d1a5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "f9abe256841bd8974fd6636251b0a0586bfb8bd2",
+      "b0b0bc187316c9adad0559ff24458e1761c3a4734cc16de47ecd38a774c19279",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_12bf902c005b8abbf04c9181dd915feb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b779890e47fba36bef51224e9a8df4b911b0a652",
+      "6b1ceca3bd1d88fc86d03453c08fd0a09a9d7c98337d84e3cc1b52a364060b5f",
+      1
+    ],
+    "credential": "id_fc989ca4f4fdd8e0b3aa14a1e3c8dab0",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_12bf902c005b8abbf04c9181dd915feb",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "f9abe256841bd8974fd6636251b0a0586bfb8bd2",
+      "b0b0bc187316c9adad0559ff24458e1761c3a4734cc16de47ecd38a774c19279",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_12bf902c005b8abbf04c9181dd915feb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "d562d5cca063561366555259c28242172f652b06",
+      "99aab5ae08ecbf7f3439ac52dd898ac47059e315fd9e11d20820f4e0369b4268",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_581f84ed1891f0426ffcac8a7c35d334",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "cb51000eee482b2612f52a9e03c6b83e99197de4",
+      "e208caeee756c261ab82ff479fa180ea156aa002d8815d3e50238e5e8920bb0c",
+      1
+    ],
+    "credential": "id_c7d18ad2e81264559ced77d4fc12c5e9",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_581f84ed1891f0426ffcac8a7c35d334",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "d562d5cca063561366555259c28242172f652b06",
+      "99aab5ae08ecbf7f3439ac52dd898ac47059e315fd9e11d20820f4e0369b4268",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_581f84ed1891f0426ffcac8a7c35d334",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "6ac537e09acd6153fe306e760a115de9a6091cc8",
+      "4dd7a5fc46264e1e5d5a85c3340cab821520ef684e83790d835f67be3eacd6bf",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_48e4c773ba31209020f9d6945b1983e2",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "8ef1bf5b7cb5417dcf361b023af5b70bacc7260d",
+      "fcfffb0fd859fdf3a471eb765239f9103be497fb06be12f621da9153abb8356c",
+      1
+    ],
+    "credential": "id_6a573adeb2af8cbbe4e72c1cc50ed9dc",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_48e4c773ba31209020f9d6945b1983e2",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "6ac537e09acd6153fe306e760a115de9a6091cc8",
+      "4dd7a5fc46264e1e5d5a85c3340cab821520ef684e83790d835f67be3eacd6bf",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_48e4c773ba31209020f9d6945b1983e2",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "babf872742f4fdd0e6073cba482242025ba18b48",
+      "6e870483355ddd9a87c4274400210e4db71ac7a384e52631857a18a2da4269dc",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_caae469c1a578c1e44e59125abc80156",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "9f22f9b16e3b318fcafbf44b79c1be960d60b8e9",
+      "f494005f82607ff65b35067fab0488ad64ee6b1b490ff8c9fb078969393b0c5b",
+      1
+    ],
+    "credential": "id_f1d23ea0943bbfee03174bb780e56c2e",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_caae469c1a578c1e44e59125abc80156",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "babf872742f4fdd0e6073cba482242025ba18b48",
+      "6e870483355ddd9a87c4274400210e4db71ac7a384e52631857a18a2da4269dc",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_caae469c1a578c1e44e59125abc80156",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "01e7d049e4c97ae51b6052de6eaaef3900468bec",
+      "9973bd34c77ebc8df91c65ca5b88aa0247ec7c6d227a1f89d01157d646a6776e",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_1c6c493f16faad855ee755bf80838efe",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "864cf2974ec834a471879affc9bab6f429f94d86",
+      "74a5bd0629c5ed8f6d4de56ab383a1bd03aec03b5a862a933c8fda218fc1c04d",
+      1
+    ],
+    "credential": "id_47835bb938bfa745aae616408db538d9",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_1c6c493f16faad855ee755bf80838efe",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "01e7d049e4c97ae51b6052de6eaaef3900468bec",
+      "9973bd34c77ebc8df91c65ca5b88aa0247ec7c6d227a1f89d01157d646a6776e",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "tag",
+    "fixture": "id_1c6c493f16faad855ee755bf80838efe",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "676b4735d64e2a06bfffd6b118b6c35268ccdf42",
+      "e1d3cdb293a708c002c8c5544690c8e5a423a988f240c4430aa94dbf8b948cf4",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_a47e90625e4bb7940bdba3a109f5cc75",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "676b4735d64e2a06bfffd6b118b6c35268ccdf42",
+      "3fb01540098894af97f173534496108010662e4f019cd1e2cbb1475b7a7a701d",
+      1
+    ],
+    "credential": "id_0d5fc46bf7926b2060c3bab45e405921",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_a47e90625e4bb7940bdba3a109f5cc75",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "a80fc07fdda788749dabed7a61734d9ea902eed9",
+      "2baa57a3aad0a5dae83d472f82656ccecbe14b6aa20275f019190daed8ebb756",
+      1
+    ],
+    "credential": "id_0d5fc46bf7926b2060c3bab45e405921",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_a47e90625e4bb7940bdba3a109f5cc75",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "a80fc07fdda788749dabed7a61734d9ea902eed9",
+      "e1d3cdb293a708c002c8c5544690c8e5a423a988f240c4430aa94dbf8b948cf4",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_a47e90625e4bb7940bdba3a109f5cc75",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "a80fc07fdda788749dabed7a61734d9ea902eed9",
+      "2baa57a3aad0a5dae83d472f82656ccecbe14b6aa20275f019190daed8ebb756",
+      1
+    ],
+    "credential": "id_0d5fc46bf7926b2060c3bab45e405921",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_a47e90625e4bb7940bdba3a109f5cc75",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "1145ec82b3124f3184d4b8d49150877aef6b7bcf",
+      "286944e1870e7edc04ff8b7d6324e015d7825d1b82b872bfd2b01d21be6310bb",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_d4763b2e307ada0175e1f5e9d3bd4269",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "1145ec82b3124f3184d4b8d49150877aef6b7bcf",
+      "647d0be734458d87e9ea157f932d852a42e4091de9d1c4b95bdf29fde2c142ab",
+      1
+    ],
+    "credential": "id_1512e668d6b945c27e275eb64fdcd50a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_d4763b2e307ada0175e1f5e9d3bd4269",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "fbd5c5f70b5633d1c5e92a6741318d1ff191a25f",
+      "121ef904e99ef4f16a6b1b3dd55f61db21defa5af147b548b8ebd8785a1e34b9",
+      1
+    ],
+    "credential": "id_1512e668d6b945c27e275eb64fdcd50a",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_d4763b2e307ada0175e1f5e9d3bd4269",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "fbd5c5f70b5633d1c5e92a6741318d1ff191a25f",
+      "286944e1870e7edc04ff8b7d6324e015d7825d1b82b872bfd2b01d21be6310bb",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_d4763b2e307ada0175e1f5e9d3bd4269",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "fbd5c5f70b5633d1c5e92a6741318d1ff191a25f",
+      "121ef904e99ef4f16a6b1b3dd55f61db21defa5af147b548b8ebd8785a1e34b9",
+      1
+    ],
+    "credential": "id_1512e668d6b945c27e275eb64fdcd50a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_d4763b2e307ada0175e1f5e9d3bd4269",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "1b667a83c24d1e6aece1877c5afab0b194abf083",
+      "3545f0ecad88c2e4998f9de7acc31fc96e4465ec553f3499c1ec2008cfb9ee28",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_c78d89a3942dc52e82792df7777d17b9",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "1b667a83c24d1e6aece1877c5afab0b194abf083",
+      "3ce4d122b038e48a3635475dc8a4f94e911899ad3f3ae8a728d6ac02d7e63e67",
+      1
+    ],
+    "credential": "id_fdfc1d45035d2cde2b23fe82c9950d65",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_c78d89a3942dc52e82792df7777d17b9",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "3e5c89ca1d09a27051acd9bbf26a533ae00faaa2",
+      "bdb59c7c621bb33974c1215474ae12c9cc58d78cfd439002c5aa249ebc3fcce9",
+      1
+    ],
+    "credential": "id_fdfc1d45035d2cde2b23fe82c9950d65",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_c78d89a3942dc52e82792df7777d17b9",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "3e5c89ca1d09a27051acd9bbf26a533ae00faaa2",
+      "3545f0ecad88c2e4998f9de7acc31fc96e4465ec553f3499c1ec2008cfb9ee28",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_c78d89a3942dc52e82792df7777d17b9",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "3e5c89ca1d09a27051acd9bbf26a533ae00faaa2",
+      "bdb59c7c621bb33974c1215474ae12c9cc58d78cfd439002c5aa249ebc3fcce9",
+      1
+    ],
+    "credential": "id_fdfc1d45035d2cde2b23fe82c9950d65",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_c78d89a3942dc52e82792df7777d17b9",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "2dc8cf017f66ada860dcbf937eea9408f43b60a5",
+      "6220fa7e68d85e223617a53d2513b96d55ea4a13b337aa00e0feb5a4bf532ca6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_0584defc5ba39a025c2b3c0f2f4d2ec3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "2dc8cf017f66ada860dcbf937eea9408f43b60a5",
+      "d336d9d77abf6b2c39e394b1ea29c5acae159581507ba70016334f745f7130ac",
+      1
+    ],
+    "credential": "id_ce5ca5466fedf3bc4c2299a0f7a2b04e",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_0584defc5ba39a025c2b3c0f2f4d2ec3",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "0bc3277879e8a45aacfa1b53f5f40481ea9a01b7",
+      "c7cb722120eaef7f325e3a27dceaadc34e84e156d016bb5d24bd3c872d86622e",
+      1
+    ],
+    "credential": "id_ce5ca5466fedf3bc4c2299a0f7a2b04e",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_0584defc5ba39a025c2b3c0f2f4d2ec3",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "0bc3277879e8a45aacfa1b53f5f40481ea9a01b7",
+      "6220fa7e68d85e223617a53d2513b96d55ea4a13b337aa00e0feb5a4bf532ca6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_0584defc5ba39a025c2b3c0f2f4d2ec3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "0bc3277879e8a45aacfa1b53f5f40481ea9a01b7",
+      "c7cb722120eaef7f325e3a27dceaadc34e84e156d016bb5d24bd3c872d86622e",
+      1
+    ],
+    "credential": "id_ce5ca5466fedf3bc4c2299a0f7a2b04e",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_0584defc5ba39a025c2b3c0f2f4d2ec3",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "7bd0efe042d0e4aad6a6907f70a8012f0e7de1d6",
+      "013c8ef462b1b8040318476dcaa5fedcffe74ab13791cdb8860745cdf436185b",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_cc7a6b752c4ff0159e3c5cade8674718",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "7bd0efe042d0e4aad6a6907f70a8012f0e7de1d6",
+      "20a320daae5f05a3c556d5efc100c8fa57bf6b145ae6439fd79754505abb10a1",
+      1
+    ],
+    "credential": "id_a8c39a2a914479cb3b85394eb3f6c71f",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_cc7a6b752c4ff0159e3c5cade8674718",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "ea9cd75582d2e948b8b9dc7937a05e6e30e113f3",
+      "83e1c669bcdb3506e554c73eb1e3645d74448bfa99b44a18013842cdbcfc89bc",
+      1
+    ],
+    "credential": "id_a8c39a2a914479cb3b85394eb3f6c71f",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_cc7a6b752c4ff0159e3c5cade8674718",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "ea9cd75582d2e948b8b9dc7937a05e6e30e113f3",
+      "013c8ef462b1b8040318476dcaa5fedcffe74ab13791cdb8860745cdf436185b",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_cc7a6b752c4ff0159e3c5cade8674718",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "ea9cd75582d2e948b8b9dc7937a05e6e30e113f3",
+      "83e1c669bcdb3506e554c73eb1e3645d74448bfa99b44a18013842cdbcfc89bc",
+      1
+    ],
+    "credential": "id_a8c39a2a914479cb3b85394eb3f6c71f",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_cc7a6b752c4ff0159e3c5cade8674718",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "386774cd977ed301f8009fc0154389d617f8afe4",
+      "2f66b5acdfdae0210e6d4c1c0eb7111579b285e32450a1ab44debd961989a00d",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_fd9b931912a56274a34c14a565eae2c5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "386774cd977ed301f8009fc0154389d617f8afe4",
+      "15f6edfebd01ed753fb4cd74de7a470fe38231971666e4f428e7718851a48a55",
+      1
+    ],
+    "credential": "id_c82233e4d4460d8a2d8afc1b6ab26fad",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_fd9b931912a56274a34c14a565eae2c5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "50f3a716634f2295e801dfe5df19a5f22375ad1e",
+      "b8ad0d0dd943da03c6481203346af89a35b0e641c8db8b9f14e5ca8b8b29561a",
+      1
+    ],
+    "credential": "id_c82233e4d4460d8a2d8afc1b6ab26fad",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_fd9b931912a56274a34c14a565eae2c5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "50f3a716634f2295e801dfe5df19a5f22375ad1e",
+      "2f66b5acdfdae0210e6d4c1c0eb7111579b285e32450a1ab44debd961989a00d",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_fd9b931912a56274a34c14a565eae2c5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "50f3a716634f2295e801dfe5df19a5f22375ad1e",
+      "b8ad0d0dd943da03c6481203346af89a35b0e641c8db8b9f14e5ca8b8b29561a",
+      1
+    ],
+    "credential": "id_c82233e4d4460d8a2d8afc1b6ab26fad",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_fd9b931912a56274a34c14a565eae2c5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "e98964f62ef5216581c45b092560bf8b4900c565",
+      "94a9331dbae5d92ee25dfdd5cc834995d5f0a53f846e57927b7e526828cb6d4b",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_5385f83f8caef53de74e03d4da30c7b8",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "e98964f62ef5216581c45b092560bf8b4900c565",
+      "4c546c6f66f6c40c534c3f7c258d4e7940d3a0dfc5fc7055b189816a2d494ffb",
+      1
+    ],
+    "credential": "id_3bfb9426b15d165bcde79a6feee97033",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_5385f83f8caef53de74e03d4da30c7b8",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "91bb2c4ca0a153d8a6d34ff845e82558e2b858ff",
+      "367ea28916c15bc71f8e0448d5a9f58e42f8d23a620580dedefd4e4ac766a569",
+      1
+    ],
+    "credential": "id_3bfb9426b15d165bcde79a6feee97033",
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_5385f83f8caef53de74e03d4da30c7b8",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "91bb2c4ca0a153d8a6d34ff845e82558e2b858ff",
+      "94a9331dbae5d92ee25dfdd5cc834995d5f0a53f846e57927b7e526828cb6d4b",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_5385f83f8caef53de74e03d4da30c7b8",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "91bb2c4ca0a153d8a6d34ff845e82558e2b858ff",
+      "367ea28916c15bc71f8e0448d5a9f58e42f8d23a620580dedefd4e4ac766a569",
+      1
+    ],
+    "credential": "id_3bfb9426b15d165bcde79a6feee97033",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "renamed",
+    "fixture": "id_5385f83f8caef53de74e03d4da30c7b8",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "337298efbae050599cf36604b38ea1e4e2b2d694",
+      "cc81a9f5ea6a947e1b068e067f22a18f562fbe72464e5142b3032287155c9738",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "337298efbae050599cf36604b38ea1e4e2b2d694",
+      "a707b916e5d0d353b0ccd0c0560a8a8355658215dea1dc8fa41e4b53d9029b94",
+      1
+    ],
+    "credential": "id_91564b3f9c9d972c554aaa58f32bae56",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "bba925ac7dd75eac6172eb1e14c4799c2bf36d6a",
+      "6de085716326996bffd7df09c7d284980e3cb67bd009e8343d538c979037c133",
+      1
+    ],
+    "credential": "id_91564b3f9c9d972c554aaa58f32bae56",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "bba925ac7dd75eac6172eb1e14c4799c2bf36d6a",
+      "cc81a9f5ea6a947e1b068e067f22a18f562fbe72464e5142b3032287155c9738",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "bba925ac7dd75eac6172eb1e14c4799c2bf36d6a",
+      "a707b916e5d0d353b0ccd0c0560a8a8355658215dea1dc8fa41e4b53d9029b94",
+      1
+    ],
+    "credential": "id_91564b3f9c9d972c554aaa58f32bae56",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "bba925ac7dd75eac6172eb1e14c4799c2bf36d6a",
+      "6de085716326996bffd7df09c7d284980e3cb67bd009e8343d538c979037c133",
+      1
+    ],
+    "credential": "id_91564b3f9c9d972c554aaa58f32bae56",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_1f1ff7f24c82f4838f829f27a1cb6e8b",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "52fa26d5bf70a4cfadbc7bc53acbbdd4948085c2",
+      "6bb91a9ec52485b312d3bfc2b3a8aa80410b9e860fd4d0bbbdff231efeb46e10",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "52fa26d5bf70a4cfadbc7bc53acbbdd4948085c2",
+      "997a82d703706e82c1b511770f1c17f052b577e252a858def131f63518fcb865",
+      1
+    ],
+    "credential": "id_16a8fe4666c86035d16500476c4cdb2a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "41e00e7e164ccfc9a72ed5bf163fbc2ff6dc9536",
+      "1934c957651bf5bfa2e32f6c3d0a51b673a62046a37fb74401286f098bd616f8",
+      1
+    ],
+    "credential": "id_16a8fe4666c86035d16500476c4cdb2a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "41e00e7e164ccfc9a72ed5bf163fbc2ff6dc9536",
+      "6bb91a9ec52485b312d3bfc2b3a8aa80410b9e860fd4d0bbbdff231efeb46e10",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "41e00e7e164ccfc9a72ed5bf163fbc2ff6dc9536",
+      "997a82d703706e82c1b511770f1c17f052b577e252a858def131f63518fcb865",
+      1
+    ],
+    "credential": "id_16a8fe4666c86035d16500476c4cdb2a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "41e00e7e164ccfc9a72ed5bf163fbc2ff6dc9536",
+      "1934c957651bf5bfa2e32f6c3d0a51b673a62046a37fb74401286f098bd616f8",
+      1
+    ],
+    "credential": "id_16a8fe4666c86035d16500476c4cdb2a",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_0c5772bae9c98390f3280151caf74ea5",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "9aeea0f71bf44ec3fb40a3bf02a8777d6b68b6a2",
+      "4f08c15bee27f77e4a40637e6ba7f3c5eec090ebb7cbeb9357ecccabece3b08a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "9aeea0f71bf44ec3fb40a3bf02a8777d6b68b6a2",
+      "187e57264a74f6cf1ab6a024a7d33057464ffb66f4d439316e0552356aeb381d",
+      1
+    ],
+    "credential": "id_ce20bf07f2e6bc97f9a0da2bfeb16d1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "503caa836452358f4aecc666582036b0ff9a5ab6",
+      "e898ef1c00d879727f4b9aa5d9afc2a178e045fc938d385665678803ad508e64",
+      1
+    ],
+    "credential": "id_ce20bf07f2e6bc97f9a0da2bfeb16d1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "503caa836452358f4aecc666582036b0ff9a5ab6",
+      "4f08c15bee27f77e4a40637e6ba7f3c5eec090ebb7cbeb9357ecccabece3b08a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "503caa836452358f4aecc666582036b0ff9a5ab6",
+      "187e57264a74f6cf1ab6a024a7d33057464ffb66f4d439316e0552356aeb381d",
+      1
+    ],
+    "credential": "id_ce20bf07f2e6bc97f9a0da2bfeb16d1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "503caa836452358f4aecc666582036b0ff9a5ab6",
+      "e898ef1c00d879727f4b9aa5d9afc2a178e045fc938d385665678803ad508e64",
+      1
+    ],
+    "credential": "id_ce20bf07f2e6bc97f9a0da2bfeb16d1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_d2d5daadbf7f45c8cf97e9c4de945bac",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "ab6e2e2ef8f95517b85d54e63dfb8a30cb8fafe1",
+      "ddeb3748a547cf74e63a17f061793f40402c19f5217a211b096466640cfdf054",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ab6e2e2ef8f95517b85d54e63dfb8a30cb8fafe1",
+      "d48c54c4434058080ac7fbf30af4a88a08415d0456426d30de4f5a82c17f7c9e",
+      1
+    ],
+    "credential": "id_49e7e116740be748730c514ca78ed168",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "7fe1c0242c20b57a6edd25484809e001a87e38dc",
+      "aa02685635ce90c7f8d7e4c9c5de9f73c67e78c52c7e3090acbbe22ec7f56f89",
+      1
+    ],
+    "credential": "id_49e7e116740be748730c514ca78ed168",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "7fe1c0242c20b57a6edd25484809e001a87e38dc",
+      "ddeb3748a547cf74e63a17f061793f40402c19f5217a211b096466640cfdf054",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "7fe1c0242c20b57a6edd25484809e001a87e38dc",
+      "d48c54c4434058080ac7fbf30af4a88a08415d0456426d30de4f5a82c17f7c9e",
+      1
+    ],
+    "credential": "id_49e7e116740be748730c514ca78ed168",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "7fe1c0242c20b57a6edd25484809e001a87e38dc",
+      "aa02685635ce90c7f8d7e4c9c5de9f73c67e78c52c7e3090acbbe22ec7f56f89",
+      1
+    ],
+    "credential": "id_49e7e116740be748730c514ca78ed168",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_c3061a51547ef94b94294b7c43797b0f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "b6e5bb7b430698c4b8f16b91db4b8b01c27bb940",
+      "976b8f895a39e87a25eec09d0bdf0c4f4c3a6208a7199dea89795c8a90b7737a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b6e5bb7b430698c4b8f16b91db4b8b01c27bb940",
+      "ad140df87673868dc94a3c987d686e1d4e103f8a9c70a796ffc8024b14a3990a",
+      1
+    ],
+    "credential": "id_ed0559f364906e8d0e14ff74e5d9aa1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "b8decca27c2d4b3c77b0d27db1536cc796df8e25",
+      "9905d9a3d0e5d200f7524ef5e04f1f519dd69294fb0b7e43275763fea409a76a",
+      1
+    ],
+    "credential": "id_ed0559f364906e8d0e14ff74e5d9aa1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "b8decca27c2d4b3c77b0d27db1536cc796df8e25",
+      "976b8f895a39e87a25eec09d0bdf0c4f4c3a6208a7199dea89795c8a90b7737a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "b8decca27c2d4b3c77b0d27db1536cc796df8e25",
+      "ad140df87673868dc94a3c987d686e1d4e103f8a9c70a796ffc8024b14a3990a",
+      1
+    ],
+    "credential": "id_ed0559f364906e8d0e14ff74e5d9aa1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "b8decca27c2d4b3c77b0d27db1536cc796df8e25",
+      "9905d9a3d0e5d200f7524ef5e04f1f519dd69294fb0b7e43275763fea409a76a",
+      1
+    ],
+    "credential": "id_ed0559f364906e8d0e14ff74e5d9aa1c",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_6ca5decda8c0fc172fb455172f673778",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "22bbb226c03c64b4f777188a3e5a348da008d948",
+      "ff9fcd0ddd605d27107d1971082da6b661e6652c0b187de2e7da3cb0a04f9207",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "22bbb226c03c64b4f777188a3e5a348da008d948",
+      "6ae62fc27d78088bc0f218d2319dcb7adec56125eb47284214b9536e99403c27",
+      1
+    ],
+    "credential": "id_99ddef8c68d3d53f3206178d78e7c193",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "5e2ed0557083b9e9c17afaec2c313f2330eced3f",
+      "32413a8fd88ab86bf56811504cd2c4a8149840357c9c33a7b3056331c9ce16f3",
+      1
+    ],
+    "credential": "id_99ddef8c68d3d53f3206178d78e7c193",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "5e2ed0557083b9e9c17afaec2c313f2330eced3f",
+      "ff9fcd0ddd605d27107d1971082da6b661e6652c0b187de2e7da3cb0a04f9207",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "5e2ed0557083b9e9c17afaec2c313f2330eced3f",
+      "6ae62fc27d78088bc0f218d2319dcb7adec56125eb47284214b9536e99403c27",
+      1
+    ],
+    "credential": "id_99ddef8c68d3d53f3206178d78e7c193",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "5e2ed0557083b9e9c17afaec2c313f2330eced3f",
+      "32413a8fd88ab86bf56811504cd2c4a8149840357c9c33a7b3056331c9ce16f3",
+      1
+    ],
+    "credential": "id_99ddef8c68d3d53f3206178d78e7c193",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_82e1802159ddeb5be6b1fb6150117b84",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "7e2dc25d5c7c52a542e2bae00dc47d890bad17f8",
+      "d311500c708aa8664ab1e4c86c4231cfe621c80e54e790704bf8b7d3c58bdd88",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "7e2dc25d5c7c52a542e2bae00dc47d890bad17f8",
+      "97f10f4f69b43236d72c1256a7c762c961f3eb84b73613c2b588a97e0f526e64",
+      1
+    ],
+    "credential": "id_7a85f7032798b2d63cb3655e96f47af7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "45623985fef81edfb80c5644f3bdf0cba67c73f9",
+      "c4cda60739207548946b519ee4bc9d03bebe9c08067cc8dac2bd91eaa713e7f3",
+      1
+    ],
+    "credential": "id_7a85f7032798b2d63cb3655e96f47af7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "45623985fef81edfb80c5644f3bdf0cba67c73f9",
+      "d311500c708aa8664ab1e4c86c4231cfe621c80e54e790704bf8b7d3c58bdd88",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "45623985fef81edfb80c5644f3bdf0cba67c73f9",
+      "97f10f4f69b43236d72c1256a7c762c961f3eb84b73613c2b588a97e0f526e64",
+      1
+    ],
+    "credential": "id_7a85f7032798b2d63cb3655e96f47af7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "current",
+      "45623985fef81edfb80c5644f3bdf0cba67c73f9",
+      "c4cda60739207548946b519ee4bc9d03bebe9c08067cc8dac2bd91eaa713e7f3",
+      1
+    ],
+    "credential": "id_7a85f7032798b2d63cb3655e96f47af7",
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "repeated",
+    "fixture": "id_4de07e91de82873173716fa23c71338e",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": true
+  },
+  {
+    "coordinate": [
+      "history",
+      "bf642f49c6213ac5be72911475e6392995a45e96",
+      "8ce50810df1195cc2ac917237107991d997be9c7d2ce91f6c2da351445c8b5c8",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_c6439bc250cb1d7ea153d36949d5a3a3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "d75486df8dd6c96c6776b08854d180afa8f1926f",
+      "33e10d635446922d6f2e0c7b84fd1a12de72a9ab017cdda6299146a9add09c33",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_c6439bc250cb1d7ea153d36949d5a3a3",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "d75486df8dd6c96c6776b08854d180afa8f1926f",
+      "8ce50810df1195cc2ac917237107991d997be9c7d2ce91f6c2da351445c8b5c8",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_c6439bc250cb1d7ea153d36949d5a3a3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "d75486df8dd6c96c6776b08854d180afa8f1926f",
+      "33e10d635446922d6f2e0c7b84fd1a12de72a9ab017cdda6299146a9add09c33",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_c6439bc250cb1d7ea153d36949d5a3a3",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "521cd4deee28deae67572c31f2188bda6887f732",
+      "614729d7543c7431844f444b8dfc650f7832bf1234ff59688fc57d9a4180fd8a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_b2d4d0cbe9f2c69c35d890fe79c25f3d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "4790b3a8eb9d5dc79380cc13701374b59062fa49",
+      "673e11ad9a2faca9866140e3807a7f7e410368941ed3d4bc586b699fe029af62",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_b2d4d0cbe9f2c69c35d890fe79c25f3d",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "4790b3a8eb9d5dc79380cc13701374b59062fa49",
+      "614729d7543c7431844f444b8dfc650f7832bf1234ff59688fc57d9a4180fd8a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_b2d4d0cbe9f2c69c35d890fe79c25f3d",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "4790b3a8eb9d5dc79380cc13701374b59062fa49",
+      "673e11ad9a2faca9866140e3807a7f7e410368941ed3d4bc586b699fe029af62",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_b2d4d0cbe9f2c69c35d890fe79c25f3d",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "884723576e6c455fa59e8ddfec5512223c2ed81c",
+      "3c1eadfda93b6f22b21eb64f805149160de6cae64adc03779a44a3e548a7012a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_05a9aef0e85e334c543013ff0f83c4eb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "3b1b91300759e7c9eb1a0faedc81d9b4a96667f6",
+      "7b4fcfbed28ff312a78cf3007fd38fab8c6c3b391707ce032ae90171693e01d2",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_05a9aef0e85e334c543013ff0f83c4eb",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "3b1b91300759e7c9eb1a0faedc81d9b4a96667f6",
+      "3c1eadfda93b6f22b21eb64f805149160de6cae64adc03779a44a3e548a7012a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_05a9aef0e85e334c543013ff0f83c4eb",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "3b1b91300759e7c9eb1a0faedc81d9b4a96667f6",
+      "7b4fcfbed28ff312a78cf3007fd38fab8c6c3b391707ce032ae90171693e01d2",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_05a9aef0e85e334c543013ff0f83c4eb",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "c424635741eb0cefad66e8e2f53464a246d216f4",
+      "4ccbad33fbfa8d59afc51c26d7c281504312d037e1bfe2acb4c43df39238458c",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_6f2a176a6e8b9c82e3de906b4f739617",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ae5f4a00b1277c7dfd911918bd86f2a2fa2985f7",
+      "533197293ba978fc86079f174ff04e90cef9f6cbe5e767c7df31367d6be95a10",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_6f2a176a6e8b9c82e3de906b4f739617",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "ae5f4a00b1277c7dfd911918bd86f2a2fa2985f7",
+      "4ccbad33fbfa8d59afc51c26d7c281504312d037e1bfe2acb4c43df39238458c",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_6f2a176a6e8b9c82e3de906b4f739617",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "ae5f4a00b1277c7dfd911918bd86f2a2fa2985f7",
+      "533197293ba978fc86079f174ff04e90cef9f6cbe5e767c7df31367d6be95a10",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_6f2a176a6e8b9c82e3de906b4f739617",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "6980171a18d5fc11c2d0d31540770ee6bb93f7b2",
+      "959a9c08dd1f7b8afb7c3518d6e9568d9b49f278c77b4653e6ee4850af832654",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_c8dcca8271c5b589e79226d20169884f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "80b61422adf5bfe44448d190035f194b6be87e10",
+      "9ef7953e368f359794dabb63d76f7b44fea00b97a6f833f4bc8ae3ed89927345",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_c8dcca8271c5b589e79226d20169884f",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "80b61422adf5bfe44448d190035f194b6be87e10",
+      "959a9c08dd1f7b8afb7c3518d6e9568d9b49f278c77b4653e6ee4850af832654",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_c8dcca8271c5b589e79226d20169884f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "80b61422adf5bfe44448d190035f194b6be87e10",
+      "9ef7953e368f359794dabb63d76f7b44fea00b97a6f833f4bc8ae3ed89927345",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_c8dcca8271c5b589e79226d20169884f",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "907429e0c3ac403f44875a139097ee167ee1a7af",
+      "30157aee72d594f3416235ee22bd7ddf921a44fac6681573c213b70ef159dd35",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_87e2e2c321cb0dc48015c995d63bf562",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b42c7c06210649310bb36584dcda5c5a0566696f",
+      "642b81afbb5d210587eb57b84b5b043588268097329437272c93fa879a8d85ad",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_87e2e2c321cb0dc48015c995d63bf562",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "b42c7c06210649310bb36584dcda5c5a0566696f",
+      "30157aee72d594f3416235ee22bd7ddf921a44fac6681573c213b70ef159dd35",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_87e2e2c321cb0dc48015c995d63bf562",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "b42c7c06210649310bb36584dcda5c5a0566696f",
+      "642b81afbb5d210587eb57b84b5b043588268097329437272c93fa879a8d85ad",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_87e2e2c321cb0dc48015c995d63bf562",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "9455c927d4741b358000b8901eb042446583b1d1",
+      "7b67cf5b5dc9d356802f326a811eff22105bee2a6c06a753016884b311ec2c35",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_55a44805db9d5a56216510ca3f2227e1",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "9eff6fbb24c3f80983a5fff99a6890c4e955258c",
+      "a776747a6de5f0da8099f6b6014a2d1f99cd30714d88ee4b1e6e7ba43231ddad",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_55a44805db9d5a56216510ca3f2227e1",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "9eff6fbb24c3f80983a5fff99a6890c4e955258c",
+      "7b67cf5b5dc9d356802f326a811eff22105bee2a6c06a753016884b311ec2c35",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "clean",
+    "fixture": "id_55a44805db9d5a56216510ca3f2227e1",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "9eff6fbb24c3f80983a5fff99a6890c4e955258c",
+      "a776747a6de5f0da8099f6b6014a2d1f99cd30714d88ee4b1e6e7ba43231ddad",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": false
+    },
+    "family": "clean",
+    "fixture": "id_55a44805db9d5a56216510ca3f2227e1",
+    "p1_rule_types": [],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "e0538d3e787f629a02fb26cd7583aa3265789322",
+      "6934e386ecc876cdffab76c9ec5e83feab1133c3eb82c9aa9bfb8bdcf50cbe63",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_9c9771c99fc75f1085f839edd076018f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "70e847fae9b197e2d351855aa7ed388e954beba3",
+      "0c03ef8d4277614aa66d9b9a4717d76ac3f2835a92474dba5199cba45623921a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_9c9771c99fc75f1085f839edd076018f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "70e847fae9b197e2d351855aa7ed388e954beba3",
+      "6934e386ecc876cdffab76c9ec5e83feab1133c3eb82c9aa9bfb8bdcf50cbe63",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_9c9771c99fc75f1085f839edd076018f",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "70e847fae9b197e2d351855aa7ed388e954beba3",
+      "0c03ef8d4277614aa66d9b9a4717d76ac3f2835a92474dba5199cba45623921a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_9c9771c99fc75f1085f839edd076018f",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "b45bf5fa73bcfa7571b2d9e40182d4edede0297c",
+      "11ce97aeb429c623d3cec198faa2ac1c38092fa42e49320a4f78f876a8464dfe",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b8888fe1b7000bffd2d9b457e97a77ce",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "f416776e6a1467bbc6da6b3bc13c2e1b9f938215",
+      "d672097e244efc8c52ccabc5266548986b25ba5542bc6c742bb988fa3f4e24ce",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b8888fe1b7000bffd2d9b457e97a77ce",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "f416776e6a1467bbc6da6b3bc13c2e1b9f938215",
+      "11ce97aeb429c623d3cec198faa2ac1c38092fa42e49320a4f78f876a8464dfe",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b8888fe1b7000bffd2d9b457e97a77ce",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "f416776e6a1467bbc6da6b3bc13c2e1b9f938215",
+      "d672097e244efc8c52ccabc5266548986b25ba5542bc6c742bb988fa3f4e24ce",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b8888fe1b7000bffd2d9b457e97a77ce",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "d1664fdd1e645fe1de173de78ebff04482d3a2e3",
+      "d829ce957d5f14aecd2b0910f7ece012191d637387c51ae703227e59dd62649f",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_e0eaffc8265657b9402ba05ebc2d84b3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "8b20307076e19bfca66339e2132dd89be273dfb0",
+      "43cd31b2d30765f0c99519ddaa50c430e44838ced7ea874d08575d454d36e856",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_e0eaffc8265657b9402ba05ebc2d84b3",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "8b20307076e19bfca66339e2132dd89be273dfb0",
+      "d829ce957d5f14aecd2b0910f7ece012191d637387c51ae703227e59dd62649f",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_e0eaffc8265657b9402ba05ebc2d84b3",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "8b20307076e19bfca66339e2132dd89be273dfb0",
+      "43cd31b2d30765f0c99519ddaa50c430e44838ced7ea874d08575d454d36e856",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_e0eaffc8265657b9402ba05ebc2d84b3",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "8bbe4e74d71e5de2ac806d54b72c1d0a29685a35",
+      "db07b6eb63683924fad4806550490f0c8bb4216fc52d074957c2cfd475525113",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_fe405d6467509ca6c6d1f78d19b69b06",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "078fb86c5a88b3577ef6c07695de9433ecca8985",
+      "efef2674231711591c6454b927e56c9efd4ba8cf0bbabb172c7d182665ed3e40",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_fe405d6467509ca6c6d1f78d19b69b06",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "078fb86c5a88b3577ef6c07695de9433ecca8985",
+      "db07b6eb63683924fad4806550490f0c8bb4216fc52d074957c2cfd475525113",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_fe405d6467509ca6c6d1f78d19b69b06",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "078fb86c5a88b3577ef6c07695de9433ecca8985",
+      "efef2674231711591c6454b927e56c9efd4ba8cf0bbabb172c7d182665ed3e40",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_fe405d6467509ca6c6d1f78d19b69b06",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "fd23ab795546be378b8f243a78e580c5204b1f90",
+      "ef9bce3476e353273b209ff1428b5693dfc00e6cb0a0fdb28b28438f82d334c6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_80620941450f99374b33f14db8c75942",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "c7b2baf5d836679ff49a81dccdf89d80e0d75167",
+      "fdfc77f2f7c37fa0f6946b950ecf93aa9ba1cb93427c118ef4ebb53ee4839bb2",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_80620941450f99374b33f14db8c75942",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "c7b2baf5d836679ff49a81dccdf89d80e0d75167",
+      "ef9bce3476e353273b209ff1428b5693dfc00e6cb0a0fdb28b28438f82d334c6",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_80620941450f99374b33f14db8c75942",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "c7b2baf5d836679ff49a81dccdf89d80e0d75167",
+      "fdfc77f2f7c37fa0f6946b950ecf93aa9ba1cb93427c118ef4ebb53ee4839bb2",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_80620941450f99374b33f14db8c75942",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "c65e09bd4cf5021a43aff6ec7173f949c60c9ba4",
+      "4cc58976e97bfa40296b2b42f7c856f1334fb64915690321bc66ac11d16768e1",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b80cecfb35afabf67d0a53039245bdc0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "ba766ab314fc49e452fc783e571c039c199325e3",
+      "a4f76fe810c6d92d970504b61f9b709193d7a65b8d83da765c7e01595d31a4b7",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b80cecfb35afabf67d0a53039245bdc0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "ba766ab314fc49e452fc783e571c039c199325e3",
+      "4cc58976e97bfa40296b2b42f7c856f1334fb64915690321bc66ac11d16768e1",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b80cecfb35afabf67d0a53039245bdc0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "ba766ab314fc49e452fc783e571c039c199325e3",
+      "a4f76fe810c6d92d970504b61f9b709193d7a65b8d83da765c7e01595d31a4b7",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_b80cecfb35afabf67d0a53039245bdc0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "2fec11231e67f39113b25cc6537600714f398603",
+      "74f5b6723308b3f816afd61d269dd61297b922cfbbd54bef34664caa00647f7f",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_c35448a1a67636a8d74a5e6321e40fd0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "history",
+      "dac0cf6a7d3d8e364975e14697d9ffeacf33fec9",
+      "b5a08b9196a6b68bf4566d65d962922748c93766ef4848885385550de589af8a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_c35448a1a67636a8d74a5e6321e40fd0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "dac0cf6a7d3d8e364975e14697d9ffeacf33fec9",
+      "74f5b6723308b3f816afd61d269dd61297b922cfbbd54bef34664caa00647f7f",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": false,
+      "B2": false,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_c35448a1a67636a8d74a5e6321e40fd0",
+    "p1_rule_types": [
+      "opaque_configuration"
+    ],
+    "positive": false
+  },
+  {
+    "coordinate": [
+      "current",
+      "dac0cf6a7d3d8e364975e14697d9ffeacf33fec9",
+      "b5a08b9196a6b68bf4566d65d962922748c93766ef4848885385550de589af8a",
+      1
+    ],
+    "credential": null,
+    "decision": {
+      "B1": true,
+      "B2": true,
+      "P1": true
+    },
+    "family": "lookalike",
+    "fixture": "id_c35448a1a67636a8d74a5e6321e40fd0",
+    "p1_rule_types": [
+      "github_pat"
+    ],
+    "positive": false
+  }
+]

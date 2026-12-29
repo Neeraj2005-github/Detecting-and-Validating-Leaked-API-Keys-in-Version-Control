@@ -1,0 +1,17 @@
+arm,expected,decision,count
+M1,Positive,Alert,815
+M1,Positive,Suppress,81
+M1,Negative,Alert,921
+M1,Negative,Suppress,423
+M2,Positive,Alert,850
+M2,Positive,Suppress,46
+M2,Negative,Alert,1268
+M2,Negative,Suppress,76
+M3,Positive,Alert,787
+M3,Positive,Suppress,109
+M3,Negative,Alert,885
+M3,Negative,Suppress,459
+M4,Positive,Alert,731
+M4,Positive,Suppress,165
+M4,Negative,Alert,855
+M4,Negative,Suppress,489

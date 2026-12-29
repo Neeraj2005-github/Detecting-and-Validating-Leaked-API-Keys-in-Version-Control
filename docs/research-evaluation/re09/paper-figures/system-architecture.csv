@@ -1,0 +1,16 @@
+from,to,meaning
+Tracked Git,P1 scanner,source / refs
+P1 scanner,"Operator API
+and workbench",masked findings
+"Isolated local
+issuer","EGLR
+reconciliation",issuer facts
+"EGLR
+reconciliation","Operational
+SQLite journal",atomic decision
+"Operational
+SQLite journal","Operator API
+and workbench",audit
+"Frozen research
+catalog","Offline scoring
+and analysis",sealed inputs

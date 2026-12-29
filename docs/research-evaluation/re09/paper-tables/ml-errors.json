@@ -1,0 +1,737 @@
+[
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "public_identifier",
+    "n": 91
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "public_identifier",
+    "n": 94
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "public_identifier",
+    "n": 90
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "unissued_lookalike",
+    "n": 78
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "public_identifier",
+    "n": 99
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "unissued_lookalike",
+    "n": 69
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "public_identifier",
+    "n": 91
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "public_identifier",
+    "n": 94
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "public_identifier",
+    "n": 105
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "unissued_lookalike",
+    "n": 63
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "public_identifier",
+    "n": 99
+  },
+  {
+    "arm": "M0",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "unissued_lookalike",
+    "n": 69
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "bootstrap-signature",
+    "kind": "issuer_fixture",
+    "n": 25
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "public_identifier",
+    "n": 47
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "broker-material",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "public_identifier",
+    "n": 43
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "unissued_lookalike",
+    "n": 72
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "device-passphrase",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "public_identifier",
+    "n": 54
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "opaque-service",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "public_identifier",
+    "n": 46
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "unissued_lookalike",
+    "n": 68
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "postgres-bridge",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "public_identifier",
+    "n": 55
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "unissued_lookalike",
+    "n": 72
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "redis-bridge",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "public_identifier",
+    "n": 63
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "unissued_lookalike",
+    "n": 68
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "regional-session",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "public_identifier",
+    "n": 74
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "unissued_lookalike",
+    "n": 56
+  },
+  {
+    "arm": "M1",
+    "error": "FN",
+    "family": "repository-bot",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "public_identifier",
+    "n": 67
+  },
+  {
+    "arm": "M1",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "unissued_lookalike",
+    "n": 62
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "public_identifier",
+    "n": 89
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "public_identifier",
+    "n": 91
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M2",
+    "error": "FN",
+    "family": "device-passphrase",
+    "kind": "issuer_fixture",
+    "n": 17
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "public_identifier",
+    "n": 89
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "unissued_lookalike",
+    "n": 42
+  },
+  {
+    "arm": "M2",
+    "error": "FN",
+    "family": "opaque-service",
+    "kind": "issuer_fixture",
+    "n": 3
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "public_identifier",
+    "n": 94
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "unissued_lookalike",
+    "n": 66
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "public_identifier",
+    "n": 87
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "public_identifier",
+    "n": 90
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M2",
+    "error": "FN",
+    "family": "regional-session",
+    "kind": "issuer_fixture",
+    "n": 18
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "public_identifier",
+    "n": 102
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "unissued_lookalike",
+    "n": 53
+  },
+  {
+    "arm": "M2",
+    "error": "FN",
+    "family": "repository-bot",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "public_identifier",
+    "n": 98
+  },
+  {
+    "arm": "M2",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "unissued_lookalike",
+    "n": 65
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "bootstrap-signature",
+    "kind": "issuer_fixture",
+    "n": 6
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "public_identifier",
+    "n": 48
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "unissued_lookalike",
+    "n": 68
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "broker-material",
+    "kind": "issuer_fixture",
+    "n": 3
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "public_identifier",
+    "n": 55
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "device-passphrase",
+    "kind": "issuer_fixture",
+    "n": 6
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "public_identifier",
+    "n": 45
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "unissued_lookalike",
+    "n": 60
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "opaque-service",
+    "kind": "issuer_fixture",
+    "n": 2
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "public_identifier",
+    "n": 58
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "unissued_lookalike",
+    "n": 69
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "public_identifier",
+    "n": 49
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "public_identifier",
+    "n": 43
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "regional-session",
+    "kind": "issuer_fixture",
+    "n": 90
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "public_identifier",
+    "n": 43
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "unissued_lookalike",
+    "n": 15
+  },
+  {
+    "arm": "M3",
+    "error": "FN",
+    "family": "repository-bot",
+    "kind": "issuer_fixture",
+    "n": 2
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "public_identifier",
+    "n": 39
+  },
+  {
+    "arm": "M3",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "unissued_lookalike",
+    "n": 68
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "bootstrap-signature",
+    "kind": "issuer_fixture",
+    "n": 8
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "public_identifier",
+    "n": 45
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "bootstrap-signature",
+    "kind": "unissued_lookalike",
+    "n": 62
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "broker-material",
+    "kind": "issuer_fixture",
+    "n": 3
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "public_identifier",
+    "n": 51
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "broker-material",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "device-passphrase",
+    "kind": "issuer_fixture",
+    "n": 18
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "public_identifier",
+    "n": 42
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "device-passphrase",
+    "kind": "unissued_lookalike",
+    "n": 77
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "opaque-service",
+    "kind": "issuer_fixture",
+    "n": 1
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "public_identifier",
+    "n": 55
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "opaque-service",
+    "kind": "unissued_lookalike",
+    "n": 69
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "postgres-bridge",
+    "kind": "issuer_fixture",
+    "n": 25
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "public_identifier",
+    "n": 39
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "postgres-bridge",
+    "kind": "unissued_lookalike",
+    "n": 76
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "redis-bridge",
+    "kind": "issuer_fixture",
+    "n": 24
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "public_identifier",
+    "n": 37
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "redis-bridge",
+    "kind": "unissued_lookalike",
+    "n": 74
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "regional-session",
+    "kind": "issuer_fixture",
+    "n": 79
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "public_identifier",
+    "n": 36
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "regional-session",
+    "kind": "unissued_lookalike",
+    "n": 17
+  },
+  {
+    "arm": "M4",
+    "error": "FN",
+    "family": "repository-bot",
+    "kind": "issuer_fixture",
+    "n": 7
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "public_identifier",
+    "n": 36
+  },
+  {
+    "arm": "M4",
+    "error": "FP",
+    "family": "repository-bot",
+    "kind": "unissued_lookalike",
+    "n": 65
+  }
+]

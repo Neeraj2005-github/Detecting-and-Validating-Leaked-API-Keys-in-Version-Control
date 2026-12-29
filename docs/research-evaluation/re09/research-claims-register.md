@@ -1,0 +1,17 @@
+# Research claims register
+
+| ID | Proposed claim | Disposition | Evidence and domain |
+|---|---|---|---|
+| C1 | On the 56 authored positives, P1 matched 56 historical coordinates versus original CP1's 48 and Gitleaks' 49. | Supported | [Paired scan analysis](detection-error-analysis.md) |
+| C2 | The extra Gitleaks comparison hits recover additional distinct credentials. | Unsupported | Both recover 42/42 distinct positives and 21/21 history-only. [Unit breakdown](detection-error-analysis.md) |
+| C3 | P1's detection trade-off supports a general review queue. | Unsupported | 63/70 clean controls flagged and CP1 precision/FPR targets missed. Operational burden requires separate measurement. [Alarm diagnostics](detection-error-analysis.md) |
+| C4 | Frozen RF improves suppression while preserving required recall. | Unsupported | 87.83% recall, F1 .613 vs .619 and −.12 pp FDR with exploratory interval including zero. [Model evaluation](ml-generalization-analysis.md) |
+| C5 | Frozen RF ranks these candidates better than the other learned arms using AUC and AP. | Supported | ROC AUC .622 and AP .535 on the fixed evaluation set. [Model evaluation](ml-generalization-analysis.md) |
+| C6 | EGLR reduces unsafe acceptance on paired controlled evidence without losing observed complete-case acceptance. | Supported | 0/220 vs 106/220 unsafe initially, both 60/60 correct. At all checkpoints 0/240 vs 126/240 unsafe, both 100/100 correct. [Lifecycle outcomes](eglr-formal-model.md) |
+| C7 | EGLR records invalidation during reevaluation and preserves scoped evidence history. | Supported | 20/20 required reopenings, 0/20 neutral false reopenings and implementation-derived transition rule. [State model](eglr-formal-model.md) |
+| C8 | Individual safety gates have measurable effects in deliberately distinguishing conditions. | Supported | Frozen diagnostic removals expose the matching failures. A8 removes notifications while preserving eligibility, and removal effects overlap in A1, A6 and A7a. [Ablation](ablation-study.md) |
+| C9 | Seven-state local validity interpretation matches the controlled reference and supports a general validity claim. | Partially supported | 320/320 first and 380/380 nested matches support the controlled scope. Provider-facing and independently labeled behavior remain open. [Validity evidence](../re08/lifecycle-evaluation.md) |
+| C10 | Local execution supports practical latency for the studied packed workload. | Partially supported | RE-07 packed 100-commit median and P95 meet five seconds. Earlier distinct-path case misses and RE-08 uses a small timing workload. [Performance](report.md) |
+| C11 | EGLR proves zero probability of unsafe closure and established completeness across real-world lifecycle cases. | Unsupported | Finite synthetic observations, restricted authority model and no externally established population. [Validity threats](threats-to-validity.md) |
+| C12 | This release has independently demonstrated real-world generalization, passed university grading or is proven suitable for production. | Requires independent evaluation | No signed custody, approved adjudication, accepted resource envelope or production-effect evidence. [Gate reconciliation](university-kpi-reconciliation.md) |
+| C13 | EGLR operationalizes and evaluates a joint evidence predicate and evaluated reopening on shared prefixes. | Supported | Narrow implementation and experiment claim. Worldwide priority is unestablished. [Novelty](novelty-assessment.md) |

@@ -1,0 +1,16 @@
+from,to,meaning
+"Scoped evidence
+prefix","Verify scope,
+source and time",canonicalize
+"Verify scope,
+source and time","Resolve revisions,
+freshness, conflicts",eligible facts
+"Resolve revisions,
+freshness, conflicts","Evaluate
+required gates",resolved facts
+"Evaluate
+required gates","Compare prior
+eligibility",decision
+"Compare prior
+eligibility","Append decision
+and transition",atomic append
