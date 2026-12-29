@@ -1,0 +1,156 @@
+{
+  "additional_experiments_run": false,
+  "external_status": {
+    "external_generalization": "unestablished",
+    "independent_evaluation": "pending",
+    "production_readiness": "unestablished",
+    "re10": "pending manual review",
+    "university_acceptance": "hold"
+  },
+  "final_document_sha256_excluding_receipt": {
+    "corrected-research-claims.md": "e9336ef75cc825ee8bbf267ce1539b4b88745ddd19e38c02f460d4da1c60a124",
+    "correction-register.md": "6fa326af2520ca270129efd84ea288514df0a00e0d51e24a2d617d9b4ea9831d",
+    "final-contribution-statement.md": "27b3d1e393f985f98b2c76b60589b813a1b23ce362cbc2414b475ae8b8aad327",
+    "limitations-register.md": "2cfd8d1cea8d3837ea5c5d62d94471aa9266cb94f0ef360a4744f9ac2c638d9b",
+    "manuscript-evidence-map.md": "2c526511f7a714f4750dad0600d066fc6aa0be30d2f2793d63dd5dea56ad893e",
+    "publication-readiness.md": "6007612042101ec0aec00e0d111214d24ba47839ddc4535389da0782f2147514"
+  },
+  "frozen_manifest_sha256": {
+    "docs/research-evaluation/re07/experimental-freeze-manifest.json": "177a60d592ed7ef2f32094f24a3dad1a041d2d5675ee87785ad6af8e68b52701",
+    "docs/research-evaluation/re08/reproducibility-manifest.json": "7e5fc78936162cb021166504240cfe05b095f9879e3cff3629df5b6b42d6eed2",
+    "docs/research-evaluation/re09/reproducibility-manifest.json": "9d82ee8184c122e901ca26904c838a92a48451db7294a55244c4bd4c59b8bb8f"
+  },
+  "git_index_changes": 0,
+  "local_links_verified": 141,
+  "model_or_detector_changes": false,
+  "new_deliverables": [
+    "docs/research-evaluation/re09/final-review/correction-register.md",
+    "docs/research-evaluation/re09/final-review/corrected-research-claims.md",
+    "docs/research-evaluation/re09/final-review/final-contribution-statement.md",
+    "docs/research-evaluation/re09/final-review/manuscript-evidence-map.md",
+    "docs/research-evaluation/re09/final-review/limitations-register.md",
+    "docs/research-evaluation/re09/final-review/publication-readiness.md",
+    "docs/research-evaluation/re09/final-review/preservation-receipt.json"
+  ],
+  "prior_critical_review_run_sha256": {
+    "review-crosscheck.json": "7a4e18d407fb97721eb4a6ab084e5c6d16e26922ea763be325be385c161d0b19",
+    "review_crosscheck.py": "294d12b88f56926386ea5c44cb71be08b93c28efb7b55a01d53c8773b9a40be8"
+  },
+  "prior_critical_review_sha256": {
+    "claims-audit.md": "176327f7d5aab0311cbf05ecb2edaf38ee5ee9479df2902d9f6c52371a6a3ddd",
+    "novelty-audit.md": "a768d2c24b354ac3be7f4d9de47ce47a38eee5e5ee166f37224845a7cf3b324d",
+    "prioritized-corrections.md": "ebb5a04de84a122eefda7ad5a6d26d634604152c31fb5a136404f928747bbcc5",
+    "publication-readiness.md": "03ba05026ce15d6ac6bbb70affb26094cc234b5bc1a2df80d1b66cd08db15f01",
+    "reviewer-report.md": "3d39e8c1e2d54897c5c4bdb80f8f2217406e66ff8ec3714c0701e8eb0a85b96a",
+    "statistical-audit.md": "00665ab29dc3fcb97b717c3856d2cec28896953098cb6e76ca1a505d6152ffaa"
+  },
+  "regression_tests": {
+    "reason": "No implementation or analysis code changed. Existing raw-evidence replay and deliverable checks were run.",
+    "run": false
+  },
+  "saved_data_replay": {
+    "checked_journal_rows": 380,
+    "journal_transitions": {
+      "INITIAL": 320,
+      "RECOVERED": 20,
+      "REEVALUATED": 20,
+      "REOPENED": 20
+    },
+    "matches_original_result_bytes": true,
+    "method": "Unchanged reviewer script joined stored predictions to sealed oracles and recomputed scores and family resampling. Journal records were checked in immutable read-only SQLite mode.",
+    "original_run": "runtime/experiments/v1/re09-critical-review-20261229T043625419992Z-kjcgjeg2",
+    "replay_script_sha256": "294d12b88f56926386ea5c44cb71be08b93c28efb7b55a01d53c8773b9a40be8",
+    "reproduced_metrics": {
+      "candidate": {
+        "m1_f1": 0.6193009118541033,
+        "m1_unissued_lookalikes_flagged": 472,
+        "rf_f1": 0.6129283489096573,
+        "rf_recall": 0.8783482142857143,
+        "rf_recall_floor": 0.98,
+        "rf_unissued_lookalikes_flagged": 505,
+        "unissued_lookalike_denominator": 581
+      },
+      "history": {
+        "clean_control_denominator": 70,
+        "cp1_tp": 48,
+        "extra_p1_rename_destinations": 7,
+        "gitleaks_clean_controls_flagged": 7,
+        "gitleaks_tp": 49,
+        "p1_and_gitleaks_history_only_hits_each": 21,
+        "p1_and_gitleaks_identity_hits_each": 42,
+        "p1_clean_controls_flagged": 63,
+        "p1_tp": 56,
+        "positive_denominator": 56
+      },
+      "lifecycle": {
+        "exploratory_family_resampled_95_percent_interval": [
+          -0.7545454545454545,
+          -0.20909090909090908
+        ],
+        "incomplete_case_families": 11,
+        "initial": {
+          "L3/complete": 60,
+          "L3/hold": 106,
+          "L3/not_applicable": 0,
+          "L4/complete": 60,
+          "L4/hold": 0,
+          "L4/not_applicable": 0,
+          "V1/exact": 280,
+          "V2/exact": 320,
+          "complete": 60,
+          "hold": 220,
+          "not_applicable": 40
+        },
+        "nested": {
+          "L3/complete": 100,
+          "L3/hold": 126,
+          "L3/not_applicable": 0,
+          "L4/complete": 100,
+          "L4/hold": 0,
+          "L4/not_applicable": 0,
+          "V1/exact": 320,
+          "V2/exact": 380,
+          "complete": 100,
+          "hold": 240,
+          "not_applicable": 40
+        },
+        "paired_bootstrap_draws": 2000,
+        "paired_bootstrap_seed": 13704,
+        "paired_effect": -0.4818181818181818,
+        "required_withdrawal_reopenings": 20,
+        "withdrawal_families": 1,
+        "withdrawal_reopenings": 20
+      }
+    },
+    "result_sha256": "7a4e18d407fb97721eb4a6ab084e5c6d16e26922ea763be325be385c161d0b19",
+    "run": "runtime/experiments/v1/re09-final-review-verification-20261229T062831860811Z-cfxk2lbp"
+  },
+  "schema_version": 1,
+  "scope": "RE-09 final research corrections; documentation only",
+  "scoring_errors_found": false,
+  "source_revision": "f52b0fb60fa8e37bb7cb6406fa9ca5c40c9bc820",
+  "starting_git_status": [
+    "?? docs/research-evaluation/re09/critical-review/claims-audit.md",
+    "?? docs/research-evaluation/re09/critical-review/novelty-audit.md",
+    "?? docs/research-evaluation/re09/critical-review/prioritized-corrections.md",
+    "?? docs/research-evaluation/re09/critical-review/publication-readiness.md",
+    "?? docs/research-evaluation/re09/critical-review/reviewer-report.md",
+    "?? docs/research-evaluation/re09/critical-review/statistical-audit.md"
+  ],
+  "status": "verified",
+  "tracked_worktree_changes": 0,
+  "upstream_inventory_changed_paths": [],
+  "verified_at_utc": "2026-12-29T06:36:03+00:00",
+  "verified_inventory_counts_overlapping": {
+    "re08_code": 6,
+    "re08_paper": 60,
+    "re08_raw": 30,
+    "re08_seal": 9,
+    "re09_code": 5,
+    "re09_paper": 115,
+    "re09_run": 11,
+    "release_files": 246,
+    "release_runtime": 22,
+    "upstream": 389
+  }
+}
