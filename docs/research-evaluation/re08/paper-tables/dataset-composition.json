@@ -1,0 +1,76 @@
+[
+  {
+    "approval_id": null,
+    "checksum": "2c2690efc71d90c681e3e308de163dfae40e9cf7a3c4afd3119578121249cd70",
+    "contract": 1,
+    "distinct_credentials": 2240,
+    "excluded": 0,
+    "family": "SG-Detection",
+    "id": 1,
+    "imported_at": "2026-12-28T14:25:42.488245+00:00",
+    "labels": {
+      "negative": 1344,
+      "positive": 896
+    },
+    "missing_required_labels": [],
+    "policy_hash": "e46a22db7a64487aeeda7b4032a7e615883b676e0cf683b821aa242c6dbab7a6",
+    "purpose": "research",
+    "repository_groups": 112,
+    "sample_count": 2240,
+    "scope": "sealed_same_team_synthetic_holdout",
+    "source": "synthetic",
+    "source_id": "id_c717c5e6488a6b58aa4d0633e353f9af",
+    "status": "imported",
+    "version": 4
+  },
+  {
+    "approval_id": null,
+    "checksum": "517c456cdf7c4cb37a7c59654f92dc7e4b0401f43977a8ba8bdf2aad36ba7497",
+    "contract": 1,
+    "distinct_credentials": 112,
+    "excluded": 0,
+    "family": "SG-History",
+    "id": 2,
+    "imported_at": "2026-12-28T14:25:42.702033+00:00",
+    "labels": {
+      "clean": 140,
+      "exposed": 84
+    },
+    "missing_required_labels": [],
+    "policy_hash": "e46a22db7a64487aeeda7b4032a7e615883b676e0cf683b821aa242c6dbab7a6",
+    "purpose": "research",
+    "repository_groups": 56,
+    "sample_count": 224,
+    "scope": "sealed_same_team_synthetic_holdout",
+    "source": "synthetic",
+    "source_id": "id_406637aa60bcde9c5c6d0befa76a6035",
+    "status": "imported",
+    "version": 4
+  },
+  {
+    "approval_id": null,
+    "checksum": "bb8cb5d0db308655576cbb4b1a8acd534e44d36cf5fca11ffc3fdc3c3a50d077",
+    "contract": 1,
+    "distinct_credentials": 320,
+    "excluded": 0,
+    "family": "SG-Lifecycle",
+    "id": 3,
+    "imported_at": "2026-12-28T14:25:42.776664+00:00",
+    "labels": {
+      "active": 20,
+      "blocked": 20,
+      "inactive": 180,
+      "unknown": 100
+    },
+    "missing_required_labels": [],
+    "policy_hash": "e46a22db7a64487aeeda7b4032a7e615883b676e0cf683b821aa242c6dbab7a6",
+    "purpose": "research",
+    "repository_groups": 320,
+    "sample_count": 320,
+    "scope": "sealed_same_team_synthetic_holdout",
+    "source": "synthetic",
+    "source_id": "id_18df3a91a17f4e4589d97cc9afed3d88",
+    "status": "imported",
+    "version": 5
+  }
+]

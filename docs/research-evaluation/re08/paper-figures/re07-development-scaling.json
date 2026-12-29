@@ -1,0 +1,402 @@
+[
+  {
+    "arm": "after",
+    "commits": 10,
+    "complete": 5,
+    "coordinate_signatures": [
+      "b33396ae17c439fd9383de284726cff353e293f157c59f2077cae2f3dd803b7b"
+    ],
+    "coverage_signatures": [
+      "c80699de4e97d2c2ebe4698fc284f1c2a4dbb9de62c50211260ffd185ade5737"
+    ],
+    "exact": 5,
+    "expected_occurrences": 233,
+    "max_sampled_tree_bytes": 92024832,
+    "median_commits_per_second": 10.667415376992812,
+    "median_ms": 937.4342000000979,
+    "median_sampled_tree_cpu_ms": 1046.875,
+    "p95_ms": 2023.4216999999262,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "before",
+    "commits": 10,
+    "complete": 5,
+    "coordinate_signatures": [
+      "b33396ae17c439fd9383de284726cff353e293f157c59f2077cae2f3dd803b7b"
+    ],
+    "coverage_signatures": [
+      "c80699de4e97d2c2ebe4698fc284f1c2a4dbb9de62c50211260ffd185ade5737"
+    ],
+    "exact": 5,
+    "expected_occurrences": 233,
+    "max_sampled_tree_bytes": 92295168,
+    "median_commits_per_second": 6.985042579073385,
+    "median_ms": 1431.630499999983,
+    "median_sampled_tree_cpu_ms": 1203.125,
+    "p95_ms": 1886.3565999999537,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "after",
+    "commits": 10,
+    "complete": 10,
+    "coordinate_signatures": [
+      "b33396ae17c439fd9383de284726cff353e293f157c59f2077cae2f3dd803b7b"
+    ],
+    "coverage_signatures": [
+      "c80699de4e97d2c2ebe4698fc284f1c2a4dbb9de62c50211260ffd185ade5737"
+    ],
+    "exact": 10,
+    "expected_occurrences": 233,
+    "max_sampled_tree_bytes": 94605312,
+    "median_commits_per_second": 11.925473677099117,
+    "median_ms": 838.7589499999422,
+    "median_sampled_tree_cpu_ms": 1015.625,
+    "p95_ms": 4494.493780000016,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "before",
+    "commits": 10,
+    "complete": 10,
+    "coordinate_signatures": [
+      "b33396ae17c439fd9383de284726cff353e293f157c59f2077cae2f3dd803b7b"
+    ],
+    "coverage_signatures": [
+      "c80699de4e97d2c2ebe4698fc284f1c2a4dbb9de62c50211260ffd185ade5737"
+    ],
+    "exact": 10,
+    "expected_occurrences": 233,
+    "max_sampled_tree_bytes": 94654464,
+    "median_commits_per_second": 8.927064470071585,
+    "median_ms": 1120.6007000000682,
+    "median_sampled_tree_cpu_ms": 1031.25,
+    "p95_ms": 1292.0270150000306,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "after",
+    "commits": 50,
+    "complete": 5,
+    "coordinate_signatures": [
+      "bb8675f6144e74e0950a132e1a2307b0a4ee0e7ff5ceca395dc6286712f8a69f"
+    ],
+    "coverage_signatures": [
+      "866838f35de9243ac3eaa6c52babbd4928bb88e9ca63622e369f160fd227a273"
+    ],
+    "exact": 5,
+    "expected_occurrences": 313,
+    "max_sampled_tree_bytes": 92078080,
+    "median_commits_per_second": 50.18137052749658,
+    "median_ms": 996.3857000000189,
+    "median_sampled_tree_cpu_ms": 890.625,
+    "p95_ms": 1701.2045999999827,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "before",
+    "commits": 50,
+    "complete": 5,
+    "coordinate_signatures": [
+      "bb8675f6144e74e0950a132e1a2307b0a4ee0e7ff5ceca395dc6286712f8a69f"
+    ],
+    "coverage_signatures": [
+      "866838f35de9243ac3eaa6c52babbd4928bb88e9ca63622e369f160fd227a273"
+    ],
+    "exact": 5,
+    "expected_occurrences": 313,
+    "max_sampled_tree_bytes": 92598272,
+    "median_commits_per_second": 41.24984046624042,
+    "median_ms": 1212.1259000000464,
+    "median_sampled_tree_cpu_ms": 1125.0,
+    "p95_ms": 3824.232880000045,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "after",
+    "commits": 50,
+    "complete": 10,
+    "coordinate_signatures": [
+      "bb8675f6144e74e0950a132e1a2307b0a4ee0e7ff5ceca395dc6286712f8a69f"
+    ],
+    "coverage_signatures": [
+      "866838f35de9243ac3eaa6c52babbd4928bb88e9ca63622e369f160fd227a273"
+    ],
+    "exact": 10,
+    "expected_occurrences": 313,
+    "max_sampled_tree_bytes": 98545664,
+    "median_commits_per_second": 63.412178501530725,
+    "median_ms": 790.518049999946,
+    "median_sampled_tree_cpu_ms": 617.1875,
+    "p95_ms": 1500.854090000064,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "before",
+    "commits": 50,
+    "complete": 10,
+    "coordinate_signatures": [
+      "bb8675f6144e74e0950a132e1a2307b0a4ee0e7ff5ceca395dc6286712f8a69f"
+    ],
+    "coverage_signatures": [
+      "866838f35de9243ac3eaa6c52babbd4928bb88e9ca63622e369f160fd227a273"
+    ],
+    "exact": 10,
+    "expected_occurrences": 313,
+    "max_sampled_tree_bytes": 98373632,
+    "median_commits_per_second": 42.423877548626606,
+    "median_ms": 1181.0328000000254,
+    "median_sampled_tree_cpu_ms": 703.125,
+    "p95_ms": 1698.2307100000296,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "after",
+    "commits": 100,
+    "complete": 5,
+    "coordinate_signatures": [
+      "df1e72d989b4a7e3d4cd401cffe3de2d3cd345dd73508ce984b3e51085330016"
+    ],
+    "coverage_signatures": [
+      "616361a95f53c56562f3b55c1a706bcaba0914dc77d46950b68fdacf9af6c542"
+    ],
+    "exact": 5,
+    "expected_occurrences": 413,
+    "max_sampled_tree_bytes": 92286976,
+    "median_commits_per_second": 120.37837330297407,
+    "median_ms": 830.7139999999436,
+    "median_sampled_tree_cpu_ms": 656.25,
+    "p95_ms": 1384.3554000000038,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "before",
+    "commits": 100,
+    "complete": 5,
+    "coordinate_signatures": [
+      "df1e72d989b4a7e3d4cd401cffe3de2d3cd345dd73508ce984b3e51085330016"
+    ],
+    "coverage_signatures": [
+      "616361a95f53c56562f3b55c1a706bcaba0914dc77d46950b68fdacf9af6c542"
+    ],
+    "exact": 5,
+    "expected_occurrences": 413,
+    "max_sampled_tree_bytes": 92651520,
+    "median_commits_per_second": 57.25514265691263,
+    "median_ms": 1746.5680000000248,
+    "median_sampled_tree_cpu_ms": 1093.75,
+    "p95_ms": 14340.285560000031,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "after",
+    "commits": 100,
+    "complete": 10,
+    "coordinate_signatures": [
+      "df1e72d989b4a7e3d4cd401cffe3de2d3cd345dd73508ce984b3e51085330016"
+    ],
+    "coverage_signatures": [
+      "616361a95f53c56562f3b55c1a706bcaba0914dc77d46950b68fdacf9af6c542"
+    ],
+    "exact": 10,
+    "expected_occurrences": 413,
+    "max_sampled_tree_bytes": 104628224,
+    "median_commits_per_second": 83.0699587721933,
+    "median_ms": 1204.0669000000435,
+    "median_sampled_tree_cpu_ms": 1210.9375,
+    "p95_ms": 3456.0510899999827,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "before",
+    "commits": 100,
+    "complete": 10,
+    "coordinate_signatures": [
+      "df1e72d989b4a7e3d4cd401cffe3de2d3cd345dd73508ce984b3e51085330016"
+    ],
+    "coverage_signatures": [
+      "616361a95f53c56562f3b55c1a706bcaba0914dc77d46950b68fdacf9af6c542"
+    ],
+    "exact": 10,
+    "expected_occurrences": 413,
+    "max_sampled_tree_bytes": 104505344,
+    "median_commits_per_second": 57.13961053801446,
+    "median_ms": 1752.26750000013,
+    "median_sampled_tree_cpu_ms": 1593.75,
+    "p95_ms": 7892.379129999949,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "after",
+    "commits": 500,
+    "complete": 5,
+    "coordinate_signatures": [
+      "9ed623ffca7df411db04246b974d24c470bdf5bceae14204596c33ebc4d7610d"
+    ],
+    "coverage_signatures": [
+      "81cc59d2a2f7db9eaf44563e624b1d085ec1b66131f1fe47c01e27381bac38c6"
+    ],
+    "exact": 5,
+    "expected_occurrences": 1213,
+    "max_sampled_tree_bytes": 98635776,
+    "median_commits_per_second": 288.5699741787474,
+    "median_ms": 1732.682000000068,
+    "median_sampled_tree_cpu_ms": 1859.375,
+    "p95_ms": 3136.2152400000014,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "before",
+    "commits": 500,
+    "complete": 5,
+    "coordinate_signatures": [
+      "9ed623ffca7df411db04246b974d24c470bdf5bceae14204596c33ebc4d7610d"
+    ],
+    "coverage_signatures": [
+      "81cc59d2a2f7db9eaf44563e624b1d085ec1b66131f1fe47c01e27381bac38c6"
+    ],
+    "exact": 5,
+    "expected_occurrences": 1213,
+    "max_sampled_tree_bytes": 98811904,
+    "median_commits_per_second": 170.6386276913994,
+    "median_ms": 2930.1688999998987,
+    "median_sampled_tree_cpu_ms": 2562.5,
+    "p95_ms": 3578.8130200000073,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "after",
+    "commits": 500,
+    "complete": 10,
+    "coordinate_signatures": [
+      "9ed623ffca7df411db04246b974d24c470bdf5bceae14204596c33ebc4d7610d"
+    ],
+    "coverage_signatures": [
+      "81cc59d2a2f7db9eaf44563e624b1d085ec1b66131f1fe47c01e27381bac38c6"
+    ],
+    "exact": 10,
+    "expected_occurrences": 1213,
+    "max_sampled_tree_bytes": 125100032,
+    "median_commits_per_second": 303.92272969388944,
+    "median_ms": 1646.1204500000122,
+    "median_sampled_tree_cpu_ms": 1710.9375,
+    "p95_ms": 2100.6099250000716,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "before",
+    "commits": 500,
+    "complete": 10,
+    "coordinate_signatures": [
+      "9ed623ffca7df411db04246b974d24c470bdf5bceae14204596c33ebc4d7610d"
+    ],
+    "coverage_signatures": [
+      "81cc59d2a2f7db9eaf44563e624b1d085ec1b66131f1fe47c01e27381bac38c6"
+    ],
+    "exact": 10,
+    "expected_occurrences": 1213,
+    "max_sampled_tree_bytes": 125165568,
+    "median_commits_per_second": 247.57794126051908,
+    "median_ms": 2020.877100000007,
+    "median_sampled_tree_cpu_ms": 1898.4375,
+    "p95_ms": 3123.533820000034,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "after",
+    "commits": 1000,
+    "complete": 5,
+    "coordinate_signatures": [
+      "a54d0a70f8c4b899f5351f689e3b847fa3b437a9a47af4f48442aae49712b9e9"
+    ],
+    "coverage_signatures": [
+      "be8052ef36b26e4fe96fa635ea4f944d1f23a86d678960b601764f055722df95"
+    ],
+    "exact": 5,
+    "expected_occurrences": 2213,
+    "max_sampled_tree_bytes": 115908608,
+    "median_commits_per_second": 860.2228235179815,
+    "median_ms": 1162.4894999999924,
+    "median_sampled_tree_cpu_ms": 1343.75,
+    "p95_ms": 1388.3516999999756,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "before",
+    "commits": 1000,
+    "complete": 5,
+    "coordinate_signatures": [
+      "a54d0a70f8c4b899f5351f689e3b847fa3b437a9a47af4f48442aae49712b9e9"
+    ],
+    "coverage_signatures": [
+      "be8052ef36b26e4fe96fa635ea4f944d1f23a86d678960b601764f055722df95"
+    ],
+    "exact": 5,
+    "expected_occurrences": 2213,
+    "max_sampled_tree_bytes": 117239808,
+    "median_commits_per_second": 485.31523456938436,
+    "median_ms": 2060.5163999998695,
+    "median_sampled_tree_cpu_ms": 2078.125,
+    "p95_ms": 2193.086539999831,
+    "temperature": "cold",
+    "trials": 5
+  },
+  {
+    "arm": "after",
+    "commits": 1000,
+    "complete": 10,
+    "coordinate_signatures": [
+      "a54d0a70f8c4b899f5351f689e3b847fa3b437a9a47af4f48442aae49712b9e9"
+    ],
+    "coverage_signatures": [
+      "be8052ef36b26e4fe96fa635ea4f944d1f23a86d678960b601764f055722df95"
+    ],
+    "exact": 10,
+    "expected_occurrences": 2213,
+    "max_sampled_tree_bytes": 184483840,
+    "median_commits_per_second": 1084.1371433974582,
+    "median_ms": 923.9171500003067,
+    "median_sampled_tree_cpu_ms": 1015.625,
+    "p95_ms": 2872.515250000026,
+    "temperature": "warm",
+    "trials": 10
+  },
+  {
+    "arm": "before",
+    "commits": 1000,
+    "complete": 10,
+    "coordinate_signatures": [
+      "a54d0a70f8c4b899f5351f689e3b847fa3b437a9a47af4f48442aae49712b9e9"
+    ],
+    "coverage_signatures": [
+      "be8052ef36b26e4fe96fa635ea4f944d1f23a86d678960b601764f055722df95"
+    ],
+    "exact": 10,
+    "expected_occurrences": 2213,
+    "max_sampled_tree_bytes": 184516608,
+    "median_commits_per_second": 579.2120991823308,
+    "median_ms": 1726.6019999997297,
+    "median_sampled_tree_cpu_ms": 1804.6875,
+    "p95_ms": 4428.126855000084,
+    "temperature": "warm",
+    "trials": 10
+  }
+]

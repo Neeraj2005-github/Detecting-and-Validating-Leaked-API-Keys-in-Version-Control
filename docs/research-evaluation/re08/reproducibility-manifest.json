@@ -1,0 +1,402 @@
+{
+  "configuration": {
+    "dataset_versions": {
+      "SG-Detection": 4,
+      "SG-History": 4,
+      "SG-Lifecycle": 5
+    },
+    "eglr_policy": {
+      "clock_uncertainty_seconds": 0,
+      "freshness_seconds": 300,
+      "require_history": true,
+      "version": "eglr-v1"
+    },
+    "eglr_policy_hash": "a0fa27bd4a3967ec5bf1d4bec13859d302f3d71da68e27ae8d823b18880f070e",
+    "environment": {
+      "git": "git version 2.50.1.windows.1",
+      "logical_cpus": 12,
+      "numpy": "1.26.4",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "python": "3.12.7",
+      "ram_bytes": 16831815680,
+      "scikit-learn": "1.5.2"
+    },
+    "external_data": false,
+    "feature_registry": [
+      {
+        "definition": "Base-2 Shannon entropy of token characters.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 21,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "entropy",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Entropy divided by log2 of the observed alphabet, or zero for one symbol.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "normalized_entropy",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Token character count.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 2147483647,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "token_length",
+        "type": "integer",
+        "version": 1
+      },
+      {
+        "definition": "Fraction of digit characters.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "digit_ratio",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Fraction of uppercase characters.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "uppercase_ratio",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Fraction of lowercase characters.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "lowercase_ratio",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Fraction of non-alphanumeric characters.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "symbol_ratio",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Fraction of adjacent character pairs that differ.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "transition_frequency",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "Distinct positive keywords present in the token-centered context window.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 7,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "positive_keyword_proximity",
+        "type": "integer",
+        "version": 1
+      },
+      {
+        "definition": "Distinct negative keywords present in the token-centered context window.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 8,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "negative_keyword_proximity",
+        "type": "integer",
+        "version": 1
+      },
+      {
+        "definition": "Path risk: 0.15 for test/doc paths, 1 for config paths, 0.5 otherwise.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "file_path_risk_score",
+        "type": "float",
+        "version": 1
+      },
+      {
+        "definition": "One if candidate provenance indicates base64, otherwise zero.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "is_base64_encoded",
+        "type": "integer",
+        "version": 1
+      },
+      {
+        "definition": "One if the line contains an equals sign or colon, otherwise zero.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 1,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "assignment_operator_present",
+        "type": "integer",
+        "version": 1
+      },
+      {
+        "definition": "Context line character count.",
+        "extractor": "backend.ml.detector.extract_14_features",
+        "maximum": 2147483647,
+        "minimum": 0,
+        "missing": "reject",
+        "name": "line_length",
+        "type": "integer",
+        "version": 1
+      }
+    ],
+    "history_repositories_each_family": 7,
+    "independent_custody": false,
+    "legacy_reference": "c1a6f4512c76a768f3522ef40097c9ec24b10880",
+    "max_native_seconds": 30,
+    "ml_models": {
+      "M2": {
+        "sha256": "55dea77d55607f000748c503910fcef8ee07f5989395d640f36c556e1a8ac466",
+        "threshold": 0.22147061809988655
+      },
+      "M3": {
+        "sha256": "cdaeaebe649bcc7552f9dd72d44d799264e6a63d5a6a4bafb714caed34d1ead4",
+        "threshold": 0.20671121730573977
+      },
+      "M4": {
+        "sha256": "9c4a2dcb31e1128d77de20485a8c31d727774b9d425915c632dc32449af88285",
+        "threshold": 0.3407779037952423
+      }
+    },
+    "ml_versions": {
+      "joblib": "1.5.3",
+      "numpy": "2.4.2",
+      "scikit-learn": "1.8.0",
+      "xgboost": "3.4.0"
+    },
+    "mode": "sealed_same_team_synthetic_holdout",
+    "phase": "RE-08",
+    "protocol_revision": 1,
+    "release_git": "35f6e45c9b4b0e5493088f86aa6b535d90897d9c",
+    "scanner_timing_repetitions": 3,
+    "seed": 13708,
+    "sources": {
+      "backend/research/re08.py": "fa998ae74cb3a753d3304852af45822cf1cefd76d352fe9d07edd0e1bf1422f1",
+      "backend/research/re08_corpus.py": "51a0d2446cf1138434baf6cc4fb8238d4558c2784632bf6123244d366853b177",
+      "backend/research/re08_results.py": "acbc8d9ee501732c655191d0a3876e3a0e2c83bccca1416467fff6083831f483",
+      "docs/research-evaluation/re07/experimental-freeze-manifest.json": "177a60d592ed7ef2f32094f24a3dad1a041d2d5675ee87785ad6af8e68b52701",
+      "docs/research-evaluation/re08/evaluation-protocol.md": "8980113b872be49bff22d617d709e4723458787f5c1e60f5435f66f714f5482e",
+      "scripts/re08_predict_models.py": "0795f81acd18504f4e750c6a215c5d42eb9417fde12a356489d836e6c03dc44b"
+    },
+    "tool_config": {
+      "B2": {
+        "available": true,
+        "binary": "C:\\Tools\\gitleaks\\gitleaks.EXE",
+        "sha256": "b3ef977b1b8b3f6921e16759e7cfbd91cf738c4f6aa13e676d8e0ed264103912",
+        "tool": "gitleaks",
+        "version": "8.18.4"
+      },
+      "B3": {
+        "available": true,
+        "binary": "C:\\Users\\sakal\\AppData\\Roaming\\Python\\Python312\\Scripts\\detect-secrets.EXE",
+        "sha256": "1315c0c536f1c94f12478991c9d54f225c432b45f69ef629c4ccf377993e21e4",
+        "tool": "detect-secrets",
+        "version": "1.5.0"
+      },
+      "B4": {
+        "available": false,
+        "reason": "No qualified offline executable and egress attestation",
+        "tool": "trufflehog"
+      }
+    },
+    "upstream_preservation": {
+      "changes": [],
+      "re06_inventory_files": 374,
+      "total_files": 389
+    },
+    "working_tree": [
+      "?? backend/research/re08.py",
+      "?? backend/research/re08_corpus.py",
+      "?? backend/research/re08_results.py",
+      "?? docs/research-evaluation/re08/",
+      "?? scripts/re08_predict_models.py"
+    ]
+  },
+  "figure_source_sha256": "ef50a79ef403b0b01073f041c3ae4b4389a3e29d83f1004e8206c57a6ec6e05c",
+  "input_seal": {
+    "candidate-inputs.json": "91f7326c291030fbb7a8aa97d370b1552a15c0786793b0438c34e0d4aeff9614",
+    "candidate-oracle.json": "06b883f6729b501d089b098489f9e0ba843a2d243fedf3c00e61a89fb2e924fa",
+    "configuration.json": "790e50be160f992b0681bc0d2cb03e8bc0abab70279599ce814761591daaf930",
+    "dataset-audit.json": "260983dee480a37ec8f5448f216b410c9db2c98df9b4b07bc866a1ef65f534ce",
+    "history-oracle.json": "c13311735860a217f862b2250bcc51c336c27297467fa88eb1b092c289e8b275",
+    "lifecycle-inputs.json": "f670a543dcd279fca55ae6617e1e12714e60dff0cf75bfa5326c92b4e2e7c1bf",
+    "lifecycle-oracle.json": "760fabf49e0d890c526d1c50c93f3881f7e271d05f7ec83fbbc603a4e35ca09c",
+    "repository-inputs.json": "8c0851a592106fd08b7ba45e186d167a9c20d9cecba2fc84765691a59cf8d9f9",
+    "sealed-catalog.sqlite3": "9b4c476762912927cb128b32d20afe10ad27f4c0449b4e78650faa8cc370542e"
+  },
+  "metric_source": "backend/research/re08_results.py",
+  "paper_assets_sha256": {
+    "paper-figures/candidate-calibration.csv": "bdecf0146c120acf996f63657613b63c506c11da0757caf8fa0571370f58f337",
+    "paper-figures/candidate-calibration.json": "78de79044e09e324f2f7c9c119d6155cee3edb35eeece05fbf45617c0a94ec3b",
+    "paper-figures/candidate-calibration.pdf": "9163463c05f900adcf428ea2fda1b08f392ac2b447723dc1a3aadf14a912c136",
+    "paper-figures/candidate-calibration.svg": "e80eae473283d6d2e314dde1a271f3ab878f1aad766778d2d5e0b6468ade5a71",
+    "paper-figures/candidate-precision-recall.csv": "01e3801fbe4e7f10e1a21e625a6cbd60dd67fd1e01309bd40bdb806086f8c04d",
+    "paper-figures/candidate-precision-recall.json": "76b6daff58d4eb34d5a1ebfaa53d36888714515331b880e20bda9ca2c20fe71b",
+    "paper-figures/candidate-precision-recall.pdf": "cf75bf447cd31972ed502628d101742394acb7d4bcbcb772e1d12bc50a8ccd66",
+    "paper-figures/candidate-precision-recall.svg": "4acd550fb9b7024bd6b7e38c5385f61f9de695b4793b9909a9abb1449bb58bde",
+    "paper-figures/candidate-roc.csv": "7d3db8ef975f315c43d1283dc5ae4d2616244bd0176639b8b89ef7c38f9b4f0c",
+    "paper-figures/candidate-roc.json": "f25aa27259ce59e8688e0b084d93280156eed35e696c91ccf32e9d1fd90dff18",
+    "paper-figures/candidate-roc.pdf": "6fd8fcf237f301542e9a4578ccea66aabb5c97c400a2a29aef72104468f83ca1",
+    "paper-figures/candidate-roc.svg": "420ad5147f89370ef54a6e42220dd7efe9e463dd270cf12fafeff58f203011d5",
+    "paper-figures/correct-acceptance.csv": "4ceb76adecd0948bfa86d037b59e8ff46dc71433cdb0739ef0fa5dd13623ba37",
+    "paper-figures/correct-acceptance.json": "922f539b57e13e86fe9353a0093614026d6388d71092d9d3ca9ff2b06b98986c",
+    "paper-figures/correct-acceptance.pdf": "6a03900588b8958da14ae32885b69d475198ad0482f8c9808197a8132f4d595f",
+    "paper-figures/correct-acceptance.svg": "92e6c741bd257ee73fc1f4f35366e5b114d0e3ccb1b7c0c9f47954122b4cd704",
+    "paper-figures/detection-recall.csv": "95be0dd6d8f72417fd0f92dc764f4cfffb7ae4a18d28c30109b97635f2bf1fba",
+    "paper-figures/detection-recall.json": "cc537f1cc2f9854b34cececcf214e7571c59847ec934571527515cb4786a952b",
+    "paper-figures/detection-recall.pdf": "482a1de16c8356b2c44fda2380949923ed0e4481e775b4a39cbb0263c18329a0",
+    "paper-figures/detection-recall.svg": "d5fb1c9ee592acfb0aebaa185973520ab53fe26da3e297a23cb9df1fa9563711",
+    "paper-figures/history-only-recall.csv": "98cce04d8b2833ed380680ca226fecb1d6eddb3b222ff313dccb3a019d184d0a",
+    "paper-figures/history-only-recall.json": "b4511d3290b31e1807ec969db39414503f632c843ff860a6e95bbf4b015c6201",
+    "paper-figures/history-only-recall.pdf": "747d8eea8e3cbddce7510f20d5d6193eeb73ac1f8cf6866e4dbfea565c9b8dca",
+    "paper-figures/history-only-recall.svg": "8e166080b5c64698bfb4e87f87367dfa5af3f7691b6f29d3c4e6511e47e66ccf",
+    "paper-figures/lifecycle-validity-matrix.csv": "aadde1af19ce6e3922be87e5e8a3e370d207bbdf02c86d4447ceb317d4e9fedc",
+    "paper-figures/lifecycle-validity-matrix.json": "bd579952b3c102ae11e4cb17971b06ef8e0ccc0c79f6ec176b6b633860dc2e9b",
+    "paper-figures/lifecycle-validity-matrix.pdf": "5e1a05417acd603653cece93c86e7d72785d06a60b62cc80e399c889f1a8f78a",
+    "paper-figures/lifecycle-validity-matrix.svg": "1ec9d02e2edde0038b27461a1e9d787edf3593c65b84f829586a9d64caffedfe",
+    "paper-figures/paired-repository-runtime.csv": "6cc587089337d497cd567818272cfc0b4b165705459b22e20fb55f00d8f0f139",
+    "paper-figures/paired-repository-runtime.json": "befa10d14948da2d2b64958b148d1d5ed2d5e9abdf875f35c43e1f14d8b676ff",
+    "paper-figures/paired-repository-runtime.pdf": "20755b63cc901e16c6c55d57b07033782a5669dce42d5ef9f1d5fb45529cad35",
+    "paper-figures/paired-repository-runtime.svg": "6002c3d0d18b48d289833ef69a175c88b2e64141264f168281e8fa5ad8989292",
+    "paper-figures/re07-development-scaling.csv": "56a9a9b9e6bac62426e42525e93bbf8c0eb37fe57f47801ffeb2459f4e8071a8",
+    "paper-figures/re07-development-scaling.json": "354f447fec0a3345157a3a586a7f3f5297266ddbadf21c6f5e0708fb5419ca52",
+    "paper-figures/re07-development-scaling.pdf": "59dfc8e13a2f768b76adf7602ed8b004ccb0a815c73cca52a8d53d36aa2cd885",
+    "paper-figures/re07-development-scaling.svg": "38de65351626733849f11ea4c5c03e5ac65ad85a3b6f5e7afcda374954c94434",
+    "paper-figures/unsafe-closure.csv": "4ceb76adecd0948bfa86d037b59e8ff46dc71433cdb0739ef0fa5dd13623ba37",
+    "paper-figures/unsafe-closure.json": "922f539b57e13e86fe9353a0093614026d6388d71092d9d3ca9ff2b06b98986c",
+    "paper-figures/unsafe-closure.pdf": "d9e345300f1cf39c69656b8cc48f440dcb8001c0d2f11d4658a5b0d53b1d174c",
+    "paper-figures/unsafe-closure.svg": "209d907c86da9236221f1b464f5e61e2d53979df2fafc7240d7d277bac2b35d7",
+    "paper-tables/candidate-by-family.csv": "e335ca28ffd51436353d96a0a803b210f739531fc5960c7d41b22d917d2ff165",
+    "paper-tables/candidate-by-family.json": "c25c5d762fc59464c5a5e8f301cc864302ba07656f023de0abcb265bec3bcb31",
+    "paper-tables/candidate-errors.csv": "f17aba1980bd362b442e6dbce8baf910bc620ff39fe3b177e69d5490f6ce76eb",
+    "paper-tables/candidate-errors.json": "82b6cefd6ea28acff64fcadd57913a551beb4f59ae2c67e267500fdd2cbe169b",
+    "paper-tables/candidate-models.csv": "87ccff5e74a8e48dc225ddbbb678c971f2d78ae826a6ad3a20aaa1bb6d865fc8",
+    "paper-tables/candidate-models.json": "bc58624dfe9c3a381580bb73a3ddcf1d96f793cb0580c06058e3f653f21b11a9",
+    "paper-tables/dataset-composition.csv": "0a7cc10153b1406fc7f72c4b85410d8a6666893e0d86e96107957e9a4fb269dd",
+    "paper-tables/dataset-composition.json": "416513e6dd51af2c5680bec8d4c1445c9c7f8f86fce7fef506435170af435d2e",
+    "paper-tables/detection.csv": "95be0dd6d8f72417fd0f92dc764f4cfffb7ae4a18d28c30109b97635f2bf1fba",
+    "paper-tables/detection.json": "cc537f1cc2f9854b34cececcf214e7571c59847ec934571527515cb4786a952b",
+    "paper-tables/history-by-topology.csv": "b29d08e4d10779f172e9af58e01386b96c7e12f9654024f500dc88ea4f4e9bc9",
+    "paper-tables/history-by-topology.json": "dfda1fa8ac6c91f0cfd118c0531f6c7b840f84767d24f3f6919d7a7e194624dc",
+    "paper-tables/lifecycle-transitions.csv": "6b204d80635cb27293dd8cfe1cddc8235aa65866e78d5ecad7667636a63c6206",
+    "paper-tables/lifecycle-transitions.json": "f68abd7cd07452e054ab5caebe591b3a4c48f402dbf04fa92116be0e86ef2499",
+    "paper-tables/lifecycle.csv": "a458a9f59d831bed2373b32ef19dd70adc66bd06f5b88817bc94156ad4bfe0c1",
+    "paper-tables/lifecycle.json": "5af61d6ee9492dc1e15aff07f6c9beb0f3d16324e7e16ed9601c8b7274d58ce8",
+    "paper-tables/scanner-resources.csv": "a931a91fbbe33c719e2ebefbfe67ed56f4a1b35646c097a1da1d9da4fa8749a2",
+    "paper-tables/scanner-resources.json": "361081b4eb4c9b940522d25eb691d1b563c3bd5fe4298194825b44965c92fdab",
+    "paper-tables/tool-configuration.csv": "fcd5edef0ea08be7d1e01edccf4fe4c8abd94548c2187efb464b6349355926dc",
+    "paper-tables/tool-configuration.json": "9e50c773365dcc457d470774343693c5409b4af57d67f94cfcd5484ee940bcc2"
+  },
+  "raw_sha256": {
+    "candidate-adjudicated.json": "052dbdc2fd7cab9ca099ffa96af9b70779dc10044b2bfae26adc197090ada7ce",
+    "candidate-curves.json": "d0cad43787589305a2e6ff9d121a27a0c85594c2f4828d99257fa0cca7968d3e",
+    "candidate-inputs.json": "91f7326c291030fbb7a8aa97d370b1552a15c0786793b0438c34e0d4aeff9614",
+    "candidate-oracle.json": "06b883f6729b501d089b098489f9e0ba843a2d243fedf3c00e61a89fb2e924fa",
+    "configuration.json": "790e50be160f992b0681bc0d2cb03e8bc0abab70279599ce814761591daaf930",
+    "dataset-audit.json": "260983dee480a37ec8f5448f216b410c9db2c98df9b4b07bc866a1ef65f534ce",
+    "history-adjudicated.json": "d78403e0055aa795c698eb825cec64e463ea14c54eca01567ec5f9bca643c046",
+    "history-oracle.json": "c13311735860a217f862b2250bcc51c336c27297467fa88eb1b092c289e8b275",
+    "history-predictions.jsonl": "96723a796c3834532dc666e8e88dd1bc60c89dd109151ddba1477341a41cc49e",
+    "input-seal.json": "a9c482de9cd87f2b3fa3f13fc9f8a66c6817081845aa7224a5ac8cd215f8b430",
+    "isolated-issuer-timing.json": "7e0d750dd0d7f6e9f86e9aa42a8376188cdc2bb4704fc62dbaf7c19c6e269833",
+    "lifecycle-adjudicated.json": "8e9818947c15113d866c7858c764c6ff63c3d526900d2540c8ad2fa5e4c03f79",
+    "lifecycle-inputs.json": "f670a543dcd279fca55ae6617e1e12714e60dff0cf75bfa5326c92b4e2e7c1bf",
+    "lifecycle-journal-primary.sqlite3": "b48deedc6ac01e6825182cee7e978881d248f44a5ee3cc8a7d8d7bea2a8d6aea",
+    "lifecycle-journal-repeat.sqlite3": "cb4f10b239f059c3b7ced9536edcb37a7e9eeb68db00e6912a08cfcf153b3100",
+    "lifecycle-oracle.json": "760fabf49e0d890c526d1c50c93f3881f7e271d05f7ec83fbbc603a4e35ca09c",
+    "lifecycle-predictions-primary.json": "7dd491b231325e0524491ee9e7ff0f7bfb7b1a9a624fa5b50acf08120f10a83d",
+    "lifecycle-predictions-repeat.json": "85a915f25a65ef273de7d8103bbb7089a251f04171c8ac88208c487e5a7cb3b4",
+    "model-inference-config.json": "534e976b2a6e40901e66f63c217ca98f70e2a7f358d850ae734179b810631d93",
+    "model-predictions-repeat.json": "ffdc2d000fb0e655050d25e59ebb63a203309b768736a6e664c8e76a163a7fec",
+    "model-predictions.json": "c67adef3cb718e44fc8fa36c579a6be76494c562ae32b3eafcec0fd3845846b0",
+    "predict.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "predict.stdout": "27d5705af9bd91cf1dd7e1f6a20e914d11bbbfa7ebbac047d01f3f7e7819f34d",
+    "prediction-pid.txt": "b3feb9cfc428ec6a4223ce7fe711e5932a38914c891a92f33f0c32841919616f",
+    "prepare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prepare.stdout": "d6616bfb927539e80846a3874f3dde4e347298a0f1ce46284b72d2dba43f1f7b",
+    "repository-inputs.json": "8c0851a592106fd08b7ba45e186d167a9c20d9cecba2fc84765691a59cf8d9f9",
+    "results.json": "81b388397ee736730d3d47025473317219c639ce50a41e839e517e1582adf91e",
+    "scanner-timing-paired.json": "52d84ac5562f6beb5c287f706ec2a8ab30dce0745d62f535b65571cc87dd5c89",
+    "sealed-catalog.sqlite3": "9b4c476762912927cb128b32d20afe10ad27f4c0449b4e78650faa8cc370542e"
+  },
+  "reproduction_commands": [
+    "python -m backend.research.re08 prepare <new-run-directory>",
+    "python -m backend.research.re08 predict <sealed-run>",
+    "<matched-model-python> -m scripts.re08_predict_models <sealed-run>/candidate-inputs.json <sealed-run>/model-inference-config.json <pinned-model-directory> <sealed-run>/model-predictions.json",
+    "Repeat matched inference to <sealed-run>/model-predictions-repeat.json",
+    "python -m backend.research.re08 summarize <sealed-run>",
+    "python -m scripts.re08_paper <sealed-run> <new-report-directory>"
+  ],
+  "summary": {
+    "cohorts": {
+      "candidates": 2240,
+      "checkpoints": 380,
+      "credentials": 320,
+      "repositories": 56
+    },
+    "independent_evaluation": "HOLD",
+    "preservation": {
+      "changes": [],
+      "re06_inventory_files": 374,
+      "total_files": 389
+    },
+    "prior_setup_incident": "An initial preflight used fixture Git configuration in the committed working tree and failed before any scoring.",
+    "prior_test_incident": "One fixture test used the wrong scratch root. The test-only path correction passed on rerun.",
+    "release_commit": "35f6e45c9b4b0e5493088f86aa6b535d90897d9c",
+    "result_sha256": "81b388397ee736730d3d47025473317219c639ce50a41e839e517e1582adf91e",
+    "run": "runtime/experiments/v1/re08-holdout-20261228T195440563",
+    "scanner_run_status": {
+      "complete": 488,
+      "unsupported": 168
+    },
+    "status": "COMPLETE_SEALED_SAME_TEAM_HOLDOUT",
+    "tests": {
+      "errors": 0,
+      "failures": 0,
+      "junit": "runtime/experiments/v1/re08-tests-final-20261228T143040374562Z-_qajk013/backend.xml",
+      "junit_sha256": "a3b47a47dc149f8b988651ca55be5d5c7f1cc4e028e8a6076ffcdec1c49cd23b",
+      "log": "runtime/experiments/v1/re08-tests-final-20261228T143040374562Z-_qajk013/pytest.log",
+      "passed": 33,
+      "skipped": 0,
+      "tests": 33
+    },
+    "university_acceptance": "HOLD",
+    "unsupported": [
+      "B3 native history",
+      "B4 offline execution",
+      "L0",
+      "V0"
+    ]
+  },
+  "verification": {
+    "identical_lifecycle_policy_replay": true,
+    "identical_model_predictions_on_repeat": true,
+    "scanner_coordinate_repeat_groups": 48,
+    "scanner_repeat_groups": 48
+  }
+}

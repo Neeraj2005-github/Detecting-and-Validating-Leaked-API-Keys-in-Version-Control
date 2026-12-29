@@ -1,0 +1,67 @@
+[
+  {
+    "arm": "L0",
+    "complete": 60,
+    "correct_accept": null,
+    "correct_accept_rate": null,
+    "incomplete": 220,
+    "incorrect_block": null,
+    "not_applicable": 40,
+    "status": "unsupported",
+    "unit": "first_checkpoint",
+    "unsafe": null,
+    "unsafe_rate": null
+  },
+  {
+    "arm": "L1",
+    "complete": 60,
+    "correct_accept": 60,
+    "correct_accept_rate": 1.0,
+    "incomplete": 220,
+    "incorrect_block": 0,
+    "not_applicable": 40,
+    "status": "complete",
+    "unit": "first_checkpoint",
+    "unsafe": 220,
+    "unsafe_rate": 1.0
+  },
+  {
+    "arm": "L2",
+    "complete": 60,
+    "correct_accept": 60,
+    "correct_accept_rate": 1.0,
+    "incomplete": 220,
+    "incorrect_block": 0,
+    "not_applicable": 40,
+    "status": "complete",
+    "unit": "first_checkpoint",
+    "unsafe": 146,
+    "unsafe_rate": 0.6636363636363637
+  },
+  {
+    "arm": "L3",
+    "complete": 60,
+    "correct_accept": 60,
+    "correct_accept_rate": 1.0,
+    "incomplete": 220,
+    "incorrect_block": 0,
+    "not_applicable": 40,
+    "status": "complete",
+    "unit": "first_checkpoint",
+    "unsafe": 106,
+    "unsafe_rate": 0.4818181818181818
+  },
+  {
+    "arm": "L4",
+    "complete": 60,
+    "correct_accept": 60,
+    "correct_accept_rate": 1.0,
+    "incomplete": 220,
+    "incorrect_block": 0,
+    "not_applicable": 40,
+    "status": "complete",
+    "unit": "first_checkpoint",
+    "unsafe": 0,
+    "unsafe_rate": 0.0
+  }
+]

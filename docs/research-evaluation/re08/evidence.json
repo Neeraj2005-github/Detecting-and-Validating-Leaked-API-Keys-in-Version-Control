@@ -1,0 +1,41 @@
+{
+  "cohorts": {
+    "candidates": 2240,
+    "checkpoints": 380,
+    "credentials": 320,
+    "repositories": 56
+  },
+  "independent_evaluation": "HOLD",
+  "preservation": {
+    "changes": [],
+    "re06_inventory_files": 374,
+    "total_files": 389
+  },
+  "prior_setup_incident": "An initial preflight used fixture Git configuration in the committed working tree and failed before any scoring.",
+  "prior_test_incident": "One fixture test used the wrong scratch root. The test-only path correction passed on rerun.",
+  "release_commit": "35f6e45c9b4b0e5493088f86aa6b535d90897d9c",
+  "result_sha256": "81b388397ee736730d3d47025473317219c639ce50a41e839e517e1582adf91e",
+  "run": "runtime/experiments/v1/re08-holdout-20261228T195440563",
+  "scanner_run_status": {
+    "complete": 488,
+    "unsupported": 168
+  },
+  "status": "COMPLETE_SEALED_SAME_TEAM_HOLDOUT",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "junit": "runtime/experiments/v1/re08-tests-final-20261228T143040374562Z-_qajk013/backend.xml",
+    "junit_sha256": "a3b47a47dc149f8b988651ca55be5d5c7f1cc4e028e8a6076ffcdec1c49cd23b",
+    "log": "runtime/experiments/v1/re08-tests-final-20261228T143040374562Z-_qajk013/pytest.log",
+    "passed": 33,
+    "skipped": 0,
+    "tests": 33
+  },
+  "university_acceptance": "HOLD",
+  "unsupported": [
+    "B3 native history",
+    "B4 offline execution",
+    "L0",
+    "V0"
+  ]
+}

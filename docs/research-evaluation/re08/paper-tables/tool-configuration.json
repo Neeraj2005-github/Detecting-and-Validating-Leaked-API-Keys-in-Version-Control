@@ -1,0 +1,24 @@
+[
+  {
+    "arm": "B2",
+    "available": true,
+    "binary": "C:\\Tools\\gitleaks\\gitleaks.EXE",
+    "sha256": "b3ef977b1b8b3f6921e16759e7cfbd91cf738c4f6aa13e676d8e0ed264103912",
+    "tool": "gitleaks",
+    "version": "8.18.4"
+  },
+  {
+    "arm": "B3",
+    "available": true,
+    "binary": "C:\\Users\\sakal\\AppData\\Roaming\\Python\\Python312\\Scripts\\detect-secrets.EXE",
+    "sha256": "1315c0c536f1c94f12478991c9d54f225c432b45f69ef629c4ccf377993e21e4",
+    "tool": "detect-secrets",
+    "version": "1.5.0"
+  },
+  {
+    "arm": "B4",
+    "available": false,
+    "reason": "No qualified offline executable and egress attestation",
+    "tool": "trufflehog"
+  }
+]

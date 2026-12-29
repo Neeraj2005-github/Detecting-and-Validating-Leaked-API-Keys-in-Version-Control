@@ -1,0 +1,5 @@
+arm,correct_recovery,correct_reopen,false_reopen,neutral_opportunity,recoverable,required_reopen
+L1,20,0,0,20,20,20
+L2,20,0,0,20,20,20
+L3,20,0,0,20,20,20
+L4,20,20,0,20,20,20

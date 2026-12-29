@@ -1,0 +1,247 @@
+[
+  {
+    "count": 20,
+    "expected": "ACTIVE",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "ACTIVE",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 154,
+    "expected": "REVOKED",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "REVOKED",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 14,
+    "expected": "EXPIRED",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "EXPIRED",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 12,
+    "expected": "INVALID",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "INVALID",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "INVALID"
+  },
+  {
+    "count": 80,
+    "expected": "UNKNOWN",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "UNKNOWN",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 20,
+    "expected": "UNSUPPORTED",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 0,
+    "expected": "UNSUPPORTED",
+    "observed": "BLOCKED"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "ACTIVE"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "REVOKED"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "EXPIRED"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "INVALID"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "UNKNOWN"
+  },
+  {
+    "count": 0,
+    "expected": "BLOCKED",
+    "observed": "UNSUPPORTED"
+  },
+  {
+    "count": 20,
+    "expected": "BLOCKED",
+    "observed": "BLOCKED"
+  }
+]

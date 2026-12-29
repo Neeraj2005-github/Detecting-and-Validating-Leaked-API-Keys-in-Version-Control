@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "L1",
+    "correct_recovery": 20,
+    "correct_reopen": 0,
+    "false_reopen": 0,
+    "neutral_opportunity": 20,
+    "recoverable": 20,
+    "required_reopen": 20
+  },
+  {
+    "arm": "L2",
+    "correct_recovery": 20,
+    "correct_reopen": 0,
+    "false_reopen": 0,
+    "neutral_opportunity": 20,
+    "recoverable": 20,
+    "required_reopen": 20
+  },
+  {
+    "arm": "L3",
+    "correct_recovery": 20,
+    "correct_reopen": 0,
+    "false_reopen": 0,
+    "neutral_opportunity": 20,
+    "recoverable": 20,
+    "required_reopen": 20
+  },
+  {
+    "arm": "L4",
+    "correct_recovery": 20,
+    "correct_reopen": 20,
+    "false_reopen": 0,
+    "neutral_opportunity": 20,
+    "recoverable": 20,
+    "required_reopen": 20
+  }
+]
